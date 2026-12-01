@@ -4,7 +4,7 @@
 |---|---|---|---|
 | ADR-001 | Vincolo | Uso personale locale, niente account obbligatorio/mercato; riduce dipendenze e protegge dati | AGENTS, piano |
 | ADR-002 | Accettata | Codice attivo separato dal Clicker storico; preservare prototipo senza farlo diventare kernel | AGENTS, V8–V13 |
-| ADR-003 | Aperta | Kernel definitivo: confrontare Manifold e alternative con precisione, CSG, licenza, prestazioni; nessuna selezione ancora | G0-02–05 |
+| ADR-003 | Proposta (2026-12-01) | Kernel 3D manifold3d 3.5.5 dietro adapter `forma/kernel.py`; backend 2.5D conservato come riferimento; OpenCascade rinviato a spike STEP/fillet. Evidenze PASS Linux, approvazione utente e matrice CI richieste | [ADR-003-kernel.md](ADR-003-kernel.md), G0-02–05 |
 | ADR-004 | Vincolo | mm, Z verticale, coordinate destrorse; revisione come fonte di verità | AGENTS, K01, W01 |
 | ADR-005 | Accettata per piano | ECC nativo dichiarato, nessuna copia manuale; runtime non verificato | CLAUDE, V9 |
 | ADR-006 | Accettata per piano | Motore procedurale e registro condivisi; Kinetic/Automata e Lattice estendono moduli esistenti | R01–R14, V13 |

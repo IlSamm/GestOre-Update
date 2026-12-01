@@ -1,0 +1,235 @@
+{
+ "note": "Valori numerici attesi; sha256 registrati su Linux x86_64 come riferimento, non criterio.",
+ "fixtures": {
+  "cubo_10": {
+   "volume_mm3": 1000.0,
+   "size": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 12,
+   "sha256": "2c47fb4fc56a5c8705b229efdc9486b3dea490965092a39b7b0068162f4fff58"
+  },
+  "cubo_01": {
+   "volume_mm3": 0.0010000000000000002,
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "triangles": 12,
+   "sha256": "29c59bf15bc6bb8ff3f23a1b515da0895c2abc366663aa54580b256f80eec965"
+  },
+  "cubo_1000": {
+   "volume_mm3": 1000000000.0,
+   "size": [
+    1000.0,
+    1000.0,
+    1000.0
+   ],
+   "triangles": 12,
+   "sha256": "0604db88343d171913b266b10754f0f648c4a442fe3dd2a6bb96dc71eb4811ab"
+  },
+  "unione_cubi": {
+   "volume_mm3": 1500.0,
+   "size": [
+    15.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 28,
+   "sha256": "44b1452b8a877436f49b340047e223397f846bf24e13b55bbc98668db0b55487"
+  },
+  "differenza_cubi": {
+   "volume_mm3": 500.0,
+   "size": [
+    5.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 12,
+   "sha256": "981fbaedf4c91d4d7ce1a38218afdc2a0c4fe87e7623b92b1aabfc656bc4c8c6"
+  },
+  "intersezione_cubi": {
+   "volume_mm3": 500.0,
+   "size": [
+    5.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 12,
+   "sha256": "4df790df7dd985fee1288635d4d75cf649a6d53f7248c08aad2f9c5a03b49d67"
+  },
+  "cubo_cavo": {
+   "volume_mm3": 6999.999999999999,
+   "size": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "triangles": 24,
+   "sha256": "e1be124a823e0e78c0bf410d75a535bbeb53257746669b4b61e0609a4134e178"
+  },
+  "cilindro_d20": {
+   "volume_mm3": 3138.663930629819,
+   "size": [
+    20.0,
+    20.0,
+    10.0
+   ],
+   "triangles": 332,
+   "sha256": "baed5936e1bbd150fe783a76a32d960fa583f5cb2e4c4c45c79c1cf7478fb90f"
+  },
+  "cono_tronco": {
+   "volume_mm3": 1830.8872928673943,
+   "size": [
+    20.0,
+    20.0,
+    10.0
+   ],
+   "triangles": 332,
+   "sha256": "919222b62335d0408f2ebec333f723990505665b3e7c04e2ba3cb4650f7780c5"
+  },
+  "sfera_r10": {
+   "volume_mm3": 4184.796680375535,
+   "size": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "triangles": 12168,
+   "sha256": "0d2d26edc0d8653e1b4d53b604fe3298ad742cc62cffce388e3ce0b6186c63b6"
+  },
+  "piastra_foro": {
+   "volume_mm3": 760.7667008739985,
+   "size": [
+    20.0,
+    20.0,
+    2.0
+   ],
+   "triangles": 352,
+   "sha256": "c9130e92ce74cc24e289bfd43550a82790eae87e42f902f82207189be96aa7af"
+  },
+  "anello": {
+   "volume_mm3": 470.7995895135881,
+   "size": [
+    20.0,
+    20.0,
+    2.0
+   ],
+   "triangles": 672,
+   "sha256": "b4ec6ee1c06fb5a18f61b9d27f99d87c43318b4780e9e1d09d8884d1fd6088e4"
+  },
+  "profilo_L": {
+   "volume_mm3": 600.0,
+   "size": [
+    20.0,
+    15.0,
+    4.0
+   ],
+   "triangles": 28,
+   "sha256": "b3d2a3a9278a67a15876ea4a23ab105f3d2f4472145cd213a1871a08c5ba1447"
+  },
+  "L_specchiato": {
+   "volume_mm3": 600.0,
+   "size": [
+    20.0,
+    15.0,
+    4.0
+   ],
+   "triangles": 28,
+   "sha256": "ede151db940fc33304e9217684a9335af5191f7f62e8a979b2f9abd67c9b8513"
+  },
+  "ruotato_z90": {
+   "volume_mm3": 1000.0,
+   "size": [
+    10.0,
+    20.0,
+    5.0
+   ],
+   "triangles": 12,
+   "sha256": "69dc6e79b667689dfb589e2fdbd5e366b5eb6f50edca5770b50fef324b73cc0f"
+  },
+  "scalato_2x": {
+   "volume_mm3": 2000.0,
+   "size": [
+    20.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 12,
+   "sha256": "7f5ec2759f502d57f2bce84612cd3da0f09da9d22a52ddfd5a3fbac7b3962dad"
+  },
+  "toro_rivoluzione": {
+   "volume_mm3": 1775.838381124849,
+   "size": [
+    26.0,
+    26.0,
+    6.0
+   ],
+   "triangles": 67712,
+   "sha256": "963c79de101cf6256b9d0be74f6c97460d7fcefe5c5149f69c9c272282976bfa"
+  },
+  "estrusione_twist": {
+   "volume_mm3": 2030.9661700045,
+   "size": [
+    14.138130495871824,
+    14.138130495871824,
+    20.0
+   ],
+   "triangles": 268,
+   "sha256": "f4f3819a3fa00372664ab629b784cad7540c81a9bf2da6384dff26564340a895"
+  },
+  "parete_02": {
+   "volume_mm3": 31.680000467300516,
+   "size": [
+    20.0,
+    20.0,
+    2.0
+   ],
+   "triangles": 32,
+   "sha256": "30b14e3c87d43b9e8b10b3c6ed06862e87a97f917b1ae97652f374531c78a8da"
+  },
+  "isola_nel_foro": {
+   "volume_mm3": 440.00000000000006,
+   "size": [
+    20.0,
+    20.0,
+    2.0
+   ],
+   "triangles": 44,
+   "sha256": "9ab9f6ab9790e4c0592c36c1640b6f32d7d0b5c8e7240ea250aba399bf8eb8f6"
+  },
+  "sfera_forata": {
+   "volume_mm3": 3936.2988341394453,
+   "size": [
+    20.0,
+    20.0,
+    19.595907212029566
+   ],
+   "triangles": 12424,
+   "sha256": "77fa98f5c9b3d1897999b979c25c69486f31405f7fa3042992b4392cc21924f0"
+  },
+  "hull_tetra": {
+   "volume_mm3": 166.66666666666666,
+   "size": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "triangles": 4,
+   "sha256": "6bb736fe75cdf923c6ba02af465c43ef1789be2e6fd7498d85b7bab18306e694"
+  },
+  "riferimento_25d_foro": {
+   "volume_mm3": 900.0,
+   "size": [
+    20.0,
+    20.0,
+    3.0
+   ],
+   "triangles": 32,
+   "sha256": "f3df451a3ff040ccbf28ddd000be0e15777e0e89707ecb9aa5df14907355323a"
+  }
+ }
+}

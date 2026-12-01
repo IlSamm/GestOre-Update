@@ -1,2 +1,4 @@
 -r requirements.txt
 trimesh==4.11.1
+hypothesis==6.170.27
+pytest==9.1.0
