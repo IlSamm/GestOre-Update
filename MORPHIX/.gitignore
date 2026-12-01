@@ -10,3 +10,4 @@ CLAUDE.local.md
 !.env.example
 # Audit locale mutabile, fuori dal pacchetto di consegna
 /docs/development/local_audit/
+failure_seed_*.stl

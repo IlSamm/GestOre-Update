@@ -1,5 +1,5 @@
 """T-P32 golden corpus and T-P33 geometric property testing."""
-import json, math, os, random, struct, unittest
+import json, math, os, random, struct, tempfile, unittest
 from pathlib import Path
 from hypothesis import given, settings, strategies as st, HealthCheck
 from shapely.geometry import box
@@ -91,7 +91,7 @@ class TP33Properties(unittest.TestCase):
         self.assertEqual(data, stl([job(seed).to_mesh()]))  # replay identical
         validate_binary_stl(data); m = first.to_mesh(); r = inspect(m.vertices, m.faces)
         if not r['approved']:
-            Path(os.environ.get('MORPHIX_FAILURE_DIR', '.')).joinpath(f'failure_seed_{seed}.stl').write_bytes(data)
+            Path(os.environ.get('MORPHIX_FAILURE_DIR', tempfile.gettempdir())).joinpath(f'failure_seed_{seed}.stl').write_bytes(data)
         self.assertTrue(r['approved'], f'seed={seed} issues={r["issues"]}')
 
     @PROP
