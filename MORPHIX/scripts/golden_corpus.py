@@ -16,6 +16,6 @@ if a.update:
 if a.platform_hashes:
     Path(a.platform_hashes).write_text(json.dumps({'platform': platform.platform(), 'python': platform.python_version(),
                                                     'hashes': {k: v['sha256'] for k, v in res.items()}}, indent=1))
-ref = json.loads(golden.read_text())['fixtures']
+ref = json.loads(golden.read_text(encoding='utf-8'))['fixtures']
 same = sum(ref[k]['sha256'] == v['sha256'] for k, v in res.items())
 print(f'{same}/{len(res)} hash identici al riferimento ({platform.system()} {platform.machine()})')

@@ -14,16 +14,16 @@ class Organization(unittest.TestCase):
     def test_dependency_order(self):
         order={r['ticket']:i for i,r in enumerate(self.data['tickets'])}; self.assertTrue(all(order[x]<order[r['ticket']] for r in self.data['tickets'] for x in r['explicit_prerequisites']))
     def test_generated(self):
-        self.assertEqual(json.loads((DEV/'FEATURE_REGISTRY.json').read_text()),self.data); self.assertEqual((ROOT/'DEVELOPMENT_PROGRESS.html').read_text(),dashboard(self.data))
+        self.assertEqual(json.loads((DEV/'FEATURE_REGISTRY.json').read_text(encoding='utf-8')),self.data); self.assertEqual((ROOT/'DEVELOPMENT_PROGRESS.html').read_text(encoding='utf-8'),dashboard(self.data))
     def test_dashboard_data_and_syntax(self):
         page=dashboard(self.data); embedded=re.search(r'<script type="application/json" id="data">(.*?)</script>',page,re.S).group(1);self.assertEqual(json.loads(embedded),self.data)
         script=re.search(r'<script>(.*?)</script>',page,re.S).group(1)
         if not shutil.which('node'):self.skipTest('Node unavailable')
         with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'dashboard.js';p.write_text(script);subprocess.run(['node','--check',str(p)],check=True)
+            p=Path(tmp)/'dashboard.js';p.write_text(script,encoding='utf-8');subprocess.run(['node','--check',str(p)],check=True)
     def test_index_links(self):
         for p in [ROOT/'MASTER_INDEX.md',ROOT/'INIZIA_QUI.md']:
-            for link in re.findall(r'\]\(([^)]+)\)',p.read_text()):self.assertTrue((p.parent/link).is_file(),link)
+            for link in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf-8')):self.assertTrue((p.parent/link).is_file(),link)
     def test_ticket_context(self):
         for t in ['G0-01','G10-39','G10-12']:
             r=json.loads(subprocess.check_output([sys.executable,str(ROOT/'scripts/ticket_context.py'),t],text=True));self.assertEqual(r['ticket']['ticket'],t);self.assertIn('candidate_evidence',r)

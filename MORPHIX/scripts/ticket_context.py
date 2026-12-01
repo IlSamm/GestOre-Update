@@ -19,13 +19,13 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('ticket',nargs='?')
     args=ap.parse_args()
-    state=json.loads((ROOT/'docs/development/STATE.json').read_text())
+    state=json.loads((ROOT/'docs/development/STATE.json').read_text(encoding='utf-8'))
     wanted=args.ticket or state['activeTicket']
     match=next((r for r in rows('BACKLOG.csv') if r['ticket']==wanted),None)
     if match is None:
         ap.error('Ticket sconosciuto: '+wanted)
     spec=match['spec']
-    text=(DATA/'SPECIFICHE_V7.md').read_text()
+    text=(DATA/'SPECIFICHE_V7.md').read_text(encoding='utf-8')
     section=re.search(r'^### '+re.escape(spec)+r'\b[^\n]*\n.*?(?=^### |\Z)',text,re.M|re.S)
     if section is None:
         raise RuntimeError('Scheda specifica non trovata: '+spec)

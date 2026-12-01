@@ -21,7 +21,7 @@ def sha(path):
 
 def manifest_check():
     entries=[]
-    for line in (ROOT/'MANIFEST.sha256').read_text().splitlines():
+    for line in (ROOT/'MANIFEST.sha256').read_text(encoding='utf-8').splitlines():
         expected, rel=line.split(maxsplit=1); rel=rel.strip().removeprefix('*'); p=(ROOT/rel).resolve()
         if not p.is_relative_to(ROOT): raise ValueError('Manifest: path esterno')
         actual=sha(p) if p.is_file() else None
@@ -42,7 +42,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--run-tests',action='store_true'); args=ap.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     backlog=rows(DATA/'BACKLOG.csv'); ext=rows(ROOT/'docs/development/IDEAS_IMPLEMENTATION.csv'); tests={r['test']:r for r in rows(DATA/'MATRICE_TEST.csv')}
-    state=json.loads((ROOT/'docs/development/STATE.json').read_text()); gate_set=set(state['approvedGates']); deps={r['ticket']:r['prerequisiti'].split('/') for r in ext}; completed={'CHIUSO','COMPLETATO','VALIDATO'}
+    state=json.loads((ROOT/'docs/development/STATE.json').read_text(encoding='utf-8')); gate_set=set(state['approvedGates']); deps={r['ticket']:r['prerequisiti'].split('/') for r in ext}; completed={'CHIUSO','COMPLETATO','VALIDATO'}
     byid={r['ticket']:r for r in backlog}
     registry=build_registry()
     features={f['id']:f for f in registry['features']}

@@ -15,8 +15,8 @@ def inspect_source(ref):
     return 'FOUND'
 def build():
     tickets=rows(D/'BACKLOG.csv'); tasks=rows(D/'TASK_ELEMENTARI.csv'); tests=rows(D/'MATRICE_TEST.csv'); commands=rows(D/'CATALOGO_COMANDI.csv')
-    state=json.loads((DEV/'STATE.json').read_text()); m=json.loads((DEV/'IMPLEMENTATION_EVIDENCE.json').read_text())['features']
-    titles=dict(re.findall(r'^### (\w+) — (.+)$',(D/'SPECIFICHE_V7.md').read_text(),re.M))
+    state=json.loads((DEV/'STATE.json').read_text(encoding='utf-8')); m=json.loads((DEV/'IMPLEMENTATION_EVIDENCE.json').read_text(encoding='utf-8'))['features']
+    titles=dict(re.findall(r'^### (\w+) — (.+)$',(D/'SPECIFICHE_V7.md').read_text(encoding='utf-8'),re.M))
     ex={r['ticket']:r['prerequisiti'].split('/') for r in rows(DEV/'IDEAS_IMPLEMENTATION.csv')}
     testmap={r['test']:r for r in tests}; ids={r['ticket'] for r in tickets}; specs={r['specifica'] for r in tests}
     if set(titles)!=specs or not set(m)<=specs:raise ValueError('Spec mapping mismatch')
@@ -43,7 +43,7 @@ def main():
     outputs={DEV/'FEATURE_REGISTRY.json':json.dumps(d,ensure_ascii=False,indent=2)+'\n',ROOT/'DEVELOPMENT_PROGRESS.html':dashboard(d)}
     for path,content in outputs.items():
         if a.check:
-            if not path.is_file() or path.read_text()!=content:raise SystemExit('STALE '+str(path.relative_to(ROOT)))
+            if not path.is_file() or path.read_text(encoding='utf-8')!=content:raise SystemExit('STALE '+str(path.relative_to(ROOT)))
         else:path.write_text(content,encoding='utf-8')
     print('PASS registry/dashboard',d['counts'])
 if __name__=='__main__':main()
