@@ -19,6 +19,9 @@ const OUT = process.argv[2], URL = process.argv[3];
   log('stl enabled', !(await page.isDisabled('#stl')));
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#three')]);
   log('download', dl.suggestedFilename());
+  await page.selectOption('#printer', 'bambu-a1-mini');
+  const [pl] = await Promise.all([page.waitForEvent('download'), page.click('#plateBtn')]);
+  log('plate download', pl.suggestedFilename()); log('plate status', await page.textContent('#status'));
   await page.screenshot({ path: OUT + '/gear.png' });
   // save -> open roundtrip
   await page.fill('#name', 'Collaudo UI'); await page.locator('#name').dispatchEvent('change');

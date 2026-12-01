@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "activeTicket": "G0-01",
   "status": "IN_PROGRESS",
-  "lastResult": "V17 (2026-12-01): kernel manifold3d 3.5.5 + validatore esatto (G0-02..09 IN REVISIONE), store progetti G1-02/03/05, job annullabili, Procedural Engine con 6 ricette e UI; 135 test + E2E browser PASS su Linux. Nessun gate approvato.",
-  "nextAction": "Utente: approvare ADR-003 e criteri G0. Agente: leggere esito CI macOS/Windows (G0-01/07), poi G1-01 design system, G1-04 job per Studio V8, G1-06/07, quindi G2.",
-  "blocker": "Approvazione gate G0 da parte dell'utente; esecuzione CI macOS/Windows da verificare; Bambu Studio, stampante e prove fisiche non disponibili nel container.",
+  "lastResult": "V17 (2026-12-01): G0-01..09 IN REVISIONE con CI verde su Linux/macOS/Windows × Py3.11/3.13 (23/23 hash identici); store progetti G1; Procedural Engine con 6 ricette e UI; piatto di stampa Bambu. Nessun gate approvato.",
+  "nextAction": "Utente: rivedere ADR-003 ed evidenze G0 e decidere l'approvazione del gate G0. Agente: G1-01 design system, G1-04 job per Studio V8, G1-06/07, poi G2.",
+  "blocker": "Approvazione gate G0 da parte dell'utente; Bambu Studio, stampante e prove fisiche non disponibili nel container.",
   "evidence": "docs/development/VERIFICA_V17.txt; docs/development/ADR-003-kernel.md; docs/development/benchmarks/KERNEL_BENCHMARK.json",
   "approvedGates": []
 }

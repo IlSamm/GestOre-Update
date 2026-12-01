@@ -47,6 +47,18 @@ class API(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(data)) as z: self.assertIsNone(z.testzip())
         code, data = self.call('/api/export', {'id': res['id'], 'format': 'stl'}); self.assertEqual(len(data), 84 + 50 * int.from_bytes(data[80:84], 'little'))
 
+    def test_plate(self):
+        code, printers = self.call('/api/printers'); self.assertIn('bambu-a1-mini', [x['id'] for x in printers])
+        code, job = self.call('/api/jobs', {'recipe': 'box.lid', 'params': {}}); job = self.wait(job['id'])
+        code, plate = self.call('/api/plate', {'id': job['result']['id'], 'printer': 'bambu-a1-mini'}); self.assertEqual(code, 200, plate)
+        self.assertEqual(plate['format'], '3mf'); self.assertEqual(len(plate['report']['plates'][0]), 2)
+        code, data = self.call('/api/export', {'id': plate['id'], 'format': 'plate'}); self.assertEqual(code, 200)
+        from forma.export_qa import read_export
+        rep = read_export(data); lo, hi = rep['bounds']
+        self.assertGreaterEqual(min(lo[:2]), 5 - 1e-6); self.assertLessEqual(max(hi[:2]), 175 + 1e-6); self.assertAlmostEqual(lo[2], 0, places=6)
+        self.assertEqual(self.call('/api/plate', {'id': job['result']['id'], 'printer': 'nope'})[0], 400)
+        self.assertEqual(self.call('/api/plate', {'id': 'missing', 'printer': 'bambu-a1'})[0], 400)
+
     def test_job_validation_and_cancel(self):
         self.assertEqual(self.call('/api/jobs', {'recipe': 'gear.spur', 'params': {'teeth': 3}})[0], 400)
         self.assertEqual(self.call('/api/jobs', {'recipe': 'x'})[0], 400)

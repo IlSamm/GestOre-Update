@@ -56,3 +56,10 @@ errors                       none
 
 NOT_RUN: macOS/Windows locali (CI configurata), GPU reale, Bambu Studio/AMS, slicing, stampa e prove fisiche, test con utente.
 Nessun gate approvato da questa verifica.
+
+--- Aggiornamento 2026-12-01 (dopo commit 6bef439)
+CI GitHub Actions run 46770855480: verify (ubuntu|macos|windows)-latest × Python 3.11/3.13 = 6/6 success.
+golden_corpus.py: 23/23 hash identici al riferimento su Linux x86_64, Darwin arm64, Windows AMD64.
+benchmark_kernel.py --jobs 5: manifold3d approved 45/45 su tutti i 6 ambienti.
+Piatto di stampa: test_print_layout (7) e test_server (7) PASS; E2E: 'Bambu Lab A1 mini: 1 parti su 1 piatto', download _piatto.3mf, errori console none.
+validate() vettoriale: equivalente al riferimento su 86 casi; 132k tri 1,3 s -> 0,35 s.

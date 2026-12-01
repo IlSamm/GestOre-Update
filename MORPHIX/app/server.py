@@ -3,6 +3,8 @@
 Existing endpoints (V8) are unchanged: /api/build, /api/stl, /api/3mf,
 /api/studio, /api/export. Added:
   GET  /api/recipes                      procedural catalog (typed params)
+  GET  /api/printers                     printer profiles (build volumes)
+  POST /api/plate {id, printer}          arrange a job result on the bed -> 3MF
   POST /api/jobs {recipe, params}        start a cancellable generation job
   GET  /api/jobs/<id>                    state, phase timings, result when done
   POST /api/jobs/<id>/cancel             request cancellation
@@ -24,7 +26,7 @@ from pathlib import Path
 import argparse, base64, binascii, json, os, re, threading, time, uuid
 from collections import OrderedDict
 from forma.image_lab import build_image, export_3mf, stl, DesignError
-from forma import studio, recipes
+from forma import studio, recipes, print_layout
 from forma.project import ProjectStore, ProjectError, RevisionConflict
 
 ROOT = Path(__file__).resolve().parent
@@ -65,7 +67,7 @@ def run_job(job):
                 raise Cancelled()
             job['state'] = 'running'
             phase('geometria+QA'); res = recipes.run(job['recipe'], job['params']); end()
-            phase('export'); meshes = res['meshes']; output = {'approved': res['approved']}
+            phase('export'); meshes = res['meshes']; output = {'approved': res['approved'], 'meshes': meshes}
             if res['approved']:
                 output.update({'stl': stl(meshes), '3mf': export_3mf(meshes), 'parts': studio.parts_zip(meshes)})
             token = cache_put(output); end()
@@ -132,6 +134,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.guard()
             if self.path == '/api/recipes':
                 return self.json(recipes.catalog())
+            if self.path == '/api/printers':
+                return self.json(print_layout.printers())
             m = re.fullmatch(r'/api/jobs/([0-9a-f]{32})', self.path)
             if m:
                 with JOB_LOCK:
@@ -188,6 +192,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if job['state'] in ('queued', 'running'):
                     job['cancel'] = True; job['state'] = 'cancelling'
                 return self.json(public(job))
+            if self.path == '/api/plate':
+                return self.plate(p)
             if self.path == '/api/projects':
                 return self.json(STORE.create(p.get('name', 'Progetto senza titolo')), 201)
             if self.path == '/api/projects/import':
@@ -212,6 +218,29 @@ class Handler(SimpleHTTPRequestHandler):
             self.log_error('%s', e); return self.json({'error': 'Errore di archiviazione locale: progetto precedente conservato.'}, 500)
         except Exception as e:
             self.log_error('%s', e); return self.json({'error': 'Errore interno nella geometria.'}, 500)
+
+    def plate(self, p):
+        with LOCK:
+            obj = CACHE.get(p.get('id'))
+        if obj is None or not obj.get('meshes'):
+            raise DesignError('Modello non disponibile: rigenera prima di disporre il piatto.')
+        if obj.get('approved') is False:
+            raise DesignError('Piatto bloccato: i controlli geometrici obbligatori non sono superati.')
+        plates, report = print_layout.plate_meshes(obj['meshes'], p.get('printer'))
+        if not plates:
+            raise DesignError('Nessuna parte entra nel volume di stampa del profilo scelto.')
+        files = [export_3mf(pl) for pl in plates]  # re-validated and re-read by export_3mf
+        if len(files) == 1:
+            data, kind = files[0], '3mf'
+        else:
+            import io, zipfile
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+                for i, f in enumerate(files):
+                    z.writestr(f'piatto_{i + 1}.3mf', f)
+            data, kind = buf.getvalue(), 'zip'
+        token = cache_put({'approved': True, 'plate': data})
+        return self.json(dict(id=token, format=kind, report=report))
 
     @staticmethod
     def b64(data):

@@ -226,4 +226,43 @@ $('projectFile').onchange = async () => {
   project = null; saveState = 'Importato, non salvato'; return baseImport();
 };
 
+/* -------------------------------------------------------- print bed ---- */
+async function setupPlate() {
+  let list = [];
+  try { list = await api('/api/printers'); } catch (e) { return; }
+  const box = document.querySelector('.export'), row = document.createElement('div'); row.className = 'platerow';
+  const sel = document.createElement('select'); sel.id = 'printer'; sel.setAttribute('aria-label', 'Profilo stampante');
+  for (const x of list) { const o = document.createElement('option'); o.value = x.id; o.textContent = `${x.name} · ${x.width}×${x.depth}×${x.height}`; sel.append(o); }
+  try { const saved = localStorage.getItem('morphix.printer'); if (saved && list.some(x => x.id === saved)) sel.value = saved; } catch (e) {}
+  sel.onchange = () => { try { localStorage.setItem('morphix.printer', sel.value); } catch (e) {} };
+  const b = document.createElement('button'); b.id = 'plateBtn'; b.textContent = 'Piatto 3MF'; b.disabled = true;
+  b.title = 'Dispone le parti approvate sul piatto del profilo scelto (slicer non eseguito)';
+  b.onclick = async () => {
+    if (!model || !model.id || generated !== revision) return;
+    const rev = revision, token = model.id;
+    try {
+      const res = await api('/api/plate', {id: token, printer: sel.value});
+      const blob = await api('/api/export', {id: res.id, format: 'plate'});
+      if (rev !== revision || model.id !== token) { status('Piatto annullato: revisione cambiata.', true); return; }
+      download(blob, (p.name || 'morphix').replace(/[^\w -]/g, '_') + '_piatto.' + res.format);
+      const r = res.report, n = r.plates.reduce((k, pl) => k + pl.length, 0);
+      model.plate = r; renderChecks();
+      status(`${r.printer}: ${n} parti su ${r.plates.length} piatt${r.plates.length > 1 ? 'i' : 'o'}` + (r.unplaced.length ? ` · ${r.unplaced.length} fuori volume` : '') + ' · slicing da verificare in Bambu Studio', !!r.unplaced.length);
+    } catch (e) { status(e.message, true); }
+  };
+  row.append(sel, b); box.querySelector('div').after(row);
+}
+const baseUpdate2 = updateButtons;
+updateButtons = function () { baseUpdate2(); const b = $('plateBtn'); if (b) b.disabled = !(model && model.approved && model.checks !== undefined && generated === revision && !busy); };
+const baseChecks = renderChecks;
+renderChecks = function () {
+  baseChecks();
+  if (!model || !model.plate) return;
+  const r = model.plate, d = document.createElement('div'); d.className = 'check ' + (r.unplaced.length ? 'ko' : 'ok');
+  d.textContent = `Piatto ${r.printer}: ` + r.plates.map((pl, i) => `#${i + 1} ` + pl.map(q => `${q.part} @(${q.x.toFixed(0)}, ${q.y.toFixed(0)})${q.rotation_deg ? ' ↻90°' : ''}`).join(', ')).join(' · ')
+    + (r.unplaced.length ? ' · fuori volume: ' + r.unplaced.map(u => u.part).join(', ') : '');
+  $('checks').append(d);
+};
+
 loadCatalog();
+setupPlate();

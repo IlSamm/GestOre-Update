@@ -11,3 +11,4 @@
 .plist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-bottom:14px}.pitem{text-align:left}
 .dialog .actions{display:flex;gap:8px;justify-content:flex-end}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.platerow{display:flex;gap:8px;margin-top:8px}.platerow select{flex:1;min-width:0;background:#222530;border:1px solid var(--edge);border-radius:8px;padding:8px}

@@ -4,8 +4,9 @@ import math, struct
 
 class GeometryQAError(ValueError): pass
 
-def validate(vertices, faces, *, weld=False):
-    """Check finite coordinates, triangle degeneracy, edge/fan topology and volume.
+def validate_reference(vertices, faces, *, weld=False):
+    """Pure-Python reference implementation (G0.2), kept for cross-checking.
+    Check finite coordinates, triangle degeneracy, edge/fan topology and volume.
 
     weld=True uses exact coordinate equality (no tolerance-based repair).
     Nested shells and intersections are not classified by this validator.
@@ -48,6 +49,74 @@ def validate(vertices, faces, *, weld=False):
     volume=math.fsum(contributions)
     if not math.isfinite(volume) or volume<=0: raise GeometryQAError('Volume firmato non positivo')
     return {'vertices':len(vs),'triangles':len(faces),'volume_mm3':volume,'intersection_check':'NOT_RUN','nested_shell_check':'NOT_RUN'}
+
+def validate(vertices, faces, *, weld=False):
+    """Check finite coordinates, triangle degeneracy, edge/fan topology and volume.
+    Vectorised equivalent of validate_reference (same checks, order and
+    messages). weld=True uses exact coordinate equality (no tolerance repair).
+    Nested shells and intersections are checked by inspect(), not here."""
+    import numpy as np
+    if vertices is None or faces is None or not len(vertices) or not len(faces): raise GeometryQAError('Mesh vuota')
+    if len(faces) > 3_000_000: raise GeometryQAError('Mesh oltre il budget di validazione')
+    try:
+        V = np.asarray(vertices, dtype=np.float64)
+    except (TypeError, ValueError) as e:
+        raise GeometryQAError('Coordinate non finite o non valide') from e
+    if V.ndim != 2 or V.shape[1] != 3 or not np.isfinite(V).all(): raise GeometryQAError('Coordinate non finite o non valide')
+    try:
+        raw = [list(f) for f in faces]
+    except TypeError as e:
+        raise GeometryQAError('Indice faccia non valido') from e
+    if any(len(f) != 3 or any(isinstance(i, bool) or not isinstance(i, (int, np.integer)) for i in f) for f in raw):
+        raise GeometryQAError('Indice faccia non valido')
+    F = np.asarray(raw, dtype=np.int64)
+    if (F < 0).any() or (F >= len(V)).any(): raise GeometryQAError('Indice faccia non valido')
+    if weld:
+        W, inv = np.unique(V, axis=0, return_inverse=True); remap = inv.reshape(-1)
+        # keep first-occurrence order like the reference (origin = first vertex)
+        order = np.full(len(W), len(V)); np.minimum.at(order, remap, np.arange(len(V)))
+        rank = np.empty(len(W), np.int64); rank[np.argsort(order)] = np.arange(len(W)); remap = rank[remap]
+        W = V[np.sort(order)]
+    else:
+        W, remap = V, np.arange(len(V))
+    T = remap[F]
+    if ((T[:, 0] == T[:, 1]) | (T[:, 1] == T[:, 2]) | (T[:, 0] == T[:, 2])).any(): raise GeometryQAError('Triangolo degenere')
+    key = np.sort(T, 1); kk = (key[:, 0] * len(W) + key[:, 1]) * len(W) + key[:, 2] if len(W) < 2_000_000 else None
+    if kk is not None:
+        if len(np.unique(kk)) != len(kk): raise GeometryQAError('Faccia duplicata')
+    elif len(np.unique(key, axis=0)) != len(key): raise GeometryQAError('Faccia duplicata')
+    P, Q, R = W[T[:, 0]], W[T[:, 1]], W[T[:, 2]]
+    cross = np.cross(Q - P, R - P)
+    if not cross.any(1).all(): raise GeometryQAError('Triangolo di area zero')
+    if len(np.unique(T)) != len(W): raise GeometryQAError('Vertice non utilizzato')
+    # directed edges: every undirected edge exactly twice, opposite directions
+    a = T.reshape(-1); b = T[:, [1, 2, 0]].reshape(-1)
+    lo, hi = np.minimum(a, b), np.maximum(a, b); ek = lo * len(W) + hi; fwd = a < b
+    order = np.argsort(ek, kind='stable'); ek_s = ek[order]; fwd_s = fwd[order]
+    starts = np.concatenate(([0], np.nonzero(ek_s[1:] != ek_s[:-1])[0] + 1)); counts = np.diff(np.append(starts, len(ek_s)))
+    if (counts != 2).any() or (fwd_s[starts] == fwd_s[starts + 1]).any():
+        raise GeometryQAError('Spigolo aperto, non manifold o orientamento incoerente')
+    # vertex fans: corners (face, vertex) connected across shared edges must form one component per vertex
+    nF = len(T); corner_v = T.reshape(-1)
+    face_of = np.repeat(np.arange(nF), 3)
+    e_face = face_of[order]; f1 = e_face[starts]; f2 = e_face[starts + 1]
+    u = lo[order][starts]; v = hi[order][starts]
+    def corner(fc, vert):
+        tri = T[fc]; pos = np.argmax(tri == vert[:, None], 1); return fc * 3 + pos
+    A = np.concatenate([corner(f1, u), corner(f1, v)]); B = np.concatenate([corner(f2, u), corner(f2, v)])
+    label = np.arange(3 * nF)
+    for _ in range(10_000):
+        m = np.minimum(label[A], label[B]); new = label.copy()
+        np.minimum.at(new, A, m); np.minimum.at(new, B, m); new = new[new]
+        if np.array_equal(new, label): break
+        label = new
+    pair = np.unique(corner_v * (3 * nF) + label)
+    if len(pair) != len(W): raise GeometryQAError('Fan di vertice disconnesso: contatto puntuale')
+    o = W[0]
+    volume = math.fsum((np.einsum('ij,ij->i', P - o, cross) / 6).tolist())
+    if not math.isfinite(volume) or volume <= 0: raise GeometryQAError('Volume firmato non positivo')
+    return {'vertices': len(W), 'triangles': len(faces), 'volume_mm3': volume, 'intersection_check': 'NOT_RUN', 'nested_shell_check': 'NOT_RUN'}
+
 
 def validate_binary_stl(data):
     if len(data)<84: raise GeometryQAError('STL troncato')

@@ -102,3 +102,57 @@ def arrange(bed, parts, *, max_plates=16):
             for b in plate[:i]:
                 assert (a['x']+a['width']+bed.gap<=b['x'] or b['x']+b['width']+bed.gap<=a['x'] or a['y']+a['depth']+bed.gap<=b['y'] or b['y']+b['depth']+bed.gap<=a['y'])
     return {'plates':plates,'unplaced':unplaced,'method':'RECTANGULAR_SHELF_V1','slicer':'NOT_RUN','printer':'NOT_RUN'}
+
+
+# ---------------------------------------------------------------------------
+# G6-09 / G6-10: printer profiles and plate layout of real meshes.
+# Volumes are the manufacturer's published build volumes; margins are
+# conservative defaults. Verify on the actual machine (P20/P21 protocols).
+# ---------------------------------------------------------------------------
+PRINTERS = {
+    'bambu-a1-mini': dict(name='Bambu Lab A1 mini', bed=Bed(180, 180, 180, margin=5, gap=4)),
+    'bambu-a1': dict(name='Bambu Lab A1', bed=Bed(256, 256, 256, margin=5, gap=4)),
+    'bambu-p1s': dict(name='Bambu Lab P1S / P1P', bed=Bed(256, 256, 256, margin=5, gap=4)),
+    'bambu-x1c': dict(name='Bambu Lab X1 Carbon', bed=Bed(256, 256, 256, margin=5, gap=4)),
+    'generic-220': dict(name='Generica 220 × 220 × 250', bed=Bed(220, 220, 250, margin=5, gap=4)),
+}
+
+
+def printers():
+    return [dict(id=k, name=v['name'], width=v['bed'].width, depth=v['bed'].depth, height=v['bed'].height) for k, v in PRINTERS.items()]
+
+
+def plate_meshes(meshes, printer_id):
+    """Lay out meshes on the bed: each part dropped to Z=0, optionally rotated
+    90 deg about Z, translated to its AABB slot. Returns (plates, report);
+    plates is a list of lists of new Mesh objects (inputs are untouched)."""
+    from .engine import Mesh
+    if printer_id not in PRINTERS:
+        raise ValueError('Profilo stampante sconosciuto')
+    bed = PRINTERS[printer_id]['bed']
+    boxes, parts = {}, []
+    for i, m in enumerate(meshes):
+        xs, ys, zs = zip(*m.vertices)
+        pid = f'{i:03d}'; boxes[pid] = (m, min(xs), min(ys), min(zs))
+        parts.append(Part(pid, max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)))
+    layout = arrange(bed, parts)
+    plates = []
+    for plate in layout['plates']:
+        out = []
+        for q in plate:
+            m, x0, y0, z0 = boxes[q['id']]
+            if q['rotation_deg'] == 90:  # (x, y) -> (-y, x), then re-anchor the AABB minimum
+                pts = [(-(y - y0), x - x0, z - z0) for x, y, z in m.vertices]
+                mx = min(p[0] for p in pts); pts = [(px - mx, py, pz) for px, py, pz in pts]
+            else:
+                pts = [(x - x0, y - y0, z - z0) for x, y, z in m.vertices]
+            n = Mesh(m.name, m.color)
+            n.vertices = [(px + q['x'], py + q['y'], pz) for px, py, pz in pts]; n.faces = [list(f) for f in m.faces]
+            out.append(n)
+        plates.append(out)
+    report = dict(printer=PRINTERS[printer_id]['name'], bed=[bed.width, bed.depth, bed.height], margin=bed.margin, gap=bed.gap,
+                  plates=[[dict(part=boxes[q['id']][0].name, x=q['x'], y=q['y'], width=q['width'], depth=q['depth'],
+                                height=q['height'], rotation_deg=q['rotation_deg']) for q in plate] for plate in layout['plates']],
+                  unplaced=[dict(part=boxes[u['id']][0].name, reason=u['reason']) for u in layout['unplaced']],
+                  method=layout['method'], slicer='NOT_RUN', printer_test='NOT_RUN')
+    return plates, report
