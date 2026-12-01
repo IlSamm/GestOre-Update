@@ -1,0 +1,63 @@
+MORPHIX V15 — Verifica specialisti
+test_complete_coverage (__main__.Organization.test_complete_coverage) ... ok
+test_dashboard_data_and_syntax (__main__.Organization.test_dashboard_data_and_syntax) ... ok
+test_dependency_order (__main__.Organization.test_dependency_order) ... ok
+test_evidence (__main__.Organization.test_evidence) ... ok
+test_generated (__main__.Organization.test_generated) ... ok
+test_index_links (__main__.Organization.test_index_links) ... ok
+test_ticket_context (__main__.Organization.test_ticket_context) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.509s
+
+OK
+PASS registry/dashboard {'features': 100, 'tickets': 127, 'steps': 500, 'protocols': 100, 'commands': 123}
+test_all_roles_used (__main__.AgentRouting.test_all_roles_used) ... ok
+test_context_integration (__main__.AgentRouting.test_context_integration) ... ok
+test_default_and_invalid (__main__.AgentRouting.test_default_and_invalid) ... ok
+test_definitions (__main__.AgentRouting.test_definitions) ... ok
+test_domains (__main__.AgentRouting.test_domains) ... ok
+test_no_fake_runtime (__main__.AgentRouting.test_no_fake_runtime) ... ok
+test_ticket_coverage (__main__.AgentRouting.test_ticket_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.199s
+
+OK
+PASS 127 ticket univoci (baseline 60)
+PASS 500 passaggi univoci (baseline 165)
+PASS 100 protocolli e 123 comandi univoci
+PASS Tracciabilità ticket -> specifica -> test
+PASS Dipendenze elementari risolte
+PASS Registro idee: ID univoci e baseline conservata
+PASS Registro idee: stati, contenuti e riferimenti validi
+PASS Processo di innovazione integrato nelle istruzioni
+PASS Estensioni V11, V12 e V13 distinte
+PASS Estensioni: ticket, scheda, test, 5 passaggi e prerequisiti in ordine
+PASS Stabilizzazione dopo le estensioni
+PASS Ordine piano/backlog identico
+PASS Statistiche coerenti con registri
+PASS Checkpoint coerente con ticket e stato
+PASS Ticket attivo non chiuso
+PASS Checkpoint con campi limitati
+PASS Gate approvati in ordine, non inferiti dal test
+PASS Marketplace ufficiale e identificatore plugin
+PASS Profilo e cap ECC
+PASS Nessuna auto-approvazione permessi o MCP aggiunto
+PASS Un hook locale, nessuna copia hook ECC
+PASS Riferimento hook valido
+PASS Claude importa le regole comuni
+PASS Skill locali obbligatorie con frontmatter coerente
+PASS Agente QA geometrico locale
+PASS Regola contestuale geometry.md
+PASS Regola contestuale editor.md
+PASS Hook checkpoint reale eseguito, contesto limitato
+PASS Hook fallback checkpoint assente
+PASS Hook fallback JSON errato
+PASS Hook rifiuta checkpoint sovradimensionato
+PASS Hook rifiuta ID invalido
+PASS Hook eseguito da percorso con spazi
+NOT_RUN: Claude Code non installato nel PATH; attivazione ECC e skill/agent runtime non provati.
+VERIFICA CONFIGURAZIONE LOCALE COMPLETATA; non è un test del plugin installato.
+
+NOT_RUN: suite applicativa e campioni STL non rieseguiti in V15: codice e campioni invariati. Runtime Claude/ECC, GPU, slicing, stampa fisica e compatibilita multipiattaforma non verificati.

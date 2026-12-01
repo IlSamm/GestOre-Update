@@ -1,0 +1,1 @@
+Campioni geometrici sperimentali, in mm. Non sono prodotti validati per stampa. I due campioni tangenti sono separati; non unirli nel medesimo solido. La parete sottile è una prova digitale, non di stampabilità. Controllare ogni modello nello slicer prima di stampare.

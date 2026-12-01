@@ -1,0 +1,2 @@
+-r app/requirements-dev.txt
+numpy>=2,<3

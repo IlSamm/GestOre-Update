@@ -1,0 +1,23 @@
+{
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": { "source": "github", "repo": "affaan-m/ECC" }
+    }
+  },
+  "enabledPlugins": { "ecc@ecc": true },
+  "env": {
+    "ECC_HOOK_PROFILE": "minimal",
+    "ECC_SESSION_START_MAX_CHARS": "2000",
+    "ECC_CONTEXT_MONITOR_COST_WARNINGS": "off"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.cjs\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": 1,
+  "agents": {
+    "morphix-3d-modeling-specialist": {
+      "domain": "Modellazione organica, solida e mesh",
+      "definition": ".claude/agents/morphix-3d-modeling-specialist.md"
+    },
+    "morphix-computational-geometry-engineer": {
+      "domain": "Kernel geometrico, CSG e algoritmi numerici",
+      "definition": ".claude/agents/morphix-computational-geometry-engineer.md"
+    },
+    "morphix-cad-engineer": {
+      "domain": "CAD parametrico e metrologia",
+      "definition": ".claude/agents/morphix-cad-engineer.md"
+    },
+    "morphix-procedural-generation-specialist": {
+      "domain": "Motori procedurali e ricette riutilizzabili",
+      "definition": ".claude/agents/morphix-procedural-generation-specialist.md"
+    },
+    "morphix-mechanical-engineer": {
+      "domain": "Meccanismi, incastri e cinematica",
+      "definition": ".claude/agents/morphix-mechanical-engineer.md"
+    },
+    "morphix-3d-printing-specialist": {
+      "domain": "Preparazione stampa e DfAM",
+      "definition": ".claude/agents/morphix-3d-printing-specialist.md"
+    },
+    "morphix-bambu-integration-specialist": {
+      "domain": "Bambu Studio, AMS e stampante reale",
+      "definition": ".claude/agents/morphix-bambu-integration-specialist.md"
+    },
+    "morphix-mesh-repair-specialist": {
+      "domain": "Diagnostica e riparazione mesh",
+      "definition": ".claude/agents/morphix-mesh-repair-specialist.md"
+    },
+    "morphix-3d-rendering-engineer": {
+      "domain": "Viewport, materiali e rendering",
+      "definition": ".claude/agents/morphix-3d-rendering-engineer.md"
+    },
+    "morphix-image-to-3d-specialist": {
+      "domain": "Immagini, vettorializzazione e ricostruzione 3D",
+      "definition": ".claude/agents/morphix-image-to-3d-specialist.md"
+    },
+    "morphix-3d-file-format-specialist": {
+      "domain": "Import/export, interoperabilità e formati",
+      "definition": ".claude/agents/morphix-3d-file-format-specialist.md"
+    },
+    "morphix-3d-ux-specialist": {
+      "domain": "UX di modellazione e accessibilità",
+      "definition": ".claude/agents/morphix-3d-ux-specialist.md"
+    },
+    "morphix-3d-quality-assurance": {
+      "domain": "QA indipendente, regressioni e prove",
+      "definition": ".claude/agents/morphix-3d-quality-assurance.md"
+    },
+    "morphix-performance-engineer": {
+      "domain": "Prestazioni CPU/GPU/RAM e stabilità",
+      "definition": ".claude/agents/morphix-performance-engineer.md"
+    },
+    "morphix-material-science-specialist": {
+      "domain": "Materiali e limiti fisici della stampa",
+      "definition": ".claude/agents/morphix-material-science-specialist.md"
+    },
+    "morphix-geometry-auditor": {
+      "domain": "Revisione indipendente dei solidi",
+      "definition": ".claude/agents/morphix-geometry-auditor.md"
+    }
+  },
+  "tickets": {
+    "G0-01": {
+      "spec": "K01",
+      "test": "T-K01",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-performance-engineer"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-02": {
+      "spec": "K01",
+      "test": "T-K01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-03": {
+      "spec": "K01",
+      "test": "T-K01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-04": {
+      "spec": "K02",
+      "test": "T-K02",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-05": {
+      "spec": "K01",
+      "test": "T-K01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-performance-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-06": {
+      "spec": "K03",
+      "test": "T-K03",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-performance-engineer"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-07": {
+      "spec": "P31",
+      "test": "T-P31",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-performance-engineer"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-08": {
+      "spec": "P32",
+      "test": "T-P32",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance",
+        "morphix-geometry-auditor"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G0-09": {
+      "spec": "P33",
+      "test": "T-P33",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance",
+        "morphix-geometry-auditor"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-01": {
+      "spec": "W02",
+      "test": "T-W02",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-02": {
+      "spec": "W01",
+      "test": "T-W01",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-03": {
+      "spec": "W01",
+      "test": "T-W01",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-3d-ux-specialist"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-04": {
+      "spec": "W02",
+      "test": "T-W02",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-performance-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-05": {
+      "spec": "N12",
+      "test": "T-N12",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-3d-file-format-specialist"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-06": {
+      "spec": "P34",
+      "test": "T-P34",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-performance-engineer"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G1-07": {
+      "spec": "P35",
+      "test": "T-P35",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-3d-ux-specialist"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G2-01": {
+      "spec": "I01",
+      "test": "T-I01",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-file-format-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G2-02": {
+      "spec": "I01",
+      "test": "T-I01",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G2-03": {
+      "spec": "I01",
+      "test": "T-I01",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-file-format-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G2-04": {
+      "spec": "I01",
+      "test": "T-I01",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-performance-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G2-05": {
+      "spec": "I01",
+      "test": "T-I01",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G3-01": {
+      "spec": "I02",
+      "test": "T-I02",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G3-02": {
+      "spec": "I03",
+      "test": "T-I03",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G3-03": {
+      "spec": "I04",
+      "test": "T-I04",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G3-04": {
+      "spec": "I05",
+      "test": "T-I05",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-file-format-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G4-01": {
+      "spec": "V01",
+      "test": "T-V01",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G4-02": {
+      "spec": "V01",
+      "test": "T-V01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G4-03": {
+      "spec": "V01",
+      "test": "T-V01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G4-04": {
+      "spec": "V01",
+      "test": "T-V01",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G5-01": {
+      "spec": "G01",
+      "test": "T-G01",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G5-02": {
+      "spec": "G02",
+      "test": "T-G02",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G5-03": {
+      "spec": "G01",
+      "test": "T-G01",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G5-04": {
+      "spec": "G02",
+      "test": "T-G02",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G5-05": {
+      "spec": "R01",
+      "test": "T-R01",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-01": {
+      "spec": "E01",
+      "test": "T-E01",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-02": {
+      "spec": "E02",
+      "test": "T-E02",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-bambu-integration-specialist",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-03": {
+      "spec": "E02",
+      "test": "T-E02",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-04": {
+      "spec": "E02",
+      "test": "T-E02",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-05": {
+      "spec": "Q01",
+      "test": "T-Q01",
+      "planning": [
+        "morphix-bambu-integration-specialist"
+      ],
+      "review": [
+        "morphix-bambu-integration-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-06": {
+      "spec": "Q01",
+      "test": "T-Q01",
+      "planning": [
+        "morphix-performance-engineer"
+      ],
+      "review": [
+        "morphix-performance-engineer",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-07": {
+      "spec": "N13",
+      "test": "T-N13",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-08": {
+      "spec": "N02",
+      "test": "T-N02",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-mechanical-engineer",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-09": {
+      "spec": "P20",
+      "test": "T-P20",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-10": {
+      "spec": "P21",
+      "test": "T-P21",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-11": {
+      "spec": "P22",
+      "test": "T-P22",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-12": {
+      "spec": "P23",
+      "test": "T-P23",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-13": {
+      "spec": "P27",
+      "test": "T-P27",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G6-14": {
+      "spec": "P36",
+      "test": "T-P36",
+      "planning": [
+        "morphix-bambu-integration-specialist"
+      ],
+      "review": [
+        "morphix-bambu-integration-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-01": {
+      "spec": "U01",
+      "test": "T-U01",
+      "planning": [
+        "morphix-3d-rendering-engineer"
+      ],
+      "review": [
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-02": {
+      "spec": "U02",
+      "test": "T-U02",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-03": {
+      "spec": "U02",
+      "test": "T-U02",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-04": {
+      "spec": "U01",
+      "test": "T-U01",
+      "planning": [
+        "morphix-3d-rendering-engineer"
+      ],
+      "review": [
+        "morphix-3d-rendering-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-05": {
+      "spec": "Q01",
+      "test": "T-Q01",
+      "planning": [
+        "morphix-performance-engineer"
+      ],
+      "review": [
+        "morphix-performance-engineer",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-06": {
+      "spec": "N01",
+      "test": "T-N01",
+      "planning": [
+        "morphix-mesh-repair-specialist"
+      ],
+      "review": [
+        "morphix-mesh-repair-specialist",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-07": {
+      "spec": "N03",
+      "test": "T-N03",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-08": {
+      "spec": "N05",
+      "test": "T-N05",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-09": {
+      "spec": "N06",
+      "test": "T-N06",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-geometry-auditor",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-10": {
+      "spec": "N09",
+      "test": "T-N09",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-11": {
+      "spec": "N14",
+      "test": "T-N14",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-12": {
+      "spec": "P01",
+      "test": "T-P01",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-13": {
+      "spec": "P02",
+      "test": "T-P02",
+      "planning": [
+        "morphix-3d-modeling-specialist"
+      ],
+      "review": [
+        "morphix-3d-modeling-specialist",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-14": {
+      "spec": "P03",
+      "test": "T-P03",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-15": {
+      "spec": "P04",
+      "test": "T-P04",
+      "planning": [
+        "morphix-3d-modeling-specialist"
+      ],
+      "review": [
+        "morphix-3d-modeling-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-16": {
+      "spec": "P05",
+      "test": "T-P05",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-17": {
+      "spec": "P06",
+      "test": "T-P06",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-18": {
+      "spec": "P07",
+      "test": "T-P07",
+      "planning": [
+        "morphix-3d-modeling-specialist"
+      ],
+      "review": [
+        "morphix-3d-modeling-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-19": {
+      "spec": "P09",
+      "test": "T-P09",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-20": {
+      "spec": "P37",
+      "test": "T-P37",
+      "planning": [
+        "morphix-3d-ux-specialist"
+      ],
+      "review": [
+        "morphix-3d-ux-specialist",
+        "morphix-performance-engineer",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-21": {
+      "spec": "R02",
+      "test": "T-R02",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-22": {
+      "spec": "R09",
+      "test": "T-R09",
+      "planning": [
+        "morphix-mesh-repair-specialist"
+      ],
+      "review": [
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G7-23": {
+      "spec": "R10",
+      "test": "T-R10",
+      "planning": [
+        "morphix-3d-rendering-engineer"
+      ],
+      "review": [
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-file-format-specialist",
+        "morphix-bambu-integration-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G8-01": {
+      "spec": "M01",
+      "test": "T-M01",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-cad-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G8-02": {
+      "spec": "M02",
+      "test": "T-M02",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G8-03": {
+      "spec": "M02",
+      "test": "T-M02",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G8-04": {
+      "spec": "M02",
+      "test": "T-M02",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G8-05": {
+      "spec": "M02",
+      "test": "T-M02",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-01": {
+      "spec": "M03",
+      "test": "T-M03",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-02": {
+      "spec": "M03",
+      "test": "T-M03",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-03": {
+      "spec": "M04",
+      "test": "T-M04",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-04": {
+      "spec": "M04",
+      "test": "T-M04",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-mechanical-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-05": {
+      "spec": "M04",
+      "test": "T-M04",
+      "planning": [
+        "morphix-mesh-repair-specialist"
+      ],
+      "review": [
+        "morphix-mesh-repair-specialist",
+        "morphix-mechanical-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-06": {
+      "spec": "N04",
+      "test": "T-N04",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G9-07": {
+      "spec": "R03",
+      "test": "T-R03",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-mechanical-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-01": {
+      "spec": "X01",
+      "test": "T-X01",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-02": {
+      "spec": "X02",
+      "test": "T-X02",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-mechanical-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-03": {
+      "spec": "X03",
+      "test": "T-X03",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-04": {
+      "spec": "X04",
+      "test": "T-X04",
+      "planning": [
+        "morphix-3d-modeling-specialist"
+      ],
+      "review": [
+        "morphix-3d-modeling-specialist",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-05": {
+      "spec": "X05",
+      "test": "T-X05",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-06": {
+      "spec": "X06",
+      "test": "T-X06",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-07": {
+      "spec": "X07",
+      "test": "T-X07",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-08": {
+      "spec": "X08",
+      "test": "T-X08",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-mechanical-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-09": {
+      "spec": "X09",
+      "test": "T-X09",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-10": {
+      "spec": "X10",
+      "test": "T-X10",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-11": {
+      "spec": "X11",
+      "test": "T-X11",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-13": {
+      "spec": "N07",
+      "test": "T-N07",
+      "planning": [
+        "morphix-material-science-specialist"
+      ],
+      "review": [
+        "morphix-material-science-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-rendering-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-14": {
+      "spec": "N08",
+      "test": "T-N08",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-mechanical-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-15": {
+      "spec": "N10",
+      "test": "T-N10",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-performance-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-16": {
+      "spec": "N11",
+      "test": "T-N11",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-17": {
+      "spec": "N15",
+      "test": "T-N15",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-20": {
+      "spec": "P11",
+      "test": "T-P11",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-19": {
+      "spec": "P10",
+      "test": "T-P10",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-21": {
+      "spec": "P12",
+      "test": "T-P12",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-image-to-3d-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-22": {
+      "spec": "P13",
+      "test": "T-P13",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-file-format-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-18": {
+      "spec": "P08",
+      "test": "T-P08",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-image-to-3d-specialist",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-23": {
+      "spec": "P14",
+      "test": "T-P14",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-modeling-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-24": {
+      "spec": "P15",
+      "test": "T-P15",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-25": {
+      "spec": "P16",
+      "test": "T-P16",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-26": {
+      "spec": "P17",
+      "test": "T-P17",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-27": {
+      "spec": "P18",
+      "test": "T-P18",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-mechanical-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-28": {
+      "spec": "P19",
+      "test": "T-P19",
+      "planning": [
+        "morphix-cad-engineer"
+      ],
+      "review": [
+        "morphix-cad-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-29": {
+      "spec": "P24",
+      "test": "T-P24",
+      "planning": [
+        "morphix-material-science-specialist"
+      ],
+      "review": [
+        "morphix-material-science-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-30": {
+      "spec": "P25",
+      "test": "T-P25",
+      "planning": [
+        "morphix-bambu-integration-specialist"
+      ],
+      "review": [
+        "morphix-bambu-integration-specialist",
+        "morphix-3d-file-format-specialist",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-31": {
+      "spec": "P26",
+      "test": "T-P26",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-bambu-integration-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-32": {
+      "spec": "P28",
+      "test": "T-P28",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-33": {
+      "spec": "P29",
+      "test": "T-P29",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-3d-ux-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-34": {
+      "spec": "P30",
+      "test": "T-P30",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-35": {
+      "spec": "P38",
+      "test": "T-P38",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-procedural-generation-specialist"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-36": {
+      "spec": "R04",
+      "test": "T-R04",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-37": {
+      "spec": "R05",
+      "test": "T-R05",
+      "planning": [
+        "morphix-computational-geometry-engineer"
+      ],
+      "review": [
+        "morphix-computational-geometry-engineer",
+        "morphix-cad-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-38": {
+      "spec": "R06",
+      "test": "T-R06",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-39": {
+      "spec": "R07",
+      "test": "T-R07",
+      "planning": [
+        "morphix-image-to-3d-specialist"
+      ],
+      "review": [
+        "morphix-image-to-3d-specialist",
+        "morphix-computational-geometry-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-40": {
+      "spec": "R08",
+      "test": "T-R08",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-procedural-generation-specialist",
+        "morphix-3d-printing-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-41": {
+      "spec": "R11",
+      "test": "T-R11",
+      "planning": [
+        "morphix-mechanical-engineer"
+      ],
+      "review": [
+        "morphix-mechanical-engineer",
+        "morphix-cad-engineer",
+        "morphix-material-science-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-42": {
+      "spec": "R12",
+      "test": "T-R12",
+      "planning": [
+        "morphix-3d-file-format-specialist"
+      ],
+      "review": [
+        "morphix-3d-file-format-specialist",
+        "morphix-mesh-repair-specialist",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-43": {
+      "spec": "R13",
+      "test": "T-R13",
+      "planning": [
+        "morphix-3d-printing-specialist"
+      ],
+      "review": [
+        "morphix-3d-printing-specialist",
+        "morphix-bambu-integration-specialist",
+        "morphix-performance-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-44": {
+      "spec": "R14",
+      "test": "T-R14",
+      "planning": [
+        "morphix-procedural-generation-specialist"
+      ],
+      "review": [
+        "morphix-procedural-generation-specialist",
+        "morphix-cad-engineer",
+        "morphix-3d-quality-assurance"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    },
+    "G10-12": {
+      "spec": "Q01",
+      "test": "T-Q01",
+      "planning": [
+        "morphix-3d-quality-assurance"
+      ],
+      "review": [
+        "morphix-3d-quality-assurance",
+        "morphix-performance-engineer",
+        "morphix-3d-printing-specialist",
+        "morphix-bambu-integration-specialist"
+      ],
+      "note": "Ruoli minimi pertinenti; aggiungere altri solo per rischio documentato. Revisori non implementano."
+    }
+  }
+}

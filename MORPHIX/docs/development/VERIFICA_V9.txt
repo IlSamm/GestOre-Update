@@ -1,0 +1,135 @@
+MORPHIX V9 — evidenze effettive della consegna
+Linux-6.18.57-x86_64-with-glibc2.41
+Python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Node v22.16.0
+Pillow 12.3.0; Shapely 2.1.2; trimesh 4.11.1; NumPy 2.3.5
+
+JS: node --check app/web/app.js e hook PASS.
+Claude Code assente dal PATH; clone ECC fallito per DNS. Plugin, installazione e runtime non eseguiti. Nessun test fisico, Bambu Studio, WebGL GPU, Mac/Windows o CI remoto eseguito. Nessun gate approvato.
+
+=== Suite app + legacy, STL e smoke API ===
+MORPHIX verifica locale Linux-6.18.57-x86_64-with-glibc2.41 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+
+SUITE app
+test_bad_zip (test_export_qa.ExportQA.test_bad_zip) ... ok
+test_compare_volume (test_export_qa.ExportQA.test_compare_volume) ... ok
+test_duplicate_id (test_export_qa.ExportQA.test_duplicate_id) ... ok
+test_index (test_export_qa.ExportQA.test_index) ... ok
+test_material (test_export_qa.ExportQA.test_material) ... ok
+test_nan (test_export_qa.ExportQA.test_nan) ... ok
+test_reference (test_export_qa.ExportQA.test_reference) ... ok
+test_transform (test_export_qa.ExportQA.test_transform) ... ok
+test_unit (test_export_qa.ExportQA.test_unit) ... ok
+test_unknown_mode (test_export_qa.ExportQA.test_unknown_mode) ... ok
+test_writer_enforces_reader (test_export_qa.ExportQA.test_writer_enforces_reader) ... ok
+test_3mf_independent (test_g0.G0.test_3mf_independent) ... ok
+test_analytic_profiles (test_g0.G0.test_analytic_profiles) ... ok
+test_bad_height (test_g0.G0.test_bad_height) ... ok
+test_curve_budget (test_g0.G0.test_curve_budget) ... ok
+test_degenerate (test_g0.G0.test_degenerate) ... ok
+test_duplicate (test_g0.G0.test_duplicate) ... ok
+test_float32_collapse (test_g0.G0.test_float32_collapse) ... ok
+test_index (test_g0.G0.test_index) ... ok
+test_invalid_3mf_rejected (test_g0.G0.test_invalid_3mf_rejected) ... ok
+test_invalid_curve (test_g0.G0.test_invalid_curve) ... ok
+test_invalid_profile (test_g0.G0.test_invalid_profile) ... ok
+test_negative (test_g0.G0.test_negative) ... ok
+test_nonfinite (test_g0.G0.test_nonfinite) ... ok
+test_open (test_g0.G0.test_open) ... ok
+test_tangent_blocked_and_split (test_g0.G0.test_tangent_blocked_and_split) ... ok
+test_truncated_stl (test_g0.G0.test_truncated_stl) ... ok
+test_vertex_fan (test_g0.G0.test_vertex_fan) ... ok
+test_blank (test_image_lab.Tests.test_blank) ... ok
+test_border_preserves_internal_white (test_image_lab.Tests.test_border_preserves_internal_white) ... ok
+test_dimensions (test_image_lab.Tests.test_dimensions) ... ok
+test_hole (test_image_lab.Tests.test_hole) ... ok
+test_invalid_options (test_image_lab.Tests.test_invalid_options) ... ok
+test_islands (test_image_lab.Tests.test_islands) ... ok
+test_partition (test_image_lab.Tests.test_partition) ... ok
+test_recolor (test_image_lab.Tests.test_recolor) ... ok
+test_stl_3mf (test_image_lab.Tests.test_stl_3mf) ... ok
+test_formats (test_studio.StudioTests.test_formats) ... ok
+test_generators (test_studio.StudioTests.test_generators) ... ok
+test_holes (test_studio.StudioTests.test_holes) ... ok
+test_layers (test_studio.StudioTests.test_layers) ... ok
+test_multi (test_studio.StudioTests.test_multi) ... ok
+test_reject (test_studio.StudioTests.test_reject) ... ok
+test_resolution (test_studio.StudioTests.test_resolution) ... ok
+test_shipped_sample (test_studio.StudioTests.test_shipped_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 4.790s
+
+OK
+
+SUITE legacy_clicker
+test_3mf (test_engine.TestEngine.test_3mf) ... ok
+test_dimensions (test_engine.TestEngine.test_dimensions) ... ok
+test_image (test_engine.TestEngine.test_image) ... ok
+test_invalid (test_engine.TestEngine.test_invalid) ... ok
+test_standard (test_engine.TestEngine.test_standard) ... ok
+test_stl (test_engine.TestEngine.test_stl) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.800s
+
+OK
+STL PASS 01_quadrato.stl
+STL PASS 02_rettangolo.stl
+STL PASS 03_concavo.stl
+STL PASS 04_foro.stl
+STL PASS 05_due_fori.stl
+STL PASS 06_isole.stl
+STL PASS 07_isola_nel_foro.stl
+STL PASS 08_parete_0.2.stl
+STL PASS 09_cerchio_D5.0.stl
+STL PASS 10_cerchio_D30.stl
+STL PASS 11_cerchio_D100.stl
+STL PASS 12_anello.stl
+STL PASS tangente_separato_1.stl
+STL PASS tangente_separato_2.stl
+API PASS: build, STL, 3MF e input invalido
+API STUDIO PASS: generazione, snapshot STL/3MF/parti e revisione mancante
+VERIFICA COMPLETATA. Non equivale a collaudo browser, slicer o stampa.
+
+=== Configurazione e hook offline ===
+PASS 60 ticket univoci (baseline 60)
+PASS 165 passaggi univoci (baseline 165)
+PASS 33 protocolli e 79 comandi univoci
+PASS Tracciabilità ticket -> specifica -> test
+PASS Dipendenze elementari risolte
+PASS Checkpoint coerente con ticket e stato
+PASS Ticket attivo non chiuso
+PASS Checkpoint con campi limitati
+PASS Gate approvati in ordine, non inferiti dal test
+PASS Marketplace ufficiale e identificatore plugin
+PASS Profilo e cap ECC
+PASS Nessuna auto-approvazione permessi o MCP aggiunto
+PASS Un hook locale, nessuna copia hook ECC
+PASS Riferimento hook valido
+PASS Claude importa le regole comuni
+PASS Tre skill locali con frontmatter coerente
+PASS Agente QA geometrico locale
+PASS Regola contestuale geometry.md
+PASS Regola contestuale editor.md
+PASS Hook checkpoint reale eseguito, contesto limitato
+PASS Hook fallback checkpoint assente
+PASS Hook fallback JSON errato
+PASS Hook rifiuta checkpoint sovradimensionato
+PASS Hook rifiuta ID invalido
+PASS Hook eseguito da percorso con spazi
+NOT_RUN: Claude Code non installato nel PATH; attivazione ECC e skill/agent runtime non provati.
+VERIFICA CONFIGURAZIONE LOCALE COMPLETATA; non è un test del plugin installato.
+
+=== Contesto mirato ===
+PASS 60/60 contesti ticket, passaggi, protocollo e scheda
+PASS ticket sconosciuto rifiutato
+
+=== Browser bridge V9 (backend HTTP reale, fallback software) ===
+GPU {'available': False, 'meshes': 0, 'error': None}
+sample image PASS 60 × 60 × 4.6 mm · 3904 triangoli
+download STL PASS
+tray PASS 60 × 40 × 16 mm · 36 triangoli
+project save PASS morphix.project.json
+Stale generation PASS
+Stale download PASS

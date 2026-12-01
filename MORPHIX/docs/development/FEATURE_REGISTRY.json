@@ -1,0 +1,6908 @@
+{
+  "schemaVersion": 1,
+  "source": "generated from canonical CSV, specification headings, checkpoint and conservative evidence map",
+  "checkpoint": {
+    "schemaVersion": 1,
+    "activeTicket": "G0-01",
+    "status": "IN_PROGRESS",
+    "lastResult": "V15: routing specialistico locale e skill aggiunti; nessun gate approvato, codice applicativo invariato.",
+    "nextAction": "Verificare runtime ECC e specialisti; eseguire morphix-audit, agent_route e G0-01: riprodurre ambiente Mac/Windows, congelare dipendenze compatibili e preparare spike kernel.",
+    "blocker": "Runtime Claude Code/ECC, test Mac/Windows, Bambu Studio e stampa fisica non disponibili nell'ambiente di consegna; kernel definitivo non selezionato.",
+    "evidence": "docs/development/VERIFICA_V15.txt; docs/development/VERIFICA_V14.txt",
+    "approvedGates": []
+  },
+  "features": [
+    {
+      "id": "K01",
+      "title": "Riproduzione e scelta del kernel (G0)",
+      "tickets": [
+        "G0-01",
+        "G0-02",
+        "G0-03",
+        "G0-05"
+      ],
+      "steps": [
+        "K01.01",
+        "K01.02",
+        "K01.03",
+        "K01.04",
+        "K01.05"
+      ],
+      "protocols": [
+        "T-K01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "layered",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "circle",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K02",
+      "title": "Validatore geometrico indipendente (G0)",
+      "tickets": [
+        "G0-04"
+      ],
+      "steps": [
+        "K02.01",
+        "K02.02",
+        "K02.03",
+        "K02.04",
+        "K02.05"
+      ],
+      "protocols": [
+        "T-K02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/geometry_qa.py",
+            "symbol": "validate",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Validatore parziale; riparazione Mesh Doctor non dimostrata.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K03",
+      "title": "Curve, CSG e riparazione conservativa (G0)",
+      "tickets": [
+        "G0-06"
+      ],
+      "steps": [
+        "K03.01",
+        "K03.02",
+        "K03.03",
+        "K03.04",
+        "K03.05"
+      ],
+      "protocols": [
+        "T-K03"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "layered",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "circle",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W01",
+      "title": "Progetto locale e recupero (G1)",
+      "tickets": [
+        "G1-02",
+        "G1-03"
+      ],
+      "steps": [
+        "W01.01",
+        "W01.02",
+        "W01.03",
+        "W01.04",
+        "W01.05"
+      ],
+      "protocols": [
+        "T-W01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/server.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/app.js",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/index.html",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "verifica.py",
+          "docs/development/TEST_BROWSER_V9.py"
+        ],
+        "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati.",
+        "test_lookup": [
+          {
+            "path": "verifica.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "docs/development/TEST_BROWSER_V9.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W02",
+      "title": "Workspace originale e macchina a stati (G1)",
+      "tickets": [
+        "G1-01",
+        "G1-04"
+      ],
+      "steps": [
+        "W02.01",
+        "W02.02",
+        "W02.03",
+        "W02.04",
+        "W02.05"
+      ],
+      "protocols": [
+        "T-W02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/server.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/app.js",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/index.html",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "verifica.py",
+          "docs/development/TEST_BROWSER_V9.py"
+        ],
+        "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati.",
+        "test_lookup": [
+          {
+            "path": "verifica.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "docs/development/TEST_BROWSER_V9.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I01",
+      "title": "Importazione multipla e decodifica (G2)",
+      "tickets": [
+        "G2-01",
+        "G2-02",
+        "G2-03",
+        "G2-04",
+        "G2-05"
+      ],
+      "steps": [
+        "I01.01",
+        "I01.02",
+        "I01.03",
+        "I01.04",
+        "I01.05"
+      ],
+      "protocols": [
+        "T-I01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "read_asset",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "compose",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Import e composizione raster prototipali, risoluzione e formati limitati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I02",
+      "title": "Editor fotografico non distruttivo (G3)",
+      "tickets": [
+        "G3-01"
+      ],
+      "steps": [
+        "I02.01",
+        "I02.02",
+        "I02.03",
+        "I02.04",
+        "I02.05"
+      ],
+      "protocols": [
+        "T-I02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "read_asset",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "compose",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Import e composizione raster prototipali, risoluzione e formati limitati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I03",
+      "title": "Maschere, sfondo e pennelli (G3)",
+      "tickets": [
+        "G3-02"
+      ],
+      "steps": [
+        "I03.01",
+        "I03.02",
+        "I03.03",
+        "I03.04",
+        "I03.05"
+      ],
+      "protocols": [
+        "T-I03"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/image_lab.py",
+            "symbol": "foreground",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_image_lab.py"
+        ],
+        "limit": "Rimozione sfondo, non editor maschere completo.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_image_lab.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I04",
+      "title": "Composizione di immagini e batch (G3)",
+      "tickets": [
+        "G3-03"
+      ],
+      "steps": [
+        "I04.01",
+        "I04.02",
+        "I04.03",
+        "I04.04",
+        "I04.05"
+      ],
+      "protocols": [
+        "T-I04"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "read_asset",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "compose",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Import e composizione raster prototipali, risoluzione e formati limitati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I05",
+      "title": "Palette e materiali (G3)",
+      "tickets": [
+        "G3-04"
+      ],
+      "steps": [
+        "I05.01",
+        "I05.02",
+        "I05.03",
+        "I05.04",
+        "I05.05"
+      ],
+      "protocols": [
+        "T-I05"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "read_asset",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "compose",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Import e composizione raster prototipali, risoluzione e formati limitati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V01",
+      "title": "Vettorializzazione e topologia condivisa (G4)",
+      "tickets": [
+        "G4-01",
+        "G4-02",
+        "G4-03",
+        "G4-04"
+      ],
+      "steps": [
+        "V01.01",
+        "V01.02",
+        "V01.03",
+        "V01.04",
+        "V01.05"
+      ],
+      "protocols": [
+        "T-V01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/image_lab.py",
+            "symbol": "build_image",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_image_lab.py",
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_image_lab.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G01",
+      "title": "Basi e solidi parametrici (G5)",
+      "tickets": [
+        "G5-01",
+        "G5-03"
+      ],
+      "steps": [
+        "G01.01",
+        "G01.02",
+        "G01.03",
+        "G01.04",
+        "G01.05"
+      ],
+      "protocols": [
+        "T-G01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "layered",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "circle",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "title": "Rilievo, incisione, intarsio e modello senza base (G5)",
+      "tickets": [
+        "G5-02",
+        "G5-04"
+      ],
+      "steps": [
+        "G02.01",
+        "G02.02",
+        "G02.03",
+        "G02.04",
+        "G02.05"
+      ],
+      "protocols": [
+        "T-G02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/image_lab.py",
+            "symbol": "build_image",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_image_lab.py",
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_image_lab.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "title": "STL di produzione (G6)",
+      "tickets": [
+        "G6-01"
+      ],
+      "steps": [
+        "E01.01",
+        "E01.02",
+        "E01.03",
+        "E01.04",
+        "E01.05"
+      ],
+      "protocols": [
+        "T-E01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "stl",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/geometry_qa.py",
+            "symbol": "validate_binary_stl",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "STL e rilettura parziali, prove di produzione mancanti.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "title": "3MF, formati e preflight (G6)",
+      "tickets": [
+        "G6-02",
+        "G6-03",
+        "G6-04"
+      ],
+      "steps": [
+        "E02.01",
+        "E02.02",
+        "E02.03",
+        "E02.04",
+        "E02.05"
+      ],
+      "protocols": [
+        "T-E02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "three_mf",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/export_qa.py",
+            "symbol": "read_export",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_export_qa.py"
+        ],
+        "limit": "Profilo core 3MF limitato, no collaudo slicer.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_export_qa.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U01",
+      "title": "Viewport 3D e camera (G7)",
+      "tickets": [
+        "G7-01",
+        "G7-04"
+      ],
+      "steps": [
+        "U01.01",
+        "U01.02",
+        "U01.03",
+        "U01.04",
+        "U01.05"
+      ],
+      "protocols": [
+        "T-U01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/server.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/app.js",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/index.html",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "verifica.py",
+          "docs/development/TEST_BROWSER_V9.py"
+        ],
+        "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati.",
+        "test_lookup": [
+          {
+            "path": "verifica.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "docs/development/TEST_BROWSER_V9.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U02",
+      "title": "Comandi di modellazione e misurazione (G7)",
+      "tickets": [
+        "G7-02",
+        "G7-03"
+      ],
+      "steps": [
+        "U02.01",
+        "U02.02",
+        "U02.03",
+        "U02.04",
+        "U02.05"
+      ],
+      "protocols": [
+        "T-U02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/server.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/app.js",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/web/index.html",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "verifica.py",
+          "docs/development/TEST_BROWSER_V9.py"
+        ],
+        "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati.",
+        "test_lookup": [
+          {
+            "path": "verifica.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "docs/development/TEST_BROWSER_V9.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M01",
+      "title": "Clicker: profilo switch e coupon (G8)",
+      "tickets": [
+        "G8-01"
+      ],
+      "steps": [
+        "M01.01",
+        "M01.02",
+        "M01.03",
+        "M01.04",
+        "M01.05"
+      ],
+      "protocols": [
+        "T-M01"
+      ],
+      "evidence": {
+        "kind": "LEGACY",
+        "source": [
+          {
+            "path": "legacy_clicker/forma/engine.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "legacy_clicker/tests/test_engine.py"
+        ],
+        "limit": "Solo prototipo storico, meccanica fisica non verificata.",
+        "test_lookup": [
+          {
+            "path": "legacy_clicker/tests/test_engine.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "title": "Clicker: base, pulsante e multi-switch (G8)",
+      "tickets": [
+        "G8-02",
+        "G8-03",
+        "G8-04",
+        "G8-05"
+      ],
+      "steps": [
+        "M02.01",
+        "M02.02",
+        "M02.03",
+        "M02.04",
+        "M02.05"
+      ],
+      "protocols": [
+        "T-M02"
+      ],
+      "evidence": {
+        "kind": "LEGACY",
+        "source": [
+          {
+            "path": "legacy_clicker/forma/engine.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "legacy_clicker/tests/test_engine.py"
+        ],
+        "limit": "Solo prototipo storico, meccanica fisica non verificata.",
+        "test_lookup": [
+          {
+            "path": "legacy_clicker/tests/test_engine.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "title": "Flexi: giunto e standard connettori (G9)",
+      "tickets": [
+        "G9-01",
+        "G9-02"
+      ],
+      "steps": [
+        "M03.01",
+        "M03.02",
+        "M03.03",
+        "M03.04",
+        "M03.05"
+      ],
+      "protocols": [
+        "T-M03"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "M04",
+      "title": "Flexi: creature modulari e conversione (G9)",
+      "tickets": [
+        "G9-03",
+        "G9-04",
+        "G9-05"
+      ],
+      "steps": [
+        "M04.01",
+        "M04.02",
+        "M04.03",
+        "M04.04",
+        "M04.05"
+      ],
+      "protocols": [
+        "T-M04"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X01",
+      "title": "Keychain: portachiavi, QR e NFC (G10)",
+      "tickets": [
+        "G10-01"
+      ],
+      "steps": [
+        "X01.01",
+        "X01.02",
+        "X01.03",
+        "X01.04",
+        "X01.05"
+      ],
+      "protocols": [
+        "T-X01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X02",
+      "title": "Magnet: sedi e ritenzione (G10)",
+      "tickets": [
+        "G10-02"
+      ],
+      "steps": [
+        "X02.01",
+        "X02.02",
+        "X02.03",
+        "X02.04",
+        "X02.05"
+      ],
+      "protocols": [
+        "T-X02"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X03",
+      "title": "Logo: font, insegne e luce (G10)",
+      "tickets": [
+        "G10-03"
+      ],
+      "steps": [
+        "X03.01",
+        "X03.02",
+        "X03.03",
+        "X03.04",
+        "X03.05"
+      ],
+      "protocols": [
+        "T-X03"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X04",
+      "title": "Figure: statuette e incastri (G10)",
+      "tickets": [
+        "G10-04"
+      ],
+      "steps": [
+        "X04.01",
+        "X04.02",
+        "X04.03",
+        "X04.04",
+        "X04.05"
+      ],
+      "protocols": [
+        "T-X04"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X05",
+      "title": "Fidget: meccanismi parametrici (G10)",
+      "tickets": [
+        "G10-05"
+      ],
+      "steps": [
+        "X05.01",
+        "X05.02",
+        "X05.03",
+        "X05.04",
+        "X05.05"
+      ],
+      "protocols": [
+        "T-X05"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X06",
+      "title": "Art: bassorilievi, litofanie e pannelli (G10)",
+      "tickets": [
+        "G10-06"
+      ],
+      "steps": [
+        "X06.01",
+        "X06.02",
+        "X06.03",
+        "X06.04",
+        "X06.05"
+      ],
+      "protocols": [
+        "T-X06"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/image_lab.py",
+            "symbol": "build_image",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_image_lab.py",
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_image_lab.py",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X07",
+      "title": "Utility: organizer e sistemi modulari (G10)",
+      "tickets": [
+        "G10-07"
+      ],
+      "steps": [
+        "X07.01",
+        "X07.02",
+        "X07.03",
+        "X07.04",
+        "X07.05"
+      ],
+      "protocols": [
+        "T-X07"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/studio.py",
+            "symbol": "build",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_studio.py"
+        ],
+        "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_studio.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X08",
+      "title": "Engineering: scocche e componenti tecnici (G10)",
+      "tickets": [
+        "G10-08"
+      ],
+      "steps": [
+        "X08.01",
+        "X08.02",
+        "X08.03",
+        "X08.04",
+        "X08.05"
+      ],
+      "protocols": [
+        "T-X08"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X09",
+      "title": "Library, Print e Render (G10)",
+      "tickets": [
+        "G10-09"
+      ],
+      "steps": [
+        "X09.01",
+        "X09.02",
+        "X09.03",
+        "X09.04",
+        "X09.05"
+      ],
+      "protocols": [
+        "T-X09"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X10",
+      "title": "Ricostruzione 3D multi-foto (G10)",
+      "tickets": [
+        "G10-10"
+      ],
+      "steps": [
+        "X10.01",
+        "X10.02",
+        "X10.03",
+        "X10.04",
+        "X10.05"
+      ],
+      "protocols": [
+        "T-X10"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "X11",
+      "title": "IA opzionale, offline e comandi validati (G10)",
+      "tickets": [
+        "G10-11"
+      ],
+      "steps": [
+        "X11.01",
+        "X11.02",
+        "X11.03",
+        "X11.04",
+        "X11.05"
+      ],
+      "protocols": [
+        "T-X11"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "Q01",
+      "title": "Benchmark, collaudo e rilascio personale (G6/G7/G10)",
+      "tickets": [
+        "G6-05",
+        "G6-06",
+        "G7-05",
+        "G10-12"
+      ],
+      "steps": [
+        "Q01.01",
+        "Q01.02",
+        "Q01.03",
+        "Q01.04",
+        "Q01.05"
+      ],
+      "protocols": [
+        "T-Q01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "verifica.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "scripts/verify_development.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N01",
+      "title": "Mesh Doctor (G7)",
+      "tickets": [
+        "G7-06"
+      ],
+      "steps": [
+        "N01.01",
+        "N01.02",
+        "N01.03",
+        "N01.04",
+        "N01.05"
+      ],
+      "protocols": [
+        "T-N01"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/geometry_qa.py",
+            "symbol": "validate",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Validatore parziale; riparazione Mesh Doctor non dimostrata.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N02",
+      "title": "Tolerance Lab (G6)",
+      "tickets": [
+        "G6-08"
+      ],
+      "steps": [
+        "N02.01",
+        "N02.02",
+        "N02.03",
+        "N02.04",
+        "N02.05"
+      ],
+      "protocols": [
+        "T-N02"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N03",
+      "title": "Printability Heatmap (G7)",
+      "tickets": [
+        "G7-07"
+      ],
+      "steps": [
+        "N03.01",
+        "N03.02",
+        "N03.03",
+        "N03.04",
+        "N03.05"
+      ],
+      "protocols": [
+        "T-N03"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N04",
+      "title": "Smart Assembly (G9)",
+      "tickets": [
+        "G9-06"
+      ],
+      "steps": [
+        "N04.01",
+        "N04.02",
+        "N04.03",
+        "N04.04",
+        "N04.05"
+      ],
+      "protocols": [
+        "T-N04"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N05",
+      "title": "Parametric Timeline (G7)",
+      "tickets": [
+        "G7-08"
+      ],
+      "steps": [
+        "N05.01",
+        "N05.02",
+        "N05.03",
+        "N05.04",
+        "N05.05"
+      ],
+      "protocols": [
+        "T-N05"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N06",
+      "title": "Model Compare (G7)",
+      "tickets": [
+        "G7-09"
+      ],
+      "steps": [
+        "N06.01",
+        "N06.02",
+        "N06.03",
+        "N06.04",
+        "N06.05"
+      ],
+      "protocols": [
+        "T-N06"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N07",
+      "title": "Material Studio (G10)",
+      "tickets": [
+        "G10-13"
+      ],
+      "steps": [
+        "N07.01",
+        "N07.02",
+        "N07.03",
+        "N07.04",
+        "N07.05"
+      ],
+      "protocols": [
+        "T-N07"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N08",
+      "title": "Smart Split (G10)",
+      "tickets": [
+        "G10-14"
+      ],
+      "steps": [
+        "N08.01",
+        "N08.02",
+        "N08.03",
+        "N08.04",
+        "N08.05"
+      ],
+      "protocols": [
+        "T-N08"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N09",
+      "title": "Reference Workspace (G7)",
+      "tickets": [
+        "G7-10"
+      ],
+      "steps": [
+        "N09.01",
+        "N09.02",
+        "N09.03",
+        "N09.04",
+        "N09.05"
+      ],
+      "protocols": [
+        "T-N09"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N10",
+      "title": "Variant Generator (G10)",
+      "tickets": [
+        "G10-15"
+      ],
+      "steps": [
+        "N10.01",
+        "N10.02",
+        "N10.03",
+        "N10.04",
+        "N10.05"
+      ],
+      "protocols": [
+        "T-N10"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N11",
+      "title": "Component Builder (G10)",
+      "tickets": [
+        "G10-16"
+      ],
+      "steps": [
+        "N11.01",
+        "N11.02",
+        "N11.03",
+        "N11.04",
+        "N11.05"
+      ],
+      "protocols": [
+        "T-N11"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N12",
+      "title": "Project Doctor (G1)",
+      "tickets": [
+        "G1-05"
+      ],
+      "steps": [
+        "N12.01",
+        "N12.02",
+        "N12.03",
+        "N12.04",
+        "N12.05"
+      ],
+      "protocols": [
+        "T-N12"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N13",
+      "title": "Export Inspector (G6)",
+      "tickets": [
+        "G6-07"
+      ],
+      "steps": [
+        "N13.01",
+        "N13.02",
+        "N13.03",
+        "N13.04",
+        "N13.05"
+      ],
+      "protocols": [
+        "T-N13"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/engine.py",
+            "symbol": "three_mf",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/export_qa.py",
+            "symbol": "read_export",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_export_qa.py"
+        ],
+        "limit": "Profilo core 3MF limitato, no collaudo slicer.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_export_qa.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N14",
+      "title": "Command Palette (G7)",
+      "tickets": [
+        "G7-11"
+      ],
+      "steps": [
+        "N14.01",
+        "N14.02",
+        "N14.03",
+        "N14.04",
+        "N14.05"
+      ],
+      "protocols": [
+        "T-N14"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "N15",
+      "title": "AI Design Assistant (G10)",
+      "tickets": [
+        "G10-17"
+      ],
+      "steps": [
+        "N15.01",
+        "N15.02",
+        "N15.03",
+        "N15.04",
+        "N15.05"
+      ],
+      "protocols": [
+        "T-N15"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P01",
+      "title": "Sketch Studio (G7)",
+      "tickets": [
+        "G7-12"
+      ],
+      "steps": [
+        "P01.01",
+        "P01.02",
+        "P01.03",
+        "P01.04",
+        "P01.05"
+      ],
+      "protocols": [
+        "T-P01"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P02",
+      "title": "Sculpt Studio (G7)",
+      "tickets": [
+        "G7-13"
+      ],
+      "steps": [
+        "P02.01",
+        "P02.02",
+        "P02.03",
+        "P02.04",
+        "P02.05"
+      ],
+      "protocols": [
+        "T-P02"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P03",
+      "title": "Surface Studio (G7)",
+      "tickets": [
+        "G7-14"
+      ],
+      "steps": [
+        "P03.01",
+        "P03.02",
+        "P03.03",
+        "P03.04",
+        "P03.05"
+      ],
+      "protocols": [
+        "T-P03"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P04",
+      "title": "Model Modifier (G7)",
+      "tickets": [
+        "G7-15"
+      ],
+      "steps": [
+        "P04.01",
+        "P04.02",
+        "P04.03",
+        "P04.04",
+        "P04.05"
+      ],
+      "protocols": [
+        "T-P04"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P05",
+      "title": "Smart Hollow (G7)",
+      "tickets": [
+        "G7-16"
+      ],
+      "steps": [
+        "P05.01",
+        "P05.02",
+        "P05.03",
+        "P05.04",
+        "P05.05"
+      ],
+      "protocols": [
+        "T-P05"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P06",
+      "title": "Pattern Studio (G7)",
+      "tickets": [
+        "G7-17"
+      ],
+      "steps": [
+        "P06.01",
+        "P06.02",
+        "P06.03",
+        "P06.04",
+        "P06.05"
+      ],
+      "protocols": [
+        "T-P06"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P07",
+      "title": "Texture Studio (G7)",
+      "tickets": [
+        "G7-18"
+      ],
+      "steps": [
+        "P07.01",
+        "P07.02",
+        "P07.03",
+        "P07.04",
+        "P07.05"
+      ],
+      "protocols": [
+        "T-P07"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P08",
+      "title": "Reverse Engineering (G10)",
+      "tickets": [
+        "G10-18"
+      ],
+      "steps": [
+        "P08.01",
+        "P08.02",
+        "P08.03",
+        "P08.04",
+        "P08.05"
+      ],
+      "protocols": [
+        "T-P08"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P09",
+      "title": "Parametric Templates (G7)",
+      "tickets": [
+        "G7-19"
+      ],
+      "steps": [
+        "P09.01",
+        "P09.02",
+        "P09.03",
+        "P09.04",
+        "P09.05"
+      ],
+      "protocols": [
+        "T-P09"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P10",
+      "title": "Photo to Figure (G10)",
+      "tickets": [
+        "G10-19"
+      ],
+      "steps": [
+        "P10.01",
+        "P10.02",
+        "P10.03",
+        "P10.04",
+        "P10.05"
+      ],
+      "protocols": [
+        "T-P10"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P11",
+      "title": "Scan Studio (G10)",
+      "tickets": [
+        "G10-20"
+      ],
+      "steps": [
+        "P11.01",
+        "P11.02",
+        "P11.03",
+        "P11.04",
+        "P11.05"
+      ],
+      "protocols": [
+        "T-P11"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P12",
+      "title": "Blueprint to 3D (G10)",
+      "tickets": [
+        "G10-21"
+      ],
+      "steps": [
+        "P12.01",
+        "P12.02",
+        "P12.03",
+        "P12.04",
+        "P12.05"
+      ],
+      "protocols": [
+        "T-P12"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P13",
+      "title": "STL to Editable Model (G10)",
+      "tickets": [
+        "G10-22"
+      ],
+      "steps": [
+        "P13.01",
+        "P13.02",
+        "P13.03",
+        "P13.04",
+        "P13.05"
+      ],
+      "protocols": [
+        "T-P13"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P14",
+      "title": "Egg Maker (G10)",
+      "tickets": [
+        "G10-23"
+      ],
+      "steps": [
+        "P14.01",
+        "P14.02",
+        "P14.03",
+        "P14.04",
+        "P14.05"
+      ],
+      "protocols": [
+        "T-P14"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P15",
+      "title": "Stamp Maker (G10)",
+      "tickets": [
+        "G10-24"
+      ],
+      "steps": [
+        "P15.01",
+        "P15.02",
+        "P15.03",
+        "P15.04",
+        "P15.05"
+      ],
+      "protocols": [
+        "T-P15"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P16",
+      "title": "Lamp Maker (G10)",
+      "tickets": [
+        "G10-25"
+      ],
+      "steps": [
+        "P16.01",
+        "P16.02",
+        "P16.03",
+        "P16.04",
+        "P16.05"
+      ],
+      "protocols": [
+        "T-P16"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P17",
+      "title": "Puzzle Maker (G10)",
+      "tickets": [
+        "G10-26"
+      ],
+      "steps": [
+        "P17.01",
+        "P17.02",
+        "P17.03",
+        "P17.04",
+        "P17.05"
+      ],
+      "protocols": [
+        "T-P17"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P18",
+      "title": "Dock Maker (G10)",
+      "tickets": [
+        "G10-27"
+      ],
+      "steps": [
+        "P18.01",
+        "P18.02",
+        "P18.03",
+        "P18.04",
+        "P18.05"
+      ],
+      "protocols": [
+        "T-P18"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P19",
+      "title": "Box Maker (G10)",
+      "tickets": [
+        "G10-28"
+      ],
+      "steps": [
+        "P19.01",
+        "P19.02",
+        "P19.03",
+        "P19.04",
+        "P19.05"
+      ],
+      "protocols": [
+        "T-P19"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P20",
+      "title": "Virtual Print Bed (G6)",
+      "tickets": [
+        "G6-09"
+      ],
+      "steps": [
+        "P20.01",
+        "P20.02",
+        "P20.03",
+        "P20.04",
+        "P20.05"
+      ],
+      "protocols": [
+        "T-P20"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/print_layout.py",
+            "symbol": "Bed",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/print_layout.py",
+            "symbol": "arrange",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_print_layout.py"
+        ],
+        "limit": "AABB rettangolare, nessuna UI/slicer.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_print_layout.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P21",
+      "title": "Auto Arrange (G6)",
+      "tickets": [
+        "G6-10"
+      ],
+      "steps": [
+        "P21.01",
+        "P21.02",
+        "P21.03",
+        "P21.04",
+        "P21.05"
+      ],
+      "protocols": [
+        "T-P21"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/print_layout.py",
+            "symbol": "Bed",
+            "lookup": "FOUND"
+          },
+          {
+            "path": "app/forma/print_layout.py",
+            "symbol": "arrange",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_print_layout.py"
+        ],
+        "limit": "AABB rettangolare, nessuna UI/slicer.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_print_layout.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "title": "Smart Orientation (G6)",
+      "tickets": [
+        "G6-11"
+      ],
+      "steps": [
+        "P22.01",
+        "P22.02",
+        "P22.03",
+        "P22.04",
+        "P22.05"
+      ],
+      "protocols": [
+        "T-P22"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P23",
+      "title": "Support Analyzer (G6)",
+      "tickets": [
+        "G6-12"
+      ],
+      "steps": [
+        "P23.01",
+        "P23.02",
+        "P23.03",
+        "P23.04",
+        "P23.05"
+      ],
+      "protocols": [
+        "T-P23"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P24",
+      "title": "Filament Manager (G10)",
+      "tickets": [
+        "G10-29"
+      ],
+      "steps": [
+        "P24.01",
+        "P24.02",
+        "P24.03",
+        "P24.04",
+        "P24.05"
+      ],
+      "protocols": [
+        "T-P24"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P25",
+      "title": "AMS Color Mapping (G10)",
+      "tickets": [
+        "G10-30"
+      ],
+      "steps": [
+        "P25.01",
+        "P25.02",
+        "P25.03",
+        "P25.04",
+        "P25.05"
+      ],
+      "protocols": [
+        "T-P25"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P26",
+      "title": "Print History (G10)",
+      "tickets": [
+        "G10-31"
+      ],
+      "steps": [
+        "P26.01",
+        "P26.02",
+        "P26.03",
+        "P26.04",
+        "P26.05"
+      ],
+      "protocols": [
+        "T-P26"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P27",
+      "title": "Print Calibration (G6)",
+      "tickets": [
+        "G6-13"
+      ],
+      "steps": [
+        "P27.01",
+        "P27.02",
+        "P27.03",
+        "P27.04",
+        "P27.05"
+      ],
+      "protocols": [
+        "T-P27"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P28",
+      "title": "Failure Lab (G10)",
+      "tickets": [
+        "G10-32"
+      ],
+      "steps": [
+        "P28.01",
+        "P28.02",
+        "P28.03",
+        "P28.04",
+        "P28.05"
+      ],
+      "protocols": [
+        "T-P28"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P29",
+      "title": "Assembly Guide (G10)",
+      "tickets": [
+        "G10-33"
+      ],
+      "steps": [
+        "P29.01",
+        "P29.02",
+        "P29.03",
+        "P29.04",
+        "P29.05"
+      ],
+      "protocols": [
+        "T-P29"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P30",
+      "title": "MORPHIX Intelligence (G10)",
+      "tickets": [
+        "G10-34"
+      ],
+      "steps": [
+        "P30.01",
+        "P30.02",
+        "P30.03",
+        "P30.04",
+        "P30.05"
+      ],
+      "protocols": [
+        "T-P30"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P31",
+      "title": "Riproducibilità e lock multipiattaforma (G0)",
+      "tickets": [
+        "G0-07"
+      ],
+      "steps": [
+        "P31.01",
+        "P31.02",
+        "P31.03",
+        "P31.04",
+        "P31.05"
+      ],
+      "protocols": [
+        "T-P31"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "verifica.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "scripts/verify_development.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P32",
+      "title": "Golden Geometry Corpus (G0)",
+      "tickets": [
+        "G0-08"
+      ],
+      "steps": [
+        "P32.01",
+        "P32.02",
+        "P32.03",
+        "P32.04",
+        "P32.05"
+      ],
+      "protocols": [
+        "T-P32"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "verifica.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "scripts/verify_development.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P33",
+      "title": "Property Testing geometrico (G0)",
+      "tickets": [
+        "G0-09"
+      ],
+      "steps": [
+        "P33.01",
+        "P33.02",
+        "P33.03",
+        "P33.04",
+        "P33.05"
+      ],
+      "protocols": [
+        "T-P33"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "verifica.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          },
+          {
+            "path": "scripts/verify_development.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_g0.py"
+        ],
+        "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_g0.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P34",
+      "title": "Offline e diagnostica (G1)",
+      "tickets": [
+        "G1-06"
+      ],
+      "steps": [
+        "P34.01",
+        "P34.02",
+        "P34.03",
+        "P34.04",
+        "P34.05"
+      ],
+      "protocols": [
+        "T-P34"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P35",
+      "title": "Crash Recovery e aggiornamenti (G1)",
+      "tickets": [
+        "G1-07"
+      ],
+      "steps": [
+        "P35.01",
+        "P35.02",
+        "P35.03",
+        "P35.04",
+        "P35.05"
+      ],
+      "protocols": [
+        "T-P35"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P36",
+      "title": "End-to-end stampa e regressione (G6)",
+      "tickets": [
+        "G6-14"
+      ],
+      "steps": [
+        "P36.01",
+        "P36.02",
+        "P36.03",
+        "P36.04",
+        "P36.05"
+      ],
+      "protocols": [
+        "T-P36"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P37",
+      "title": "Regressione grafica e performance (G7)",
+      "tickets": [
+        "G7-20"
+      ],
+      "steps": [
+        "P37.01",
+        "P37.02",
+        "P37.03",
+        "P37.04",
+        "P37.05"
+      ],
+      "protocols": [
+        "T-P37"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "P38",
+      "title": "API contracts e plugin locali (G10)",
+      "tickets": [
+        "G10-35"
+      ],
+      "steps": [
+        "P38.01",
+        "P38.02",
+        "P38.03",
+        "P38.04",
+        "P38.05"
+      ],
+      "protocols": [
+        "T-P38"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/server.py",
+            "symbol": null,
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "verifica.py"
+        ],
+        "limit": "API prototipale; sistema plugin non verificato.",
+        "test_lookup": [
+          {
+            "path": "verifica.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R01",
+      "title": "Procedural Engine condiviso (G5)",
+      "tickets": [
+        "G5-05"
+      ],
+      "steps": [
+        "R01.01",
+        "R01.02",
+        "R01.03",
+        "R01.04",
+        "R01.05"
+      ],
+      "protocols": [
+        "T-R01"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Pattern & Lattice — estensione Pattern Studio (G7)",
+      "tickets": [
+        "G7-21"
+      ],
+      "steps": [
+        "R02.01",
+        "R02.02",
+        "R02.03",
+        "R02.04",
+        "R02.05"
+      ],
+      "protocols": [
+        "T-R02"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Libreria procedurale originale e moduli anatomici (G9)",
+      "tickets": [
+        "G9-07"
+      ],
+      "steps": [
+        "R03.01",
+        "R03.02",
+        "R03.03",
+        "R03.04",
+        "R03.05"
+      ],
+      "protocols": [
+        "T-R03"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Popping Maker (G10)",
+      "tickets": [
+        "G10-36"
+      ],
+      "steps": [
+        "R04.01",
+        "R04.02",
+        "R04.03",
+        "R04.04",
+        "R04.05"
+      ],
+      "protocols": [
+        "T-R04"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Mold Maker (G10)",
+      "tickets": [
+        "G10-37"
+      ],
+      "steps": [
+        "R05.01",
+        "R05.02",
+        "R05.03",
+        "R05.04",
+        "R05.05"
+      ],
+      "protocols": [
+        "T-R05"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Kinetic Maker — estensione Fidget (G10)",
+      "tickets": [
+        "G10-38"
+      ],
+      "steps": [
+        "R06.01",
+        "R06.02",
+        "R06.03",
+        "R06.04",
+        "R06.05"
+      ],
+      "protocols": [
+        "T-R06"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R07",
+      "title": "Terrain Maker (G10)",
+      "tickets": [
+        "G10-39"
+      ],
+      "steps": [
+        "R07.01",
+        "R07.02",
+        "R07.03",
+        "R07.04",
+        "R07.05"
+      ],
+      "protocols": [
+        "T-R07"
+      ],
+      "evidence": {
+        "kind": "PARZIALE",
+        "source": [
+          {
+            "path": "app/forma/procedural.py",
+            "symbol": "terrain_solid",
+            "lookup": "FOUND"
+          }
+        ],
+        "tests": [
+          "app/tests/test_procedural.py"
+        ],
+        "limit": "Heightfield backend, non Terrain Maker completo.",
+        "test_lookup": [
+          {
+            "path": "app/tests/test_procedural.py",
+            "lookup": "FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "title": "Automata Maker — modalità di Kinetic Maker (G10)",
+      "tickets": [
+        "G10-40"
+      ],
+      "steps": [
+        "R08.01",
+        "R08.02",
+        "R08.03",
+        "R08.04",
+        "R08.05"
+      ],
+      "protocols": [
+        "T-R08"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R09",
+      "title": "Modifica universale mesh — estensione editor (G7)",
+      "tickets": [
+        "G7-22"
+      ],
+      "steps": [
+        "R09.01",
+        "R09.02",
+        "R09.03",
+        "R09.04",
+        "R09.05"
+      ],
+      "protocols": [
+        "T-R09"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R10",
+      "title": "Color Painting e separazione geometrica (G7)",
+      "tickets": [
+        "G7-23"
+      ],
+      "steps": [
+        "R10.01",
+        "R10.02",
+        "R10.03",
+        "R10.04",
+        "R10.05"
+      ],
+      "protocols": [
+        "T-R10"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R11",
+      "title": "Engineering Lab — estensione meccanica (G10)",
+      "tickets": [
+        "G10-41"
+      ],
+      "steps": [
+        "R11.01",
+        "R11.02",
+        "R11.03",
+        "R11.04",
+        "R11.05"
+      ],
+      "protocols": [
+        "T-R11"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R12",
+      "title": "Conversione e riparazione universale file (G10)",
+      "tickets": [
+        "G10-42"
+      ],
+      "steps": [
+        "R12.01",
+        "R12.02",
+        "R12.03",
+        "R12.04",
+        "R12.05"
+      ],
+      "protocols": [
+        "T-R12"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R13",
+      "title": "Produzione batch e ottimizzazione — estensione Print (G10)",
+      "tickets": [
+        "G10-43"
+      ],
+      "steps": [
+        "R13.01",
+        "R13.02",
+        "R13.03",
+        "R13.04",
+        "R13.05"
+      ],
+      "protocols": [
+        "T-R13"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    },
+    {
+      "id": "R14",
+      "title": "MORPHIX Builder — generatore di generatori (G10)",
+      "tickets": [
+        "G10-44"
+      ],
+      "steps": [
+        "R14.01",
+        "R14.02",
+        "R14.03",
+        "R14.04",
+        "R14.05"
+      ],
+      "protocols": [
+        "T-R14"
+      ],
+      "evidence": {
+        "kind": "DA_ISPEZIONARE",
+        "source": [],
+        "tests": [],
+        "limit": "Nessuna associazione verificata: ispezionare sorgente, non presumere assenza.",
+        "test_lookup": []
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "ticket": "G0-01",
+      "gate": "G0",
+      "spec": "K01",
+      "test": "T-K01",
+      "descrizione": "Riprodurre suite G0.2 su Mac e PC con versioni annotate; congelare dipendenze compatibili.",
+      "stato": "IN CORSO",
+      "evidenza": "Suite locale V9 rieseguita; Mac/Windows e lock multipiattaforma ancora da collaudare. docs/development/VERIFICA_V9.txt",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-02",
+      "gate": "G0",
+      "spec": "K01",
+      "test": "T-K01",
+      "descrizione": "Spike Manifold: installare versione fissata, adattatore con interfaccia input/output in mm, provare cubi/sfere/estrusioni.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-03",
+      "gate": "G0",
+      "spec": "K01",
+      "test": "T-K01",
+      "descrizione": "CSG 3D: unione, sottrazione, intersezione, cavità, gusci multipli, trasformazioni e specchiatura; confronto volumi analitici.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-04",
+      "gate": "G0",
+      "spec": "K02",
+      "test": "T-K02",
+      "descrizione": "Validator: auto-intersezioni non adiacenti, gusci/cavità, contatti puntuali e per spigolo, triangoli degeneri, float32, coordinate estreme, orientamento, volume.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-05",
+      "gate": "G0",
+      "spec": "K01",
+      "test": "T-K01",
+      "descrizione": "Benchmark comparativo con fixture e limiti di tempo/memoria; scegliere kernel con decisione documentata; preservare test G0.2.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-06",
+      "gate": "G0",
+      "spec": "K03",
+      "test": "T-K03",
+      "descrizione": "Repository e CI, log, test automatici per ogni modifica; integrare adattatore e validatore.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-07",
+      "gate": "G0",
+      "spec": "P31",
+      "test": "T-P31",
+      "descrizione": "Riproducibilità e lock multipiattaforma: IDEA-046; prerequisiti G0-01/G0-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-01",
+        "G0-06"
+      ],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-08",
+      "gate": "G0",
+      "spec": "P32",
+      "test": "T-P32",
+      "descrizione": "Golden Geometry Corpus: IDEA-047; prerequisiti G0-04/G0-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-04",
+        "G0-06"
+      ],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G0-09",
+      "gate": "G0",
+      "spec": "P33",
+      "test": "T-P33",
+      "descrizione": "Property Testing geometrico: IDEA-048; prerequisiti G0-04/G0-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-04",
+        "G0-06"
+      ],
+      "previous_gates": [],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-01",
+      "gate": "G1",
+      "spec": "W02",
+      "test": "T-W02",
+      "descrizione": "Design system originale: viewport predominante, pannello contestuale, libreria visiva, modalità Crea/Precisione, contrasti, focus, scorciatoie, pannelli richiudibili.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-02",
+      "gate": "G1",
+      "spec": "W01",
+      "test": "T-W01",
+      "descrizione": "Schema versionato del progetto, UUID, asset immutabili/hash, revisioni e unità mm.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-03",
+      "gate": "G1",
+      "spec": "W01",
+      "test": "T-W01",
+      "descrizione": "Creazione, rinomina, salvataggio atomico, duplicazione, riapertura, autosave, recupero dopo crash, migrazioni.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-04",
+      "gate": "G1",
+      "spec": "W02",
+      "test": "T-W02",
+      "descrizione": "Shell interattiva reale e comunicazione con il kernel; log e gestione errori, worker/coda annullabile.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-05",
+      "gate": "G1",
+      "spec": "N12",
+      "test": "T-N12",
+      "descrizione": "Project Doctor: IDEA-012; prerequisiti G1-02/G1-03.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G1-02",
+        "G1-03"
+      ],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-06",
+      "gate": "G1",
+      "spec": "P34",
+      "test": "T-P34",
+      "descrizione": "Offline e diagnostica: IDEA-049; prerequisiti G1-04/G1-05.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G1-04",
+        "G1-05"
+      ],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G1-07",
+      "gate": "G1",
+      "spec": "P35",
+      "test": "T-P35",
+      "descrizione": "Crash Recovery e aggiornamenti: IDEA-050; prerequisiti G1-03/G1-05.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G1-03",
+        "G1-05"
+      ],
+      "previous_gates": [
+        "G0"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G2-01",
+      "gate": "G2",
+      "spec": "I01",
+      "test": "T-I01",
+      "descrizione": "Caricamento simultaneo di 1, 5, 20 file, drag/drop e picker, errori individuali.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G2-02",
+      "gate": "G2",
+      "spec": "I01",
+      "test": "T-I01",
+      "descrizione": "Verifica firma reale/MIME, dimensioni, decompressione, SVG sanitizzato senza script/risorse esterne, EXIF orientamenti 1–8, profilo colore e alpha.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G2-03",
+      "gate": "G2",
+      "spec": "I01",
+      "test": "T-I01",
+      "descrizione": "Conservare originali e hash; preview ridotte separate, niente ridimensionamento invisibile della sorgente finale.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G2-04",
+      "gate": "G2",
+      "spec": "I01",
+      "test": "T-I01",
+      "descrizione": "Gestire duplicati, coda, memoria, annullamento, ripetizione, file corrotti e limite dichiarato.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G2-05",
+      "gate": "G2",
+      "spec": "I01",
+      "test": "T-I01",
+      "descrizione": "Appunti/fotocamera dove supportati; verifica HEIC e formati aggiuntivi su fixture indipendenti.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G3-01",
+      "gate": "G3",
+      "spec": "I02",
+      "test": "T-I02",
+      "descrizione": "Editor non distruttivo: crop, rotazione, flip, prospettiva, luminosità, contrasto, saturazione, nitidezza, rumore, undo/redo.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G3-02",
+      "gate": "G3",
+      "spec": "I03",
+      "test": "T-I03",
+      "descrizione": "Maschere alpha, sfondo uniforme/per colore, pennello cancella/ripristina, pulizia bordi, anteprima prima/dopo; IA opzionale solo dopo pipeline deterministica.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G3-03",
+      "gate": "G3",
+      "spec": "I04",
+      "test": "T-I04",
+      "descrizione": "Livelli: trasformazioni, opacità, ordine, composizione e scelta regole sovrapposizione; batch indipendente.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G3-04",
+      "gate": "G3",
+      "spec": "I05",
+      "test": "T-I05",
+      "descrizione": "Palette: quantizzazione sui pixel del soggetto, unione, sostituzione, contagocce, HEX/RGB, aree isolate, materiali condivisi, rispetto dei profili filamento.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G4-01",
+      "gate": "G4",
+      "spec": "V01",
+      "test": "T-V01",
+      "descrizione": "Estrarre regioni condivise, curve e contorni esterni/interni da raster e SVG.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G4-02",
+      "gate": "G4",
+      "spec": "V01",
+      "test": "T-V01",
+      "descrizione": "Vettorializzare con errore controllato in mm; preservare spigoli, fori, isole, adiacenze cromatiche.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G4-03",
+      "gate": "G4",
+      "spec": "V01",
+      "test": "T-V01",
+      "descrizione": "Pulire autointersezioni 2D, punti ripetuti, contorni aperti e isole piccole con anteprima delle correzioni; gestire contatti degeneri senza unione arbitraria.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G4-04",
+      "gate": "G4",
+      "spec": "V01",
+      "test": "T-V01",
+      "descrizione": "Misurare scostamento e partizione: nessun gap/overlap significativo, errore geometrico dichiarato.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G5-01",
+      "gate": "G5",
+      "spec": "G01",
+      "test": "T-G01",
+      "descrizione": "Basi predefinite e sagome, offset, fori, dimensioni, margini, raccordi e smussi.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G5-02",
+      "gate": "G5",
+      "spec": "G02",
+      "test": "T-G02",
+      "descrizione": "Estrusione uniforme/per colore, rilievi, incisione, intarsio, bassorilievo, senza base; gestire volumi di materiale disgiunti e separazione delle parti.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G5-03",
+      "gate": "G5",
+      "spec": "G01",
+      "test": "T-G01",
+      "descrizione": "Parametri e dipendenze; rigenerazione deterministica, unità mm, controlli precisione, triangolazione adattiva.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G5-04",
+      "gate": "G5",
+      "spec": "G02",
+      "test": "T-G02",
+      "descrizione": "Test forme analitiche, curve, solidi, spessori, collisioni, cavità e casi limite; preview coerente con revisione del modello.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G5-05",
+      "gate": "G5",
+      "spec": "R01",
+      "test": "T-R01",
+      "descrizione": "Procedural Engine condiviso: IDEA-054; prerequisiti G0-03/G0-04/G1-02/G5-03/G5-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-03",
+        "G0-04",
+        "G1-02",
+        "G5-03",
+        "G5-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G6-01",
+      "gate": "G6",
+      "spec": "E01",
+      "test": "T-E01",
+      "descrizione": "STL binario, trasformazioni, mm convenzionali, triangoli e coordinate finite; parser indipendente sui byte finali, blocco difetti.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-02",
+      "gate": "G6",
+      "spec": "E02",
+      "test": "T-E02",
+      "descrizione": "3MF OPC/XML, relazioni, oggetti e componenti, unità, trasformazioni e materiali; validazione strutturale e rilettura indipendente.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-03",
+      "gate": "G6",
+      "spec": "E02",
+      "test": "T-E02",
+      "descrizione": "Esportazioni atomiche e revisioni, ZIP parti separate, SVG/OBJ/GLB dove pertinenti; formati non disponibili dichiarati.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-04",
+      "gate": "G6",
+      "spec": "E02",
+      "test": "T-E02",
+      "descrizione": "Profilo stampante/ugello/materiale, piatto, spessore minimo, supporti stimati; distinguere avvisi da errori.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-05",
+      "gate": "G6",
+      "spec": "Q01",
+      "test": "T-Q01",
+      "descrizione": "Importare in Bambu Studio e verificare misure, parti, colori/AMS e slicing; stampare almeno geometria semplice, foro, profilo curvo e multicolore; registrare risultati e misure.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-06",
+      "gate": "G6",
+      "spec": "Q01",
+      "test": "T-Q01",
+      "descrizione": "Benchmark su Mac/PC: fluidità e latenza; misurare p95 e scene di riferimento, non usare soltanto medie.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-07",
+      "gate": "G6",
+      "spec": "N13",
+      "test": "T-N13",
+      "descrizione": "Export Inspector: IDEA-013; prerequisiti G6-01/G6-02/G6-03.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G6-01",
+        "G6-02",
+        "G6-03"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-08",
+      "gate": "G6",
+      "spec": "N02",
+      "test": "T-N02",
+      "descrizione": "Tolerance Lab: IDEA-002; prerequisiti G6-04/G6-05.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G6-04",
+        "G6-05"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-09",
+      "gate": "G6",
+      "spec": "P20",
+      "test": "T-P20",
+      "descrizione": "Virtual Print Bed: IDEA-035; prerequisiti G6-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-10",
+      "gate": "G6",
+      "spec": "P21",
+      "test": "T-P21",
+      "descrizione": "Auto Arrange: IDEA-036; prerequisiti G6-04/G6-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-04",
+        "G6-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-11",
+      "gate": "G6",
+      "spec": "P22",
+      "test": "T-P22",
+      "descrizione": "Smart Orientation: IDEA-037; prerequisiti G6-04/G6-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-04",
+        "G6-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-12",
+      "gate": "G6",
+      "spec": "P23",
+      "test": "T-P23",
+      "descrizione": "Support Analyzer: IDEA-038; prerequisiti G6-04/G6-11.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-04",
+        "G6-11"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-13",
+      "gate": "G6",
+      "spec": "P27",
+      "test": "T-P27",
+      "descrizione": "Print Calibration: IDEA-042; prerequisiti G6-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G6-14",
+      "gate": "G6",
+      "spec": "P36",
+      "test": "T-P36",
+      "descrizione": "End-to-end stampa e regressione: IDEA-051; prerequisiti G6-05/G6-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-05",
+        "G6-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-01",
+      "gate": "G7",
+      "spec": "U01",
+      "test": "T-U01",
+      "descrizione": "WebGL reale: orbita, zoom, pan, ortografica/prospettiva, cubo vista, luci, griglia, selezione/raycast, isolamento, clipping e wireframe.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-02",
+      "gate": "G7",
+      "spec": "U02",
+      "test": "T-U02",
+      "descrizione": "Manipolazione X/Y/Z, trasformazioni numeriche, snapping, allineamento, grouping, booleane, undo/redo; tutte modificano la geometria/revisione reale.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-03",
+      "gate": "G7",
+      "spec": "U02",
+      "test": "T-U02",
+      "descrizione": "Testi/font, forme, SVG, componenti e miniature generate da modelli reali; proprietà contestuali e materiali.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-04",
+      "gate": "G7",
+      "spec": "U01",
+      "test": "T-U01",
+      "descrizione": "Viste esplose, misure, modalità Crea/Precisione/Stampa; controlli geometrici, collisioni e gestione revisioni stale.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-05",
+      "gate": "G7",
+      "spec": "Q01",
+      "test": "T-Q01",
+      "descrizione": "Prestazioni: 60 FPS target su scene standard, risposta <=100 ms target, generazione standard <=3 s dopo vettori; registrare dispositivo/scena, p95, memoria, perdita contesto e recupero.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-06",
+      "gate": "G7",
+      "spec": "N01",
+      "test": "T-N01",
+      "descrizione": "Mesh Doctor: IDEA-001; prerequisiti G0-04/G7-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G0-04",
+        "G7-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-07",
+      "gate": "G7",
+      "spec": "N03",
+      "test": "T-N03",
+      "descrizione": "Printability Heatmap: IDEA-003; prerequisiti G6-04/G7-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G6-04",
+        "G7-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-08",
+      "gate": "G7",
+      "spec": "N05",
+      "test": "T-N05",
+      "descrizione": "Parametric Timeline: IDEA-005; prerequisiti G5-03/G1-02/G7-02.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G5-03",
+        "G1-02",
+        "G7-02"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-09",
+      "gate": "G7",
+      "spec": "N06",
+      "test": "T-N06",
+      "descrizione": "Model Compare: IDEA-006; prerequisiti G1-03/G7-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G1-03",
+        "G7-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-10",
+      "gate": "G7",
+      "spec": "N09",
+      "test": "T-N09",
+      "descrizione": "Reference Workspace: IDEA-009; prerequisiti G2-03/G3-03/G7-01.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G2-03",
+        "G3-03",
+        "G7-01"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-11",
+      "gate": "G7",
+      "spec": "N14",
+      "test": "T-N14",
+      "descrizione": "Command Palette: IDEA-014; prerequisiti G1-01/G7-02.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G1-01",
+        "G7-02"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-12",
+      "gate": "G7",
+      "spec": "P01",
+      "test": "T-P01",
+      "descrizione": "Sketch Studio: IDEA-016; prerequisiti G7-02/G7-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G7-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-13",
+      "gate": "G7",
+      "spec": "P02",
+      "test": "T-P02",
+      "descrizione": "Sculpt Studio: IDEA-017; prerequisiti G7-01/G7-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-01",
+        "G7-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-14",
+      "gate": "G7",
+      "spec": "P03",
+      "test": "T-P03",
+      "descrizione": "Surface Studio: IDEA-018; prerequisiti G0-05/G7-08/G7-12.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-05",
+        "G7-08",
+        "G7-12"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-15",
+      "gate": "G7",
+      "spec": "P04",
+      "test": "T-P04",
+      "descrizione": "Model Modifier: IDEA-019; prerequisiti G7-02/G7-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G7-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-16",
+      "gate": "G7",
+      "spec": "P05",
+      "test": "T-P05",
+      "descrizione": "Smart Hollow: IDEA-020; prerequisiti G0-03/G7-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-03",
+        "G7-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-17",
+      "gate": "G7",
+      "spec": "P06",
+      "test": "T-P06",
+      "descrizione": "Pattern Studio: IDEA-021; prerequisiti G7-02/G7-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G7-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-18",
+      "gate": "G7",
+      "spec": "P07",
+      "test": "T-P07",
+      "descrizione": "Texture Studio: IDEA-022; prerequisiti G5-03/G7-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-03",
+        "G7-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-19",
+      "gate": "G7",
+      "spec": "P09",
+      "test": "T-P09",
+      "descrizione": "Parametric Templates: IDEA-024; prerequisiti G1-03/G7-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G1-03",
+        "G7-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-20",
+      "gate": "G7",
+      "spec": "P37",
+      "test": "T-P37",
+      "descrizione": "Regressione grafica e performance: IDEA-052; prerequisiti G7-01/G7-05.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-01",
+        "G7-05"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G7-21",
+      "gate": "G7",
+      "spec": "R02",
+      "test": "T-R02",
+      "descrizione": "Pattern & Lattice — estensione Pattern Studio: IDEA-055; prerequisiti G5-05/G7-17/G7-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G7-17",
+        "G7-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G7-22",
+      "gate": "G7",
+      "spec": "R09",
+      "test": "T-R09",
+      "descrizione": "Modifica universale mesh — estensione editor: IDEA-062; prerequisiti G0-03/G7-06/G7-13/G7-15/G7-18.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G0-03",
+        "G7-06",
+        "G7-13",
+        "G7-15",
+        "G7-18"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G7-23",
+      "gate": "G7",
+      "spec": "R10",
+      "test": "T-R10",
+      "descrizione": "Color Painting e separazione geometrica: IDEA-063; prerequisiti G3-04/G5-02/G7-01/G7-18/G6-02.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G3-04",
+        "G5-02",
+        "G7-01",
+        "G7-18",
+        "G6-02"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G8-01",
+      "gate": "G8",
+      "spec": "M01",
+      "test": "T-M01",
+      "descrizione": "Misurare uno switch reale, datasheet, stelo, clip, corsa, ingombro; profilo parametrico e provini tolleranza.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G8-02",
+      "gate": "G8",
+      "spec": "M02",
+      "test": "T-M02",
+      "descrizione": "Base, alloggiamento, stelo/pulsante, pareti, ritenzione, inserimento/rimozione, corsa libera e collisioni durante pressione.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G8-03",
+      "gate": "G8",
+      "spec": "M02",
+      "test": "T-M02",
+      "descrizione": "Immagine/logo/testo o modello importato; rilievi colorati, asole e magneti; divisione del modello e separazione parti.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G8-04",
+      "gate": "G8",
+      "spec": "M02",
+      "test": "T-M02",
+      "descrizione": "Switch multipli, posizionamento, orientamento, pulsanti indipendenti, layout e interferenze.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G8-05",
+      "gate": "G8",
+      "spec": "M02",
+      "test": "T-M02",
+      "descrizione": "Vista esplosa, simulazione cinematica e stampa/assemblaggio; prove 1.000 pressioni senza blocchi o rotture (obiettivo interno), risultati per profilo reale.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-01",
+      "gate": "G9",
+      "spec": "M03",
+      "test": "T-M03",
+      "descrizione": "Standard connettori, pose, limiti, quote e tolleranze; prototipi di un tipo di articolazione con più giochi.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-02",
+      "gate": "G9",
+      "spec": "M03",
+      "test": "T-M03",
+      "descrizione": "Tre segmenti print-in-place, slicing, prova separazione e movimento, collisioni lungo l'intervallo di rotazione.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-03",
+      "gate": "G9",
+      "spec": "M04",
+      "test": "T-M04",
+      "descrizione": "Libreria originale di teste/corpi/code/zampe/occhi/ali/accessori con punti di collegamento, versioni e miniature.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-04",
+      "gate": "G9",
+      "spec": "M04",
+      "test": "T-M04",
+      "descrizione": "Composizione modulare, segmenti, proporzioni, colori, accessori, asola/magnete e simulazione; impedire combinazioni incompatibili.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-05",
+      "gate": "G9",
+      "spec": "M04",
+      "test": "T-M04",
+      "descrizione": "Conversione assistita di modello statico: segmentazione, tagli e connettori; non promettere conversione arbitraria perfetta.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-06",
+      "gate": "G9",
+      "spec": "N04",
+      "test": "T-N04",
+      "descrizione": "Smart Assembly: IDEA-004; prerequisiti G7-02/G9-01.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G9-01"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G9-07",
+      "gate": "G9",
+      "spec": "R03",
+      "test": "T-R03",
+      "descrizione": "Libreria procedurale originale e moduli anatomici: IDEA-056; prerequisiti G5-05/G9-03/G9-04/G9-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G9-03",
+        "G9-04",
+        "G9-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-01",
+      "gate": "G10",
+      "spec": "X01",
+      "test": "T-X01",
+      "descrizione": "Keychain: fori/asole rinforzate, fronte/retro, nomi batch, QR testato fisicamente, sede NFC.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-02",
+      "gate": "G10",
+      "spec": "X02",
+      "test": "T-X02",
+      "descrizione": "Magnet: cavità circolari/rettangolari, ritenzione e inserimento, prove dimensionali e sicurezza piccoli magneti.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-03",
+      "gate": "G10",
+      "spec": "X03",
+      "test": "T-X03",
+      "descrizione": "Logo: font, rilievi/intarsi, scritte e insegne, supporti, LED e cavi; verifica termica/elettrica separata se applicabile.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-04",
+      "gate": "G10",
+      "spec": "X04",
+      "test": "T-X04",
+      "descrizione": "Figure: componenti modulari, pose, accessori, basi, separazione e incastri, verifica di stampa.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-05",
+      "gate": "G10",
+      "spec": "X05",
+      "test": "T-X05",
+      "descrizione": "Fidget: ingranaggi, slider, spinner, infinity cube, magneti/cuscinetti; ogni meccanismo provato singolarmente.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-06",
+      "gate": "G10",
+      "spec": "X06",
+      "test": "T-X06",
+      "descrizione": "Art: litofanie, rilievi e mappe di profondità, curve, cornici e cambi filamento; calibrare spessori e verificare luce.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-07",
+      "gate": "G10",
+      "spec": "X07",
+      "test": "T-X07",
+      "descrizione": "Utility: organizer, divisori, supporti, Gridfinity, passacavi, fissaggi; dimensioni e prove di assemblaggio.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-08",
+      "gate": "G10",
+      "spec": "X08",
+      "test": "T-X08",
+      "descrizione": "Engineering: scocche PCB, aperture, inserti, coperchi, filettature, ventilazione e sezioni; esportazione STEP solo con kernel CAD idoneo; nessuna certificazione strutturale/termica automatica.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-09",
+      "gate": "G10",
+      "spec": "X09",
+      "test": "T-X09",
+      "descrizione": "Library/Print/Render: asset originali, punti di connessione, versioni, profili stampante, piatti, anteprime e render del modello effettivo; mantenere provenienza delle dipendenze e asset.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-10",
+      "gate": "G10",
+      "spec": "X10",
+      "test": "T-X10",
+      "descrizione": "IMG-005: ricostruzione 3D da più foto con sovrapposizione e calibrazione/scala, pose camera, nuvola/mesh, riparazione, test metrici; gestire riflessi, occlusioni e foto insufficienti. Separata dalla conversione 2.5D.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-11",
+      "gate": "G10",
+      "spec": "X11",
+      "test": "T-X11",
+      "descrizione": "AI locale o opzionale: assistenza alla progettazione, segmentazione e generazione di idee; parametri e geometrie validate, niente invio foto senza consenso.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-13",
+      "gate": "G10",
+      "spec": "N07",
+      "test": "T-N07",
+      "descrizione": "Material Studio: IDEA-007; prerequisiti G3-04/G6-04/G10-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G3-04",
+        "G6-04",
+        "G10-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-14",
+      "gate": "G10",
+      "spec": "N08",
+      "test": "T-N08",
+      "descrizione": "Smart Split: IDEA-008; prerequisiti G0-03/G6-04/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G0-03",
+        "G6-04",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-15",
+      "gate": "G10",
+      "spec": "N10",
+      "test": "T-N10",
+      "descrizione": "Variant Generator: IDEA-010; prerequisiti G5-03/G10-01.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G5-03",
+        "G10-01"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-16",
+      "gate": "G10",
+      "spec": "N11",
+      "test": "T-N11",
+      "descrizione": "Component Builder: IDEA-011; prerequisiti G9-03/G10-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G9-03",
+        "G10-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-17",
+      "gate": "G10",
+      "spec": "N15",
+      "test": "T-N15",
+      "descrizione": "AI Design Assistant: IDEA-015; prerequisiti G10-11.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "explicit_prerequisites": [
+        "G10-11"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-20",
+      "gate": "G10",
+      "spec": "P11",
+      "test": "T-P11",
+      "descrizione": "Scan Studio: IDEA-026; prerequisiti G10-10/G7-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-10",
+        "G7-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-19",
+      "gate": "G10",
+      "spec": "P10",
+      "test": "T-P10",
+      "descrizione": "Photo to Figure: IDEA-025; prerequisiti G10-04/G10-10/G10-20.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-04",
+        "G10-10",
+        "G10-20"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-21",
+      "gate": "G10",
+      "spec": "P12",
+      "test": "T-P12",
+      "descrizione": "Blueprint to 3D: IDEA-027; prerequisiti G7-02/G10-08/G7-12.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G10-08",
+        "G7-12"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-22",
+      "gate": "G10",
+      "spec": "P13",
+      "test": "T-P13",
+      "descrizione": "STL to Editable Model: IDEA-028; prerequisiti G7-06/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-06",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-18",
+      "gate": "G10",
+      "spec": "P08",
+      "test": "T-P08",
+      "descrizione": "Reverse Engineering: IDEA-023; prerequisiti G7-02/G10-08/G10-20/G10-22.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G7-02",
+        "G10-08",
+        "G10-20",
+        "G10-22"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-23",
+      "gate": "G10",
+      "spec": "P14",
+      "test": "T-P14",
+      "descrizione": "Egg Maker: IDEA-029; prerequisiti G10-06/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-06",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-24",
+      "gate": "G10",
+      "spec": "P15",
+      "test": "T-P15",
+      "descrizione": "Stamp Maker: IDEA-030; prerequisiti G10-01/G10-03.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-01",
+        "G10-03"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-25",
+      "gate": "G10",
+      "spec": "P16",
+      "test": "T-P16",
+      "descrizione": "Lamp Maker: IDEA-031; prerequisiti G10-03/G10-06/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-03",
+        "G10-06",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-26",
+      "gate": "G10",
+      "spec": "P17",
+      "test": "T-P17",
+      "descrizione": "Puzzle Maker: IDEA-032; prerequisiti G10-05/G9-06.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-05",
+        "G9-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-27",
+      "gate": "G10",
+      "spec": "P18",
+      "test": "T-P18",
+      "descrizione": "Dock Maker: IDEA-033; prerequisiti G10-07/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-07",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-28",
+      "gate": "G10",
+      "spec": "P19",
+      "test": "T-P19",
+      "descrizione": "Box Maker: IDEA-034; prerequisiti G10-07/G10-08/G7-16.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-07",
+        "G10-08",
+        "G7-16"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-29",
+      "gate": "G10",
+      "spec": "P24",
+      "test": "T-P24",
+      "descrizione": "Filament Manager: IDEA-039; prerequisiti G10-13.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-13"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-30",
+      "gate": "G10",
+      "spec": "P25",
+      "test": "T-P25",
+      "descrizione": "AMS Color Mapping: IDEA-040; prerequisiti G3-04/G6-02/G10-13/G10-29.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G3-04",
+        "G6-02",
+        "G10-13",
+        "G10-29"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-31",
+      "gate": "G10",
+      "spec": "P26",
+      "test": "T-P26",
+      "descrizione": "Print History: IDEA-041; prerequisiti G10-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-32",
+      "gate": "G10",
+      "spec": "P28",
+      "test": "T-P28",
+      "descrizione": "Failure Lab: IDEA-043; prerequisiti G10-09/G10-31.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-09",
+        "G10-31"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-33",
+      "gate": "G10",
+      "spec": "P29",
+      "test": "T-P29",
+      "descrizione": "Assembly Guide: IDEA-044; prerequisiti G9-06/G10-09.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G9-06",
+        "G10-09"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-34",
+      "gate": "G10",
+      "spec": "P30",
+      "test": "T-P30",
+      "descrizione": "MORPHIX Intelligence: IDEA-045; prerequisiti G10-17/G6-13.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-17",
+        "G6-13"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-35",
+      "gate": "G10",
+      "spec": "P38",
+      "test": "T-P38",
+      "descrizione": "API contracts e plugin locali: IDEA-053; prerequisiti G10-16/G0-07.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G10-16",
+        "G0-07"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    },
+    {
+      "ticket": "G10-36",
+      "gate": "G10",
+      "spec": "R04",
+      "test": "T-R04",
+      "descrizione": "Popping Maker: IDEA-057; prerequisiti G5-05/G8-05/G9-07/G10-04/G10-28.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G8-05",
+        "G9-07",
+        "G10-04",
+        "G10-28"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-37",
+      "gate": "G10",
+      "spec": "R05",
+      "test": "T-R05",
+      "descrizione": "Mold Maker: IDEA-058; prerequisiti G5-05/G7-06/G7-16/G10-22.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G7-06",
+        "G7-16",
+        "G10-22"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-38",
+      "gate": "G10",
+      "spec": "R06",
+      "test": "T-R06",
+      "descrizione": "Kinetic Maker — estensione Fidget: IDEA-059; prerequisiti G5-05/G9-06/G10-05/G10-08.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G9-06",
+        "G10-05",
+        "G10-08"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-39",
+      "gate": "G10",
+      "spec": "R07",
+      "test": "T-R07",
+      "descrizione": "Terrain Maker: IDEA-060; prerequisiti G5-05/G6-01/G6-02/G7-06/G10-06.",
+      "stato": "APERTO",
+      "evidenza": "PARZIALE — primitive heightfield e 6 test locali; protocollo completo NOT_RUN.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G6-01",
+        "G6-02",
+        "G7-06",
+        "G10-06"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-40",
+      "gate": "G10",
+      "spec": "R08",
+      "test": "T-R08",
+      "descrizione": "Automata Maker — modalità di Kinetic Maker: IDEA-061; prerequisiti G9-07/G10-38/G10-04.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G9-07",
+        "G10-38",
+        "G10-04"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-41",
+      "gate": "G10",
+      "spec": "R11",
+      "test": "T-R11",
+      "descrizione": "Engineering Lab — estensione meccanica: IDEA-064; prerequisiti G6-08/G6-13/G7-07/G9-06/G10-08/G10-38.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-08",
+        "G6-13",
+        "G7-07",
+        "G9-06",
+        "G10-08",
+        "G10-38"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-42",
+      "gate": "G10",
+      "spec": "R12",
+      "test": "T-R12",
+      "descrizione": "Conversione e riparazione universale file: IDEA-065; prerequisiti G2-02/G2-05/G6-03/G7-06/G10-22.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G2-02",
+        "G2-05",
+        "G6-03",
+        "G7-06",
+        "G10-22"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-43",
+      "gate": "G10",
+      "spec": "R13",
+      "test": "T-R13",
+      "descrizione": "Produzione batch e ottimizzazione — estensione Print: IDEA-066; prerequisiti G6-10/G6-14/G10-15/G10-30/G10-31/G10-33.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G6-10",
+        "G6-14",
+        "G10-15",
+        "G10-30",
+        "G10-31",
+        "G10-33"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-44",
+      "gate": "G10",
+      "spec": "R14",
+      "test": "T-R14",
+      "descrizione": "MORPHIX Builder — generatore di generatori: IDEA-067; prerequisiti G5-05/G7-19/G9-07/G10-16/G10-35/G10-42.",
+      "stato": "APERTO",
+      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "explicit_prerequisites": [
+        "G5-05",
+        "G7-19",
+        "G9-07",
+        "G10-16",
+        "G10-35",
+        "G10-42"
+      ],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+    },
+    {
+      "ticket": "G10-12",
+      "gate": "G10",
+      "spec": "Q01",
+      "test": "T-Q01",
+      "descrizione": "Stabilizzazione: regressione completa, prestazioni, backup/restore, compatibilità piattaforme, documentazione e installazione. Nessuna funzione commerciale.",
+      "stato": "APERTO",
+      "evidenza": "Non collaudato per intero",
+      "explicit_prerequisites": [],
+      "previous_gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+    }
+  ],
+  "commands": [
+    {
+      "id": "project.new",
+      "modalita": "Workspace",
+      "precondizione": "Nessun job di commit",
+      "comportamento": "Crea UUID e manifest vuoto; chiede conferma se modifiche non salvate",
+      "effetto": "nuovo progetto",
+      "errore_bloccante": "salvataggio pendente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "project.open",
+      "modalita": "Workspace",
+      "precondizione": "Archivio selezionato",
+      "comportamento": "Valida schema/hash e apre su copia se migrazione",
+      "effetto": "progetto",
+      "errore_bloccante": "file invalido o versione futura",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "project.save",
+      "modalita": "Workspace",
+      "precondizione": "Progetto valido",
+      "comportamento": "Scrive snapshot atomico e aggiorna stato",
+      "effetto": "persistenza",
+      "errore_bloccante": "disco pieno",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "project.duplicate",
+      "modalita": "Workspace",
+      "precondizione": "Progetto esistente",
+      "comportamento": "Nuovo UUID; copie asset immutabili e riferimenti",
+      "effetto": "nuovo progetto",
+      "errore_bloccante": "spazio insufficiente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "project.rename",
+      "modalita": "Workspace",
+      "precondizione": "Nome non vuoto",
+      "comportamento": "Aggiorna nome senza modificare ID",
+      "effetto": "revisione",
+      "errore_bloccante": "nome invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "project.recover",
+      "modalita": "Workspace",
+      "precondizione": "Backup valido",
+      "comportamento": "Ripristina ultima revisione verificata senza perdere backup",
+      "effetto": "revisione",
+      "errore_bloccante": "backup corrotto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "history.undo",
+      "modalita": "Tutte",
+      "precondizione": "Comando annullabile",
+      "comportamento": "Ripristina before e invalida job incompatibili",
+      "effetto": "revisione",
+      "errore_bloccante": "stack vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "history.redo",
+      "modalita": "Tutte",
+      "precondizione": "Ramo redo disponibile",
+      "comportamento": "Applica after e rivalida",
+      "effetto": "revisione",
+      "errore_bloccante": "stack vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "asset.import",
+      "modalita": "Crea",
+      "precondizione": "File selezionati",
+      "comportamento": "Avvia coda multipla I01",
+      "effetto": "asset e revisione",
+      "errore_bloccante": "errore per file",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "asset.remove",
+      "modalita": "Crea",
+      "precondizione": "Asset selezionato",
+      "comportamento": "Rimuove istanza; conferma se referenziato; originali solo GC sicuro",
+      "effetto": "revisione",
+      "errore_bloccante": "dipendenza attiva",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "asset.reorder",
+      "modalita": "Crea",
+      "precondizione": "Asset selezionati",
+      "comportamento": "Riordina tray senza cambiare layer",
+      "effetto": "revisione",
+      "errore_bloccante": "ID mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "asset.retry",
+      "modalita": "Crea",
+      "precondizione": "Asset/job fallito",
+      "comportamento": "Riprova da originale con parametri validati",
+      "effetto": "job",
+      "errore_bloccante": "input non disponibile",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "job.cancel",
+      "modalita": "Tutte",
+      "precondizione": "Job queued/running",
+      "comportamento": "Cancella o scarta risultato; libera buffer",
+      "effetto": "stato job",
+      "errore_bloccante": "commit già concluso",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.crop",
+      "modalita": "Crea",
+      "precondizione": "Asset decodificato",
+      "comportamento": "Imposta rettangolo in pixel sorgente",
+      "effetto": "edit stack",
+      "errore_bloccante": "rettangolo vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.rotate",
+      "modalita": "Crea",
+      "precondizione": "Asset decodificato",
+      "comportamento": "Angolo e pivot; resampling dichiarato",
+      "effetto": "edit stack",
+      "errore_bloccante": "angolo non finito",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.flip",
+      "modalita": "Crea",
+      "precondizione": "Asset decodificato",
+      "comportamento": "Specchio X/Y nel piano sorgente",
+      "effetto": "edit stack",
+      "errore_bloccante": "asset mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.perspective",
+      "modalita": "Crea",
+      "precondizione": "4 punti validi",
+      "comportamento": "Omografia invertibile; preview e commit",
+      "effetto": "edit stack",
+      "errore_bloccante": "punti degeneri",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.adjust",
+      "modalita": "Crea",
+      "precondizione": "Asset decodificato",
+      "comportamento": "Applica parametro tonale/denoise/nitidezza",
+      "effetto": "edit stack",
+      "errore_bloccante": "range invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.reset",
+      "modalita": "Crea",
+      "precondizione": "Stack esistente",
+      "comportamento": "Rimuove step scelti con undo",
+      "effetto": "edit stack",
+      "errore_bloccante": "step non trovato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "image.compare",
+      "modalita": "Crea",
+      "precondizione": "Originale e preview",
+      "comportamento": "Comparatore non distruttivo",
+      "effetto": "solo vista",
+      "errore_bloccante": "preview non disponibile",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mask.removeBackground",
+      "modalita": "Crea",
+      "precondizione": "Asset decodificato",
+      "comportamento": "Flood-fill o selezione esplicita con soglia",
+      "effetto": "maschera",
+      "errore_bloccante": "soggetto vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mask.brush",
+      "modalita": "Crea",
+      "precondizione": "Maschera attiva",
+      "comportamento": "Stroke add/subtract registrato a fine drag",
+      "effetto": "maschera",
+      "errore_bloccante": "coordinate fuori asset",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mask.invert",
+      "modalita": "Crea",
+      "precondizione": "Maschera presente",
+      "comportamento": "Inverte entro alpha originale",
+      "effetto": "maschera",
+      "errore_bloccante": "soggetto vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mask.refine",
+      "modalita": "Crea",
+      "precondizione": "Maschera presente",
+      "comportamento": "Preview pulizia e topologia; conferma",
+      "effetto": "maschera",
+      "errore_bloccante": "dettagli eliminati da confermare",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "layer.add",
+      "modalita": "Crea",
+      "precondizione": "Asset valido",
+      "comportamento": "Istanza nel canvas e piano in mm",
+      "effetto": "revisione",
+      "errore_bloccante": "asset invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "layer.move",
+      "modalita": "Crea",
+      "precondizione": "Layer sbloccato",
+      "comportamento": "Trasforma 2D in mm; commit al rilascio",
+      "effetto": "revisione",
+      "errore_bloccante": "layer bloccato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "layer.order",
+      "modalita": "Crea",
+      "precondizione": "Layer esistente",
+      "comportamento": "Riordina zOrder e ricompone",
+      "effetto": "revisione",
+      "errore_bloccante": "conflitto ordine",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "layer.visibility",
+      "modalita": "Crea",
+      "precondizione": "Layer esistente",
+      "comportamento": "Nascondi/escludi da composizione esplicitamente",
+      "effetto": "revisione",
+      "errore_bloccante": "ID mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "layer.lock",
+      "modalita": "Crea",
+      "precondizione": "Layer esistente",
+      "comportamento": "Blocca editing, non esclude export",
+      "effetto": "revisione",
+      "errore_bloccante": "ID mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "batch.generate",
+      "modalita": "Crea",
+      "precondizione": "Asset e preset validi",
+      "comportamento": "Job separati con esiti individuali",
+      "effetto": "job e output",
+      "errore_bloccante": "errore isolato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "palette.quantize",
+      "modalita": "Crea",
+      "precondizione": "Maschera valida",
+      "comportamento": "Label map deterministica e palette",
+      "effetto": "palette",
+      "errore_bloccante": "slot insufficiente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "palette.replace",
+      "modalita": "Crea",
+      "precondizione": "Materiale esistente",
+      "comportamento": "Cambia tinta visuale o mapping scelto",
+      "effetto": "materiale",
+      "errore_bloccante": "colore invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "palette.merge",
+      "modalita": "Crea",
+      "precondizione": "2+ materiali",
+      "comportamento": "Unisci regioni e rigenera confini",
+      "effetto": "revisione",
+      "errore_bloccante": "colore protetto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "palette.pick",
+      "modalita": "Crea",
+      "precondizione": "Immagine disponibile",
+      "comportamento": "Campiona colore e seleziona regione",
+      "effetto": "solo vista",
+      "errore_bloccante": "pixel trasparente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "vector.trace",
+      "modalita": "Crea",
+      "precondizione": "Palette/mask valide",
+      "comportamento": "Traccia e misura topologia V01",
+      "effetto": "geometria 2D",
+      "errore_bloccante": "precisione insufficiente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "vector.repair",
+      "modalita": "Precisione",
+      "precondizione": "Profilo con difetti",
+      "comportamento": "Mostra delta, conferma correzione su copia",
+      "effetto": "geometria 2D",
+      "errore_bloccante": "topologia ambigua",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "base.create",
+      "modalita": "Crea",
+      "precondizione": "Profilo o forma scelta",
+      "comportamento": "Genera solido con quote",
+      "effetto": "geometria",
+      "errore_bloccante": "offset annulla profilo",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.extrude",
+      "modalita": "Crea/Precisione",
+      "precondizione": "Profilo chiuso",
+      "comportamento": "Estrusione con z0/z1 e materiale",
+      "effetto": "geometria",
+      "errore_bloccante": "altezza non positiva",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.engrave",
+      "modalita": "Precisione",
+      "precondizione": "Base e regione",
+      "comportamento": "Sottrae cavità entro profondità",
+      "effetto": "geometria",
+      "errore_bloccante": "parete perforata",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.inlay",
+      "modalita": "Crea/Precisione",
+      "precondizione": "Base e regione",
+      "comportamento": "Genera cavità e inserto",
+      "effetto": "geometria",
+      "errore_bloccante": "collisione o gioco non valido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.select",
+      "modalita": "Tutte",
+      "precondizione": "Mesh presente",
+      "comportamento": "Raycast ID entità; selezione multipla",
+      "effetto": "solo vista",
+      "errore_bloccante": "nessun hit",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.move",
+      "modalita": "Precisione",
+      "precondizione": "Parte sbloccata",
+      "comportamento": "Traslazione mm e commit",
+      "effetto": "revisione",
+      "errore_bloccante": "valore non finito",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.rotate",
+      "modalita": "Precisione",
+      "precondizione": "Parte sbloccata",
+      "comportamento": "Rotazione su asse/pivot",
+      "effetto": "revisione",
+      "errore_bloccante": "asse invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.scale",
+      "modalita": "Precisione",
+      "precondizione": "Parte sbloccata",
+      "comportamento": "Scala positiva; rivalida quote e giunti",
+      "effetto": "geometria",
+      "errore_bloccante": "scala zero o giunto incompatibile",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.mirror",
+      "modalita": "Precisione",
+      "precondizione": "Parte selezionata",
+      "comportamento": "Riflessione con winding coerente",
+      "effetto": "geometria",
+      "errore_bloccante": "piano invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.duplicate",
+      "modalita": "Tutte",
+      "precondizione": "Parte selezionata",
+      "comportamento": "Nuovo ID e istanza con riferimenti",
+      "effetto": "revisione",
+      "errore_bloccante": "ID collisione",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.delete",
+      "modalita": "Tutte",
+      "precondizione": "Parte selezionata",
+      "comportamento": "Rimuove entità e verifica dipendenze",
+      "effetto": "revisione",
+      "errore_bloccante": "giunto referenziato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.group",
+      "modalita": "Precisione",
+      "precondizione": "2+ parti",
+      "comportamento": "Raggruppa senza CSG",
+      "effetto": "revisione",
+      "errore_bloccante": "ciclo gerarchia",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.ungroup",
+      "modalita": "Precisione",
+      "precondizione": "Gruppo esistente",
+      "comportamento": "Separa conservando pose mondo",
+      "effetto": "revisione",
+      "errore_bloccante": "gruppo invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.align",
+      "modalita": "Precisione",
+      "precondizione": "2+ parti",
+      "comportamento": "Allinea asse/bounds selezionati",
+      "effetto": "revisione",
+      "errore_bloccante": "selezione insufficiente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "entity.array",
+      "modalita": "Precisione",
+      "precondizione": "Parte selezionata",
+      "comportamento": "Ripetizione lineare/circolare con count e step",
+      "effetto": "revisione",
+      "errore_bloccante": "limite istanze",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.boolean",
+      "modalita": "Precisione",
+      "precondizione": "Solidi validi",
+      "comportamento": "Unione/differenza/intersezione con preflight",
+      "effetto": "geometria",
+      "errore_bloccante": "contatto degenere",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.split",
+      "modalita": "Precisione",
+      "precondizione": "Solido e piano",
+      "comportamento": "Separa in parti validate",
+      "effetto": "geometria",
+      "errore_bloccante": "taglio vuoto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.fillet",
+      "modalita": "Precisione",
+      "precondizione": "Kernel supporta raccordo",
+      "comportamento": "Raggio e spigoli reali, controlla pareti",
+      "effetto": "geometria",
+      "errore_bloccante": "raggio o kernel invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "solid.repair",
+      "modalita": "Precisione",
+      "precondizione": "Mesh importata",
+      "comportamento": "Ripara su copia e mostra report delta",
+      "effetto": "geometria",
+      "errore_bloccante": "riparazione distruttiva",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "text.add",
+      "modalita": "Crea",
+      "precondizione": "Font disponibile",
+      "comportamento": "Shaping e outline; parametri testo",
+      "effetto": "revisione",
+      "errore_bloccante": "glifo/font mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "shape.add",
+      "modalita": "Crea",
+      "precondizione": "Preset scelto",
+      "comportamento": "Genera profilo o solido reale",
+      "effetto": "geometria",
+      "errore_bloccante": "quote invalide",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "library.add",
+      "modalita": "Crea",
+      "precondizione": "Asset compatibile",
+      "comportamento": "Istanza versione immutabile e connettori",
+      "effetto": "revisione",
+      "errore_bloccante": "profilo incompatibile",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "material.assign",
+      "modalita": "Crea/Precisione",
+      "precondizione": "Parte e materiale",
+      "comportamento": "Assegna materialId e controlla slot",
+      "effetto": "revisione",
+      "errore_bloccante": "slot eccessivi",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "camera.orbit",
+      "modalita": "Tutte",
+      "precondizione": "Viewport pronto",
+      "comportamento": "Rotazione camera non oggetto",
+      "effetto": "solo vista",
+      "errore_bloccante": "contesto perso",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "camera.pan",
+      "modalita": "Tutte",
+      "precondizione": "Viewport pronto",
+      "comportamento": "Trasla target camera",
+      "effetto": "solo vista",
+      "errore_bloccante": "contesto perso",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "camera.zoom",
+      "modalita": "Tutte",
+      "precondizione": "Viewport pronto",
+      "comportamento": "Distanza/zoom con limiti",
+      "effetto": "solo vista",
+      "errore_bloccante": "contesto perso",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "camera.fit",
+      "modalita": "Tutte",
+      "precondizione": "Bounds finite",
+      "comportamento": "Inquadra bounds e margine",
+      "effetto": "solo vista",
+      "errore_bloccante": "scena vuota",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "camera.view",
+      "modalita": "Tutte",
+      "precondizione": "Viewport pronto",
+      "comportamento": "Cubo, front/top/side e proiezione",
+      "effetto": "solo vista",
+      "errore_bloccante": "vista invalida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "view.explode",
+      "modalita": "Tutte",
+      "precondizione": "Assemblaggio",
+      "comportamento": "Offset visuali animati, non pose export",
+      "effetto": "solo vista",
+      "errore_bloccante": "nessun assemblaggio",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "view.clip",
+      "modalita": "Precisione",
+      "precondizione": "Piano valido",
+      "comportamento": "Sezione visuale non taglio reale",
+      "effetto": "solo vista",
+      "errore_bloccante": "piano invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "view.wireframe",
+      "modalita": "Precisione",
+      "precondizione": "Mesh presente",
+      "comportamento": "Mostra triangoli senza modifiche",
+      "effetto": "solo vista",
+      "errore_bloccante": "mesh mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "view.isolate",
+      "modalita": "Tutte",
+      "precondizione": "Selezione",
+      "comportamento": "Isola render senza cambiare parti export",
+      "effetto": "solo vista",
+      "errore_bloccante": "selezione vuota",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "measure.distance",
+      "modalita": "Precisione",
+      "precondizione": "2 punti mondo",
+      "comportamento": "Distanza euclidea mm e tipo misura",
+      "effetto": "solo vista",
+      "errore_bloccante": "hit invalido",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "measure.bounds",
+      "modalita": "Precisione",
+      "precondizione": "Parte selezionata",
+      "comportamento": "Bounds trasformati e quote",
+      "effetto": "solo vista",
+      "errore_bloccante": "mesh mancante",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "joint.simulate",
+      "modalita": "Precisione",
+      "precondizione": "Giunto validato",
+      "comportamento": "Simula entro limiti e verifica collisioni",
+      "effetto": "solo vista",
+      "errore_bloccante": "profilo non validato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "switch.press",
+      "modalita": "Crea",
+      "precondizione": "Clicker e profilo",
+      "comportamento": "Simula corsa, ritorno e collisioni",
+      "effetto": "solo vista",
+      "errore_bloccante": "profilo non validato",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "print.profile",
+      "modalita": "Stampa",
+      "precondizione": "Profilo disponibile",
+      "comportamento": "Imposta piatto/ugello/slot/materiale",
+      "effetto": "revisione",
+      "errore_bloccante": "profilo incompleto",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "print.preflight",
+      "modalita": "Stampa",
+      "precondizione": "Revisione pronta",
+      "comportamento": "Valida bounds, materiali e avvisi",
+      "effetto": "report",
+      "errore_bloccante": "controlli incompleti",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "export.stl",
+      "modalita": "Tutte",
+      "precondizione": "Revisione valida",
+      "comportamento": "Snapshot, serializza, rileggi, commit",
+      "effetto": "file",
+      "errore_bloccante": "mesh invalida o stale",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "export.3mf",
+      "modalita": "Tutte",
+      "precondizione": "Revisione valida",
+      "comportamento": "OPC e materiali, rilettura indipendente",
+      "effetto": "file",
+      "errore_bloccante": "riferimenti/slot invalidi",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "export.project",
+      "modalita": "Tutte",
+      "precondizione": "Progetto aperto",
+      "comportamento": "Archivio con originali, manifest e parametri",
+      "effetto": "file",
+      "errore_bloccante": "spazio insufficiente",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "render.image",
+      "modalita": "Crea",
+      "precondizione": "Revisione valida",
+      "comportamento": "Render stessa scena e camera, PNG/JPG",
+      "effetto": "file",
+      "errore_bloccante": "GPU o risorse insufficienti",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "workspace.mode",
+      "modalita": "Tutte",
+      "precondizione": "Workspace pronto",
+      "comportamento": "Cambia Crea/Precisione/Stampa preservando stato",
+      "effetto": "solo vista",
+      "errore_bloccante": "nessuno",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p01",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-02/G7-08; revisione corrente e input validi",
+      "comportamento": "Sketch Studio: apri flusso contestuale e usa contratto P01",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p02",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-01/G7-06; revisione corrente e input validi",
+      "comportamento": "Sculpt Studio: apri flusso contestuale e usa contratto P02",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p03",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G0-05/G7-08/G7-12; revisione corrente e input validi",
+      "comportamento": "Surface Studio: apri flusso contestuale e usa contratto P03",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p04",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-02/G7-08; revisione corrente e input validi",
+      "comportamento": "Model Modifier: apri flusso contestuale e usa contratto P04",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p05",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G0-03/G7-06; revisione corrente e input validi",
+      "comportamento": "Smart Hollow: apri flusso contestuale e usa contratto P05",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p06",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-02/G7-08; revisione corrente e input validi",
+      "comportamento": "Pattern Studio: apri flusso contestuale e usa contratto P06",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p07",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G5-03/G7-06; revisione corrente e input validi",
+      "comportamento": "Texture Studio: apri flusso contestuale e usa contratto P07",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p08",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-02/G10-08/G10-20/G10-22; revisione corrente e input validi",
+      "comportamento": "Reverse Engineering: apri flusso contestuale e usa contratto P08",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p09",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G1-03/G7-08; revisione corrente e input validi",
+      "comportamento": "Parametric Templates: apri flusso contestuale e usa contratto P09",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p10",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-04/G10-10/G10-20; revisione corrente e input validi",
+      "comportamento": "Photo to Figure: apri flusso contestuale e usa contratto P10",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p11",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-10/G7-06; revisione corrente e input validi",
+      "comportamento": "Scan Studio: apri flusso contestuale e usa contratto P11",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p12",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-02/G10-08/G7-12; revisione corrente e input validi",
+      "comportamento": "Blueprint to 3D: apri flusso contestuale e usa contratto P12",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p13",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G7-06/G10-08; revisione corrente e input validi",
+      "comportamento": "STL to Editable Model: apri flusso contestuale e usa contratto P13",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p14",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-06/G10-08; revisione corrente e input validi",
+      "comportamento": "Egg Maker: apri flusso contestuale e usa contratto P14",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p15",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-01/G10-03; revisione corrente e input validi",
+      "comportamento": "Stamp Maker: apri flusso contestuale e usa contratto P15",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p16",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-03/G10-06/G10-08; revisione corrente e input validi",
+      "comportamento": "Lamp Maker: apri flusso contestuale e usa contratto P16",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p17",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-05/G9-06; revisione corrente e input validi",
+      "comportamento": "Puzzle Maker: apri flusso contestuale e usa contratto P17",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p18",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-07/G10-08; revisione corrente e input validi",
+      "comportamento": "Dock Maker: apri flusso contestuale e usa contratto P18",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p19",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-07/G10-08/G7-16; revisione corrente e input validi",
+      "comportamento": "Box Maker: apri flusso contestuale e usa contratto P19",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p20",
+      "modalita": "Stampa",
+      "precondizione": "Prerequisiti G6-04; revisione corrente e input validi",
+      "comportamento": "Virtual Print Bed: apri flusso contestuale e usa contratto P20",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p21",
+      "modalita": "Stampa",
+      "precondizione": "Prerequisiti G6-04/G6-09; revisione corrente e input validi",
+      "comportamento": "Auto Arrange: apri flusso contestuale e usa contratto P21",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p22",
+      "modalita": "Stampa",
+      "precondizione": "Prerequisiti G6-04/G6-09; revisione corrente e input validi",
+      "comportamento": "Smart Orientation: apri flusso contestuale e usa contratto P22",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p23",
+      "modalita": "Stampa",
+      "precondizione": "Prerequisiti G6-04/G6-11; revisione corrente e input validi",
+      "comportamento": "Support Analyzer: apri flusso contestuale e usa contratto P23",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p24",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-13; revisione corrente e input validi",
+      "comportamento": "Filament Manager: apri flusso contestuale e usa contratto P24",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p25",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G3-04/G6-02/G10-13/G10-29; revisione corrente e input validi",
+      "comportamento": "AMS Color Mapping: apri flusso contestuale e usa contratto P25",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p26",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-09; revisione corrente e input validi",
+      "comportamento": "Print History: apri flusso contestuale e usa contratto P26",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p27",
+      "modalita": "Stampa",
+      "precondizione": "Prerequisiti G6-08; revisione corrente e input validi",
+      "comportamento": "Print Calibration: apri flusso contestuale e usa contratto P27",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p28",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-09/G10-31; revisione corrente e input validi",
+      "comportamento": "Failure Lab: apri flusso contestuale e usa contratto P28",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p29",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G9-06/G10-09; revisione corrente e input validi",
+      "comportamento": "Assembly Guide: apri flusso contestuale e usa contratto P29",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "extension.p30",
+      "modalita": "Precisione",
+      "precondizione": "Prerequisiti G10-17/G6-13; revisione corrente e input validi",
+      "comportamento": "MORPHIX Intelligence: apri flusso contestuale e usa contratto P30",
+      "effetto": "Anteprima/report o commit confermato secondo scheda",
+      "errore_bloccante": "Dipendenza assente, input incompatibile o validazione fallita",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "procedural.generate",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Procedural Engine condiviso",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "pattern.lattice",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Pattern & Lattice — estensione Pattern Studio",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "library.generateComponent",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Libreria procedurale originale e moduli anatomici",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "generator.popping",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Popping Maker",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "generator.mold",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Mold Maker",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "fidget.kinetic",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Kinetic Maker — estensione Fidget",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "generator.terrain",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Terrain Maker",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "fidget.automata",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Automata Maker — modalità di Kinetic Maker",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mesh.modify",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Modifica universale mesh — estensione editor",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "mesh.paint",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Color Painting e separazione geometrica",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "engineering.analyze",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Engineering Lab — estensione meccanica",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "file.convert",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Conversione e riparazione universale file",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "print.batch",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "Produzione batch e ottimizzazione — estensione Print",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    },
+    {
+      "id": "builder.create",
+      "modalita": "Workspace contestuale",
+      "precondizione": "Prerequisiti ticket e input validati; nessun commit concorrente",
+      "comportamento": "MORPHIX Builder — generatore di generatori",
+      "effetto": "Nuova revisione o report; originale preservato",
+      "errore_bloccante": "Input, budget o verifica obbligatoria non valida",
+      "stato": "NON COLLAUDATO"
+    }
+  ],
+  "counts": {
+    "features": 100,
+    "tickets": 127,
+    "steps": 500,
+    "protocols": 100,
+    "commands": 123
+  }
+}

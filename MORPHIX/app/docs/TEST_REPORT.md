@@ -1,0 +1,4 @@
+# Build 001 — Validazione
+9 test automatici superati: dimensioni, partizione cromatica, conservazione del bianco interno, foro, isole, modifica palette, STL/3MF, immagine vuota, parametri invalidi.
+Test Chromium: caricamento esempio, generazione, invalidazione dell'export dopo modifica dimensionale, nuova generazione a 85 mm, nessun errore JS osservato. Browser locale bloccato dalle policy dell'ambiente; prova eseguita con HTML/CSS/JS incorporati e bridge Python al motore reale, non via rete. GET del server verificato separatamente. Download browser non collaudato; struttura binaria e archivio testati dal codice.
+Caso noto: PNG con antialias e più colori può essere rifiutato dal controllo topologico. Non usare come prova di supporto universale delle immagini. I file esempio derivano da grafica piatta senza sfumature. Bambu Studio e stampa fisica non verificati.

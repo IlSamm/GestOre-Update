@@ -1,0 +1,34 @@
+V10 — controllo locale della struttura e del registro delle idee
+PASS 60 ticket univoci (baseline 60)
+PASS 165 passaggi univoci (baseline 165)
+PASS 33 protocolli e 79 comandi univoci
+PASS Tracciabilità ticket -> specifica -> test
+PASS Dipendenze elementari risolte
+PASS Registro idee: ID univoci e baseline conservata
+PASS Registro idee: stati, contenuti e riferimenti validi
+PASS Processo di innovazione integrato nelle istruzioni
+PASS Checkpoint coerente con ticket e stato
+PASS Ticket attivo non chiuso
+PASS Checkpoint con campi limitati
+PASS Gate approvati in ordine, non inferiti dal test
+PASS Marketplace ufficiale e identificatore plugin
+PASS Profilo e cap ECC
+PASS Nessuna auto-approvazione permessi o MCP aggiunto
+PASS Un hook locale, nessuna copia hook ECC
+PASS Riferimento hook valido
+PASS Claude importa le regole comuni
+PASS Skill locali obbligatorie con frontmatter coerente
+PASS Agente QA geometrico locale
+PASS Regola contestuale geometry.md
+PASS Regola contestuale editor.md
+PASS Hook checkpoint reale eseguito, contesto limitato
+PASS Hook fallback checkpoint assente
+PASS Hook fallback JSON errato
+PASS Hook rifiuta checkpoint sovradimensionato
+PASS Hook rifiuta ID invalido
+PASS Hook eseguito da percorso con spazi
+NOT_RUN: Claude Code non installato nel PATH; attivazione ECC e skill/agent runtime non provati.
+VERIFICA CONFIGURAZIONE LOCALE COMPLETATA; non è un test del plugin installato.
+
+PASS: 75 file app, legacy, campioni, master e checkpoint identici byte per byte alla V9. Tutti i 116 file precedenti conservati (documenti di processo aggiornati).
+NOT_RUN: suite applicativa V9 non rieseguita in questo aggiornamento documentale; nessuna modifica al codice applicativo. Runtime ECC/Claude Code, GPU, slicer e stampa fisica non verificati.

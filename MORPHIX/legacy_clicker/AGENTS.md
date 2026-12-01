@@ -1,0 +1,2 @@
+# MORPHIX — Clicker storico isolato
+Applicare `../AGENTS.md`. Questo prototipo è una fonte di fixture e idee, non il motore ufficiale; non integrarlo prima del gate G8. Conservare API e campioni, eseguire `python -m unittest discover -s tests -v` nella directory. Il suo stato storico non autorizza alcuna affermazione di compatibilità meccanica. Leggere `README.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` e `docs/PRINT_TEST.md` se il ticket riguarda questo prototipo. Non esporre il server alpha su Internet.

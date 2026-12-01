@@ -1,0 +1,8 @@
+{
+  "schede": 100,
+  "ticket": 127,
+  "passaggi": 500,
+  "comandi": 123,
+  "test": 100,
+  "schema": "Contratto JSON proposto, non API attiva."
+}

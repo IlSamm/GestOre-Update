@@ -1,0 +1,37 @@
+PASS 75 ticket univoci (baseline 60)
+PASS 240 passaggi univoci (baseline 165)
+PASS 48 protocolli e 79 comandi univoci
+PASS Tracciabilità ticket -> specifica -> test
+PASS Dipendenze elementari risolte
+PASS Registro idee: ID univoci e baseline conservata
+PASS Registro idee: stati, contenuti e riferimenti validi
+PASS Processo di innovazione integrato nelle istruzioni
+PASS 15 estensioni V11 distinte
+PASS Estensioni: ticket, scheda, test, 5 passaggi e prerequisiti in ordine
+PASS Stabilizzazione dopo le estensioni
+PASS Checkpoint coerente con ticket e stato
+PASS Ticket attivo non chiuso
+PASS Checkpoint con campi limitati
+PASS Gate approvati in ordine, non inferiti dal test
+PASS Marketplace ufficiale e identificatore plugin
+PASS Profilo e cap ECC
+PASS Nessuna auto-approvazione permessi o MCP aggiunto
+PASS Un hook locale, nessuna copia hook ECC
+PASS Riferimento hook valido
+PASS Claude importa le regole comuni
+PASS Skill locali obbligatorie con frontmatter coerente
+PASS Agente QA geometrico locale
+PASS Regola contestuale geometry.md
+PASS Regola contestuale editor.md
+PASS Hook checkpoint reale eseguito, contesto limitato
+PASS Hook fallback checkpoint assente
+PASS Hook fallback JSON errato
+PASS Hook rifiuta checkpoint sovradimensionato
+PASS Hook rifiuta ID invalido
+PASS Hook eseguito da percorso con spazi
+NOT_RUN: Claude Code non installato nel PATH; attivazione ECC e skill/agent runtime non provati.
+VERIFICA CONFIGURAZIONE LOCALE COMPLETATA; non è un test del plugin installato.
+PASS: 75/75 contesti e ordine esatto piano/backlog.
+PASS: 83 file applicativi, campioni, configurazioni Claude e checkpoint invariati; tutti i file precedenti conservati.
+PASS: 214 pagine, testo 198 precedenti invariato, 15 link nuovi, 728 link totali.
+NOT_RUN: test app non rieseguiti (sorgenti invariati); nessun test delle 15 nuove funzioni, ECC runtime, slicer o stampa eseguito.

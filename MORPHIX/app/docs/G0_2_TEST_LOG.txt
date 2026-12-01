@@ -1,0 +1,31 @@
+test_3mf_independent (test_g0.G0.test_3mf_independent) ... ok
+test_analytic_profiles (test_g0.G0.test_analytic_profiles) ... ok
+test_bad_height (test_g0.G0.test_bad_height) ... ok
+test_curve_budget (test_g0.G0.test_curve_budget) ... ok
+test_degenerate (test_g0.G0.test_degenerate) ... ok
+test_duplicate (test_g0.G0.test_duplicate) ... ok
+test_float32_collapse (test_g0.G0.test_float32_collapse) ... ok
+test_index (test_g0.G0.test_index) ... ok
+test_invalid_3mf_rejected (test_g0.G0.test_invalid_3mf_rejected) ... ok
+test_invalid_curve (test_g0.G0.test_invalid_curve) ... ok
+test_invalid_profile (test_g0.G0.test_invalid_profile) ... ok
+test_negative (test_g0.G0.test_negative) ... ok
+test_nonfinite (test_g0.G0.test_nonfinite) ... ok
+test_open (test_g0.G0.test_open) ... ok
+test_tangent_blocked_and_split (test_g0.G0.test_tangent_blocked_and_split) ... ok
+test_truncated_stl (test_g0.G0.test_truncated_stl) ... ok
+test_vertex_fan (test_g0.G0.test_vertex_fan) ... ok
+test_blank (test_image_lab.Tests.test_blank) ... ok
+test_border_preserves_internal_white (test_image_lab.Tests.test_border_preserves_internal_white) ... ok
+test_dimensions (test_image_lab.Tests.test_dimensions) ... ok
+test_hole (test_image_lab.Tests.test_hole) ... ok
+test_invalid_options (test_image_lab.Tests.test_invalid_options) ... ok
+test_islands (test_image_lab.Tests.test_islands) ... ok
+test_partition (test_image_lab.Tests.test_partition) ... ok
+test_recolor (test_image_lab.Tests.test_recolor) ... ok
+test_stl_3mf (test_image_lab.Tests.test_stl_3mf) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.900s
+
+OK

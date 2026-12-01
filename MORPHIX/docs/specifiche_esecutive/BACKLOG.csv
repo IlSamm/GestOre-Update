@@ -1,0 +1,128 @@
+﻿ticket,gate,spec,test,descrizione,stato,evidenza
+G0-01,G0,K01,T-K01,Riprodurre suite G0.2 su Mac e PC con versioni annotate; congelare dipendenze compatibili.,IN CORSO,Suite locale V9 rieseguita; Mac/Windows e lock multipiattaforma ancora da collaudare. docs/development/VERIFICA_V9.txt
+G0-02,G0,K01,T-K01,"Spike Manifold: installare versione fissata, adattatore con interfaccia input/output in mm, provare cubi/sfere/estrusioni.",APERTO,Non collaudato per intero
+G0-03,G0,K01,T-K01,"CSG 3D: unione, sottrazione, intersezione, cavità, gusci multipli, trasformazioni e specchiatura; confronto volumi analitici.",APERTO,Non collaudato per intero
+G0-04,G0,K02,T-K02,"Validator: auto-intersezioni non adiacenti, gusci/cavità, contatti puntuali e per spigolo, triangoli degeneri, float32, coordinate estreme, orientamento, volume.",APERTO,Non collaudato per intero
+G0-05,G0,K01,T-K01,Benchmark comparativo con fixture e limiti di tempo/memoria; scegliere kernel con decisione documentata; preservare test G0.2.,APERTO,Non collaudato per intero
+G0-06,G0,K03,T-K03,"Repository e CI, log, test automatici per ogni modifica; integrare adattatore e validatore.",APERTO,Non collaudato per intero
+G0-07,G0,P31,T-P31,Riproducibilità e lock multipiattaforma: IDEA-046; prerequisiti G0-01/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G0-08,G0,P32,T-P32,Golden Geometry Corpus: IDEA-047; prerequisiti G0-04/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G0-09,G0,P33,T-P33,Property Testing geometrico: IDEA-048; prerequisiti G0-04/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G1-01,G1,W02,T-W02,"Design system originale: viewport predominante, pannello contestuale, libreria visiva, modalità Crea/Precisione, contrasti, focus, scorciatoie, pannelli richiudibili.",APERTO,Non collaudato per intero
+G1-02,G1,W01,T-W01,"Schema versionato del progetto, UUID, asset immutabili/hash, revisioni e unità mm.",APERTO,Non collaudato per intero
+G1-03,G1,W01,T-W01,"Creazione, rinomina, salvataggio atomico, duplicazione, riapertura, autosave, recupero dopo crash, migrazioni.",APERTO,Non collaudato per intero
+G1-04,G1,W02,T-W02,"Shell interattiva reale e comunicazione con il kernel; log e gestione errori, worker/coda annullabile.",APERTO,Non collaudato per intero
+G1-05,G1,N12,T-N12,Project Doctor: IDEA-012; prerequisiti G1-02/G1-03.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G1-06,G1,P34,T-P34,Offline e diagnostica: IDEA-049; prerequisiti G1-04/G1-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G1-07,G1,P35,T-P35,Crash Recovery e aggiornamenti: IDEA-050; prerequisiti G1-03/G1-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G2-01,G2,I01,T-I01,"Caricamento simultaneo di 1, 5, 20 file, drag/drop e picker, errori individuali.",APERTO,Non collaudato per intero
+G2-02,G2,I01,T-I01,"Verifica firma reale/MIME, dimensioni, decompressione, SVG sanitizzato senza script/risorse esterne, EXIF orientamenti 1–8, profilo colore e alpha.",APERTO,Non collaudato per intero
+G2-03,G2,I01,T-I01,"Conservare originali e hash; preview ridotte separate, niente ridimensionamento invisibile della sorgente finale.",APERTO,Non collaudato per intero
+G2-04,G2,I01,T-I01,"Gestire duplicati, coda, memoria, annullamento, ripetizione, file corrotti e limite dichiarato.",APERTO,Non collaudato per intero
+G2-05,G2,I01,T-I01,Appunti/fotocamera dove supportati; verifica HEIC e formati aggiuntivi su fixture indipendenti.,APERTO,Non collaudato per intero
+G3-01,G3,I02,T-I02,"Editor non distruttivo: crop, rotazione, flip, prospettiva, luminosità, contrasto, saturazione, nitidezza, rumore, undo/redo.",APERTO,Non collaudato per intero
+G3-02,G3,I03,T-I03,"Maschere alpha, sfondo uniforme/per colore, pennello cancella/ripristina, pulizia bordi, anteprima prima/dopo; IA opzionale solo dopo pipeline deterministica.",APERTO,Non collaudato per intero
+G3-03,G3,I04,T-I04,"Livelli: trasformazioni, opacità, ordine, composizione e scelta regole sovrapposizione; batch indipendente.",APERTO,Non collaudato per intero
+G3-04,G3,I05,T-I05,"Palette: quantizzazione sui pixel del soggetto, unione, sostituzione, contagocce, HEX/RGB, aree isolate, materiali condivisi, rispetto dei profili filamento.",APERTO,Non collaudato per intero
+G4-01,G4,V01,T-V01,"Estrarre regioni condivise, curve e contorni esterni/interni da raster e SVG.",APERTO,Non collaudato per intero
+G4-02,G4,V01,T-V01,"Vettorializzare con errore controllato in mm; preservare spigoli, fori, isole, adiacenze cromatiche.",APERTO,Non collaudato per intero
+G4-03,G4,V01,T-V01,"Pulire autointersezioni 2D, punti ripetuti, contorni aperti e isole piccole con anteprima delle correzioni; gestire contatti degeneri senza unione arbitraria.",APERTO,Non collaudato per intero
+G4-04,G4,V01,T-V01,"Misurare scostamento e partizione: nessun gap/overlap significativo, errore geometrico dichiarato.",APERTO,Non collaudato per intero
+G5-01,G5,G01,T-G01,"Basi predefinite e sagome, offset, fori, dimensioni, margini, raccordi e smussi.",APERTO,Non collaudato per intero
+G5-02,G5,G02,T-G02,"Estrusione uniforme/per colore, rilievi, incisione, intarsio, bassorilievo, senza base; gestire volumi di materiale disgiunti e separazione delle parti.",APERTO,Non collaudato per intero
+G5-03,G5,G01,T-G01,"Parametri e dipendenze; rigenerazione deterministica, unità mm, controlli precisione, triangolazione adattiva.",APERTO,Non collaudato per intero
+G5-04,G5,G02,T-G02,"Test forme analitiche, curve, solidi, spessori, collisioni, cavità e casi limite; preview coerente con revisione del modello.",APERTO,Non collaudato per intero
+G5-05,G5,R01,T-R01,Procedural Engine condiviso: IDEA-054; prerequisiti G0-03/G0-04/G1-02/G5-03/G5-04.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G6-01,G6,E01,T-E01,"STL binario, trasformazioni, mm convenzionali, triangoli e coordinate finite; parser indipendente sui byte finali, blocco difetti.",APERTO,Non collaudato per intero
+G6-02,G6,E02,T-E02,"3MF OPC/XML, relazioni, oggetti e componenti, unità, trasformazioni e materiali; validazione strutturale e rilettura indipendente.",APERTO,Non collaudato per intero
+G6-03,G6,E02,T-E02,"Esportazioni atomiche e revisioni, ZIP parti separate, SVG/OBJ/GLB dove pertinenti; formati non disponibili dichiarati.",APERTO,Non collaudato per intero
+G6-04,G6,E02,T-E02,"Profilo stampante/ugello/materiale, piatto, spessore minimo, supporti stimati; distinguere avvisi da errori.",APERTO,Non collaudato per intero
+G6-05,G6,Q01,T-Q01,"Importare in Bambu Studio e verificare misure, parti, colori/AMS e slicing; stampare almeno geometria semplice, foro, profilo curvo e multicolore; registrare risultati e misure.",APERTO,Non collaudato per intero
+G6-06,G6,Q01,T-Q01,"Benchmark su Mac/PC: fluidità e latenza; misurare p95 e scene di riferimento, non usare soltanto medie.",APERTO,Non collaudato per intero
+G6-07,G6,N13,T-N13,Export Inspector: IDEA-013; prerequisiti G6-01/G6-02/G6-03.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G6-08,G6,N02,T-N02,Tolerance Lab: IDEA-002; prerequisiti G6-04/G6-05.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G6-09,G6,P20,T-P20,Virtual Print Bed: IDEA-035; prerequisiti G6-04.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G6-10,G6,P21,T-P21,Auto Arrange: IDEA-036; prerequisiti G6-04/G6-09.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G6-11,G6,P22,T-P22,Smart Orientation: IDEA-037; prerequisiti G6-04/G6-09.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G6-12,G6,P23,T-P23,Support Analyzer: IDEA-038; prerequisiti G6-04/G6-11.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G6-13,G6,P27,T-P27,Print Calibration: IDEA-042; prerequisiti G6-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G6-14,G6,P36,T-P36,End-to-end stampa e regressione: IDEA-051; prerequisiti G6-05/G6-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-01,G7,U01,T-U01,"WebGL reale: orbita, zoom, pan, ortografica/prospettiva, cubo vista, luci, griglia, selezione/raycast, isolamento, clipping e wireframe.",APERTO,Non collaudato per intero
+G7-02,G7,U02,T-U02,"Manipolazione X/Y/Z, trasformazioni numeriche, snapping, allineamento, grouping, booleane, undo/redo; tutte modificano la geometria/revisione reale.",APERTO,Non collaudato per intero
+G7-03,G7,U02,T-U02,"Testi/font, forme, SVG, componenti e miniature generate da modelli reali; proprietà contestuali e materiali.",APERTO,Non collaudato per intero
+G7-04,G7,U01,T-U01,"Viste esplose, misure, modalità Crea/Precisione/Stampa; controlli geometrici, collisioni e gestione revisioni stale.",APERTO,Non collaudato per intero
+G7-05,G7,Q01,T-Q01,"Prestazioni: 60 FPS target su scene standard, risposta <=100 ms target, generazione standard <=3 s dopo vettori; registrare dispositivo/scena, p95, memoria, perdita contesto e recupero.",APERTO,Non collaudato per intero
+G7-06,G7,N01,T-N01,Mesh Doctor: IDEA-001; prerequisiti G0-04/G7-04.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-07,G7,N03,T-N03,Printability Heatmap: IDEA-003; prerequisiti G6-04/G7-04.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-08,G7,N05,T-N05,Parametric Timeline: IDEA-005; prerequisiti G5-03/G1-02/G7-02.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-09,G7,N06,T-N06,Model Compare: IDEA-006; prerequisiti G1-03/G7-04.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-10,G7,N09,T-N09,Reference Workspace: IDEA-009; prerequisiti G2-03/G3-03/G7-01.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-11,G7,N14,T-N14,Command Palette: IDEA-014; prerequisiti G1-01/G7-02.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G7-12,G7,P01,T-P01,Sketch Studio: IDEA-016; prerequisiti G7-02/G7-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-13,G7,P02,T-P02,Sculpt Studio: IDEA-017; prerequisiti G7-01/G7-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-14,G7,P03,T-P03,Surface Studio: IDEA-018; prerequisiti G0-05/G7-08/G7-12.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-15,G7,P04,T-P04,Model Modifier: IDEA-019; prerequisiti G7-02/G7-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-16,G7,P05,T-P05,Smart Hollow: IDEA-020; prerequisiti G0-03/G7-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-17,G7,P06,T-P06,Pattern Studio: IDEA-021; prerequisiti G7-02/G7-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-18,G7,P07,T-P07,Texture Studio: IDEA-022; prerequisiti G5-03/G7-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-19,G7,P09,T-P09,Parametric Templates: IDEA-024; prerequisiti G1-03/G7-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-20,G7,P37,T-P37,Regressione grafica e performance: IDEA-052; prerequisiti G7-01/G7-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G7-21,G7,R02,T-R02,Pattern & Lattice — estensione Pattern Studio: IDEA-055; prerequisiti G5-05/G7-17/G7-06.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G7-22,G7,R09,T-R09,Modifica universale mesh — estensione editor: IDEA-062; prerequisiti G0-03/G7-06/G7-13/G7-15/G7-18.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G7-23,G7,R10,T-R10,Color Painting e separazione geometrica: IDEA-063; prerequisiti G3-04/G5-02/G7-01/G7-18/G6-02.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G8-01,G8,M01,T-M01,"Misurare uno switch reale, datasheet, stelo, clip, corsa, ingombro; profilo parametrico e provini tolleranza.",APERTO,Non collaudato per intero
+G8-02,G8,M02,T-M02,"Base, alloggiamento, stelo/pulsante, pareti, ritenzione, inserimento/rimozione, corsa libera e collisioni durante pressione.",APERTO,Non collaudato per intero
+G8-03,G8,M02,T-M02,"Immagine/logo/testo o modello importato; rilievi colorati, asole e magneti; divisione del modello e separazione parti.",APERTO,Non collaudato per intero
+G8-04,G8,M02,T-M02,"Switch multipli, posizionamento, orientamento, pulsanti indipendenti, layout e interferenze.",APERTO,Non collaudato per intero
+G8-05,G8,M02,T-M02,"Vista esplosa, simulazione cinematica e stampa/assemblaggio; prove 1.000 pressioni senza blocchi o rotture (obiettivo interno), risultati per profilo reale.",APERTO,Non collaudato per intero
+G9-01,G9,M03,T-M03,"Standard connettori, pose, limiti, quote e tolleranze; prototipi di un tipo di articolazione con più giochi.",APERTO,Non collaudato per intero
+G9-02,G9,M03,T-M03,"Tre segmenti print-in-place, slicing, prova separazione e movimento, collisioni lungo l'intervallo di rotazione.",APERTO,Non collaudato per intero
+G9-03,G9,M04,T-M04,"Libreria originale di teste/corpi/code/zampe/occhi/ali/accessori con punti di collegamento, versioni e miniature.",APERTO,Non collaudato per intero
+G9-04,G9,M04,T-M04,"Composizione modulare, segmenti, proporzioni, colori, accessori, asola/magnete e simulazione; impedire combinazioni incompatibili.",APERTO,Non collaudato per intero
+G9-05,G9,M04,T-M04,"Conversione assistita di modello statico: segmentazione, tagli e connettori; non promettere conversione arbitraria perfetta.",APERTO,Non collaudato per intero
+G9-06,G9,N04,T-N04,Smart Assembly: IDEA-004; prerequisiti G7-02/G9-01.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G9-07,G9,R03,T-R03,Libreria procedurale originale e moduli anatomici: IDEA-056; prerequisiti G5-05/G9-03/G9-04/G9-06.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-01,G10,X01,T-X01,"Keychain: fori/asole rinforzate, fronte/retro, nomi batch, QR testato fisicamente, sede NFC.",APERTO,Non collaudato per intero
+G10-02,G10,X02,T-X02,"Magnet: cavità circolari/rettangolari, ritenzione e inserimento, prove dimensionali e sicurezza piccoli magneti.",APERTO,Non collaudato per intero
+G10-03,G10,X03,T-X03,"Logo: font, rilievi/intarsi, scritte e insegne, supporti, LED e cavi; verifica termica/elettrica separata se applicabile.",APERTO,Non collaudato per intero
+G10-04,G10,X04,T-X04,"Figure: componenti modulari, pose, accessori, basi, separazione e incastri, verifica di stampa.",APERTO,Non collaudato per intero
+G10-05,G10,X05,T-X05,"Fidget: ingranaggi, slider, spinner, infinity cube, magneti/cuscinetti; ogni meccanismo provato singolarmente.",APERTO,Non collaudato per intero
+G10-06,G10,X06,T-X06,"Art: litofanie, rilievi e mappe di profondità, curve, cornici e cambi filamento; calibrare spessori e verificare luce.",APERTO,Non collaudato per intero
+G10-07,G10,X07,T-X07,"Utility: organizer, divisori, supporti, Gridfinity, passacavi, fissaggi; dimensioni e prove di assemblaggio.",APERTO,Non collaudato per intero
+G10-08,G10,X08,T-X08,"Engineering: scocche PCB, aperture, inserti, coperchi, filettature, ventilazione e sezioni; esportazione STEP solo con kernel CAD idoneo; nessuna certificazione strutturale/termica automatica.",APERTO,Non collaudato per intero
+G10-09,G10,X09,T-X09,"Library/Print/Render: asset originali, punti di connessione, versioni, profili stampante, piatti, anteprime e render del modello effettivo; mantenere provenienza delle dipendenze e asset.",APERTO,Non collaudato per intero
+G10-10,G10,X10,T-X10,"IMG-005: ricostruzione 3D da più foto con sovrapposizione e calibrazione/scala, pose camera, nuvola/mesh, riparazione, test metrici; gestire riflessi, occlusioni e foto insufficienti. Separata dalla conversione 2.5D.",APERTO,Non collaudato per intero
+G10-11,G10,X11,T-X11,"AI locale o opzionale: assistenza alla progettazione, segmentazione e generazione di idee; parametri e geometrie validate, niente invio foto senza consenso.",APERTO,Non collaudato per intero
+G10-13,G10,N07,T-N07,Material Studio: IDEA-007; prerequisiti G3-04/G6-04/G10-09.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G10-14,G10,N08,T-N08,Smart Split: IDEA-008; prerequisiti G0-03/G6-04/G10-08.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G10-15,G10,N10,T-N10,Variant Generator: IDEA-010; prerequisiti G5-03/G10-01.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G10-16,G10,N11,T-N11,Component Builder: IDEA-011; prerequisiti G9-03/G10-09.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G10-17,G10,N15,T-N15,AI Design Assistant: IDEA-015; prerequisiti G10-11.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G10-20,G10,P11,T-P11,Scan Studio: IDEA-026; prerequisiti G10-10/G7-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-19,G10,P10,T-P10,Photo to Figure: IDEA-025; prerequisiti G10-04/G10-10/G10-20.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-21,G10,P12,T-P12,Blueprint to 3D: IDEA-027; prerequisiti G7-02/G10-08/G7-12.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-22,G10,P13,T-P13,STL to Editable Model: IDEA-028; prerequisiti G7-06/G10-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-18,G10,P08,T-P08,Reverse Engineering: IDEA-023; prerequisiti G7-02/G10-08/G10-20/G10-22.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-23,G10,P14,T-P14,Egg Maker: IDEA-029; prerequisiti G10-06/G10-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-24,G10,P15,T-P15,Stamp Maker: IDEA-030; prerequisiti G10-01/G10-03.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-25,G10,P16,T-P16,Lamp Maker: IDEA-031; prerequisiti G10-03/G10-06/G10-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-26,G10,P17,T-P17,Puzzle Maker: IDEA-032; prerequisiti G10-05/G9-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-27,G10,P18,T-P18,Dock Maker: IDEA-033; prerequisiti G10-07/G10-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-28,G10,P19,T-P19,Box Maker: IDEA-034; prerequisiti G10-07/G10-08/G7-16.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-29,G10,P24,T-P24,Filament Manager: IDEA-039; prerequisiti G10-13.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-30,G10,P25,T-P25,AMS Color Mapping: IDEA-040; prerequisiti G3-04/G6-02/G10-13/G10-29.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-31,G10,P26,T-P26,Print History: IDEA-041; prerequisiti G10-09.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-32,G10,P28,T-P28,Failure Lab: IDEA-043; prerequisiti G10-09/G10-31.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-33,G10,P29,T-P29,Assembly Guide: IDEA-044; prerequisiti G9-06/G10-09.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-34,G10,P30,T-P30,MORPHIX Intelligence: IDEA-045; prerequisiti G10-17/G6-13.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-35,G10,P38,T-P38,API contracts e plugin locali: IDEA-053; prerequisiti G10-16/G0-07.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G10-36,G10,R04,T-R04,Popping Maker: IDEA-057; prerequisiti G5-05/G8-05/G9-07/G10-04/G10-28.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-37,G10,R05,T-R05,Mold Maker: IDEA-058; prerequisiti G5-05/G7-06/G7-16/G10-22.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-38,G10,R06,T-R06,Kinetic Maker — estensione Fidget: IDEA-059; prerequisiti G5-05/G9-06/G10-05/G10-08.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-39,G10,R07,T-R07,Terrain Maker: IDEA-060; prerequisiti G5-05/G6-01/G6-02/G7-06/G10-06.,APERTO,PARZIALE — primitive heightfield e 6 test locali; protocollo completo NOT_RUN.
+G10-40,G10,R08,T-R08,Automata Maker — modalità di Kinetic Maker: IDEA-061; prerequisiti G9-07/G10-38/G10-04.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-41,G10,R11,T-R11,Engineering Lab — estensione meccanica: IDEA-064; prerequisiti G6-08/G6-13/G7-07/G9-06/G10-08/G10-38.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-42,G10,R12,T-R12,Conversione e riparazione universale file: IDEA-065; prerequisiti G2-02/G2-05/G6-03/G7-06/G10-22.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-43,G10,R13,T-R13,Produzione batch e ottimizzazione — estensione Print: IDEA-066; prerequisiti G6-10/G6-14/G10-15/G10-30/G10-31/G10-33.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-44,G10,R14,T-R14,MORPHIX Builder — generatore di generatori: IDEA-067; prerequisiti G5-05/G7-19/G9-07/G10-16/G10-35/G10-42.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G10-12,G10,Q01,T-Q01,"Stabilizzazione: regressione completa, prestazioni, backup/restore, compatibilità piattaforme, documentazione e installazione. Nessuna funzione commerciale.",APERTO,Non collaudato per intero

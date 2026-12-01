@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "note": "Mappatura conservativa di candidati sorgente/test; non è prova di completamento. Schede non mappate richiedono ispezione.",
+  "features": {
+    "K01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "layered"
+        },
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "circle"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati."
+    },
+    "K03": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "layered"
+        },
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "circle"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati."
+    },
+    "G01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "layered"
+        },
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "circle"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Profili ed estrusioni; kernel generale e curve esatte non dimostrati."
+    },
+    "K02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/geometry_qa.py",
+          "symbol": "validate"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Validatore parziale; riparazione Mesh Doctor non dimostrata."
+    },
+    "N01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/geometry_qa.py",
+          "symbol": "validate"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Validatore parziale; riparazione Mesh Doctor non dimostrata."
+    },
+    "I01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "read_asset"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "compose"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Import e composizione raster prototipali, risoluzione e formati limitati."
+    },
+    "I02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "read_asset"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "compose"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Import e composizione raster prototipali, risoluzione e formati limitati."
+    },
+    "I04": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "read_asset"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "compose"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Import e composizione raster prototipali, risoluzione e formati limitati."
+    },
+    "I05": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "read_asset"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "compose"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Import e composizione raster prototipali, risoluzione e formati limitati."
+    },
+    "I03": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/image_lab.py",
+          "symbol": "foreground"
+        }
+      ],
+      "tests": [
+        "app/tests/test_image_lab.py"
+      ],
+      "limit": "Rimozione sfondo, non editor maschere completo."
+    },
+    "V01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/image_lab.py",
+          "symbol": "build_image"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_image_lab.py",
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa."
+    },
+    "G02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/image_lab.py",
+          "symbol": "build_image"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_image_lab.py",
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa."
+    },
+    "X06": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/image_lab.py",
+          "symbol": "build_image"
+        },
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_image_lab.py",
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Profili raster semplificati, non pipeline vettoriale o rilievi avanzati completa."
+    },
+    "E01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "stl"
+        },
+        {
+          "path": "app/forma/geometry_qa.py",
+          "symbol": "validate_binary_stl"
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "STL e rilettura parziali, prove di produzione mancanti."
+    },
+    "E02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "three_mf"
+        },
+        {
+          "path": "app/forma/export_qa.py",
+          "symbol": "read_export"
+        }
+      ],
+      "tests": [
+        "app/tests/test_export_qa.py"
+      ],
+      "limit": "Profilo core 3MF limitato, no collaudo slicer."
+    },
+    "N13": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/engine.py",
+          "symbol": "three_mf"
+        },
+        {
+          "path": "app/forma/export_qa.py",
+          "symbol": "read_export"
+        }
+      ],
+      "tests": [
+        "app/tests/test_export_qa.py"
+      ],
+      "limit": "Profilo core 3MF limitato, no collaudo slicer."
+    },
+    "W01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/server.py",
+          "symbol": null
+        },
+        {
+          "path": "app/web/app.js",
+          "symbol": null
+        },
+        {
+          "path": "app/web/index.html",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "verifica.py",
+        "docs/development/TEST_BROWSER_V9.py"
+      ],
+      "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati."
+    },
+    "W02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/server.py",
+          "symbol": null
+        },
+        {
+          "path": "app/web/app.js",
+          "symbol": null
+        },
+        {
+          "path": "app/web/index.html",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "verifica.py",
+        "docs/development/TEST_BROWSER_V9.py"
+      ],
+      "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati."
+    },
+    "U01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/server.py",
+          "symbol": null
+        },
+        {
+          "path": "app/web/app.js",
+          "symbol": null
+        },
+        {
+          "path": "app/web/index.html",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "verifica.py",
+        "docs/development/TEST_BROWSER_V9.py"
+      ],
+      "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati."
+    },
+    "U02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/server.py",
+          "symbol": null
+        },
+        {
+          "path": "app/web/app.js",
+          "symbol": null
+        },
+        {
+          "path": "app/web/index.html",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "verifica.py",
+        "docs/development/TEST_BROWSER_V9.py"
+      ],
+      "limit": "UI e persistenza prototipali; non tutti i comandi o recovery verificati."
+    },
+    "X01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi."
+    },
+    "X02": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi."
+    },
+    "X07": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/studio.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "app/tests/test_studio.py"
+      ],
+      "limit": "Keychain, Magnet, Tray e Plate sperimentali; non generatori completi."
+    },
+    "P20": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/print_layout.py",
+          "symbol": "Bed"
+        },
+        {
+          "path": "app/forma/print_layout.py",
+          "symbol": "arrange"
+        }
+      ],
+      "tests": [
+        "app/tests/test_print_layout.py"
+      ],
+      "limit": "AABB rettangolare, nessuna UI/slicer."
+    },
+    "P21": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/print_layout.py",
+          "symbol": "Bed"
+        },
+        {
+          "path": "app/forma/print_layout.py",
+          "symbol": "arrange"
+        }
+      ],
+      "tests": [
+        "app/tests/test_print_layout.py"
+      ],
+      "limit": "AABB rettangolare, nessuna UI/slicer."
+    },
+    "R07": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/forma/procedural.py",
+          "symbol": "terrain_solid"
+        }
+      ],
+      "tests": [
+        "app/tests/test_procedural.py"
+      ],
+      "limit": "Heightfield backend, non Terrain Maker completo."
+    },
+    "M01": {
+      "kind": "LEGACY",
+      "source": [
+        {
+          "path": "legacy_clicker/forma/engine.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "legacy_clicker/tests/test_engine.py"
+      ],
+      "limit": "Solo prototipo storico, meccanica fisica non verificata."
+    },
+    "M02": {
+      "kind": "LEGACY",
+      "source": [
+        {
+          "path": "legacy_clicker/forma/engine.py",
+          "symbol": "build"
+        }
+      ],
+      "tests": [
+        "legacy_clicker/tests/test_engine.py"
+      ],
+      "limit": "Solo prototipo storico, meccanica fisica non verificata."
+    },
+    "P31": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "verifica.py",
+          "symbol": null
+        },
+        {
+          "path": "scripts/verify_development.py",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing."
+    },
+    "P32": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "verifica.py",
+          "symbol": null
+        },
+        {
+          "path": "scripts/verify_development.py",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing."
+    },
+    "P33": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "verifica.py",
+          "symbol": null
+        },
+        {
+          "path": "scripts/verify_development.py",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing."
+    },
+    "Q01": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "verifica.py",
+          "symbol": null
+        },
+        {
+          "path": "scripts/verify_development.py",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "app/tests/test_g0.py"
+      ],
+      "limit": "Baseline locale e campioni, non lock multipiattaforma, corpus completo o property testing."
+    },
+    "P38": {
+      "kind": "PARZIALE",
+      "source": [
+        {
+          "path": "app/server.py",
+          "symbol": null
+        }
+      ],
+      "tests": [
+        "verifica.py"
+      ],
+      "limit": "API prototipale; sistema plugin non verificato."
+    }
+  }
+}

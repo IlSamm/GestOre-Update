@@ -1,0 +1,3 @@
+V16 — NOTA DI CONSEGNA DOCUMENTALE
+La richiesta esplicita è descrivere il lavoro futuro, non eseguirlo.
+Sono stati letti i file dell'archivio V15 per preparare le istruzioni e la guida dei ticket. Non sono stati avviati l'applicazione, i test, l'audit esecutivo, Claude Code, ECC, gli specialisti, slicer o stampanti. Nessun esito PASS aggiunto. Nessun gate o checkpoint aggiornato. Il manifest è ricalcolato esclusivamente per il confezionamento, non è una verifica funzionale. I log precedenti sono mantenuti come evidenze storiche. I 127 ticket, 500 passaggi, 100 protocolli e 123 comandi restano quelli delle fonti canoniche V15. Il PDF cumulativo di 268 pagine è invariato; le nuove istruzioni sono Markdown all'interno dello stesso archivio.

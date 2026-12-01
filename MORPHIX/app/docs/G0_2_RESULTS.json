@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "platform": "x86_64",
+    "shapely": "2.1.2",
+    "trimesh": "4.11.1",
+    "pillow": "12.3.0"
+  },
+  "profiles": [
+    {
+      "name": "quadrato",
+      "expected": 200,
+      "volume": 200.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 12,
+      "ms": 2.64
+    },
+    {
+      "name": "rettangolo",
+      "expected": 1600,
+      "volume": 1600.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 12,
+      "ms": 1.57
+    },
+    {
+      "name": "concavo",
+      "expected": 600,
+      "volume": 600.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 20,
+      "ms": 1.71
+    },
+    {
+      "name": "foro",
+      "expected": 900,
+      "volume": 900.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 32,
+      "ms": 2.3
+    },
+    {
+      "name": "due fori",
+      "expected": 1050,
+      "volume": 1050.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 52,
+      "ms": 2.75
+    },
+    {
+      "name": "isole",
+      "expected": 400,
+      "volume": 400.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 24,
+      "ms": 1.81
+    },
+    {
+      "name": "isola nel foro",
+      "expected": 440,
+      "volume": 440.0,
+      "error": 0.0,
+      "error_pct": 0.0,
+      "faces": 44,
+      "ms": 2.52
+    },
+    {
+      "name": "parete 0.2",
+      "expected": 31.68,
+      "volume": 31.68006004810212,
+      "error": 6.004810212090206e-05,
+      "error_pct": 0.0001895457768967868,
+      "faces": 32,
+      "ms": 1.82
+    },
+    {
+      "name": "cerchio D5.0",
+      "expected": 39.269908169872416,
+      "volume": 39.233277258232164,
+      "error": 0.036630911640251895,
+      "error_pct": 0.09327985052013658,
+      "faces": 332,
+      "ms": 13.97
+    },
+    {
+      "name": "cerchio D30",
+      "expected": 1413.7166941154069,
+      "volume": 1412.398820172628,
+      "error": 1.3178739427789878,
+      "error_pct": 0.09322051216234735,
+      "faces": 332,
+      "ms": 12.04
+    },
+    {
+      "name": "cerchio D100",
+      "expected": 15707.963267948966,
+      "volume": 15699.725277518975,
+      "error": 8.237990429990532,
+      "error_pct": 0.05244467592306887,
+      "faces": 444,
+      "ms": 16.4
+    },
+    {
+      "name": "anello",
+      "expected": 471.23889803846896,
+      "volume": 470.7997377309504,
+      "error": 0.4391603075185344,
+      "error_pct": 0.09319271166844213,
+      "faces": 672,
+      "ms": 26.22
+    }
+  ]
+}

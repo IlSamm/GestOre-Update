@@ -1,0 +1,124 @@
+﻿id,modalita,precondizione,comportamento,effetto,errore_bloccante,stato
+project.new,Workspace,Nessun job di commit,Crea UUID e manifest vuoto; chiede conferma se modifiche non salvate,nuovo progetto,salvataggio pendente,NON COLLAUDATO
+project.open,Workspace,Archivio selezionato,Valida schema/hash e apre su copia se migrazione,progetto,file invalido o versione futura,NON COLLAUDATO
+project.save,Workspace,Progetto valido,Scrive snapshot atomico e aggiorna stato,persistenza,disco pieno,NON COLLAUDATO
+project.duplicate,Workspace,Progetto esistente,Nuovo UUID; copie asset immutabili e riferimenti,nuovo progetto,spazio insufficiente,NON COLLAUDATO
+project.rename,Workspace,Nome non vuoto,Aggiorna nome senza modificare ID,revisione,nome invalido,NON COLLAUDATO
+project.recover,Workspace,Backup valido,Ripristina ultima revisione verificata senza perdere backup,revisione,backup corrotto,NON COLLAUDATO
+history.undo,Tutte,Comando annullabile,Ripristina before e invalida job incompatibili,revisione,stack vuoto,NON COLLAUDATO
+history.redo,Tutte,Ramo redo disponibile,Applica after e rivalida,revisione,stack vuoto,NON COLLAUDATO
+asset.import,Crea,File selezionati,Avvia coda multipla I01,asset e revisione,errore per file,NON COLLAUDATO
+asset.remove,Crea,Asset selezionato,Rimuove istanza; conferma se referenziato; originali solo GC sicuro,revisione,dipendenza attiva,NON COLLAUDATO
+asset.reorder,Crea,Asset selezionati,Riordina tray senza cambiare layer,revisione,ID mancante,NON COLLAUDATO
+asset.retry,Crea,Asset/job fallito,Riprova da originale con parametri validati,job,input non disponibile,NON COLLAUDATO
+job.cancel,Tutte,Job queued/running,Cancella o scarta risultato; libera buffer,stato job,commit già concluso,NON COLLAUDATO
+image.crop,Crea,Asset decodificato,Imposta rettangolo in pixel sorgente,edit stack,rettangolo vuoto,NON COLLAUDATO
+image.rotate,Crea,Asset decodificato,Angolo e pivot; resampling dichiarato,edit stack,angolo non finito,NON COLLAUDATO
+image.flip,Crea,Asset decodificato,Specchio X/Y nel piano sorgente,edit stack,asset mancante,NON COLLAUDATO
+image.perspective,Crea,4 punti validi,Omografia invertibile; preview e commit,edit stack,punti degeneri,NON COLLAUDATO
+image.adjust,Crea,Asset decodificato,Applica parametro tonale/denoise/nitidezza,edit stack,range invalido,NON COLLAUDATO
+image.reset,Crea,Stack esistente,Rimuove step scelti con undo,edit stack,step non trovato,NON COLLAUDATO
+image.compare,Crea,Originale e preview,Comparatore non distruttivo,solo vista,preview non disponibile,NON COLLAUDATO
+mask.removeBackground,Crea,Asset decodificato,Flood-fill o selezione esplicita con soglia,maschera,soggetto vuoto,NON COLLAUDATO
+mask.brush,Crea,Maschera attiva,Stroke add/subtract registrato a fine drag,maschera,coordinate fuori asset,NON COLLAUDATO
+mask.invert,Crea,Maschera presente,Inverte entro alpha originale,maschera,soggetto vuoto,NON COLLAUDATO
+mask.refine,Crea,Maschera presente,Preview pulizia e topologia; conferma,maschera,dettagli eliminati da confermare,NON COLLAUDATO
+layer.add,Crea,Asset valido,Istanza nel canvas e piano in mm,revisione,asset invalido,NON COLLAUDATO
+layer.move,Crea,Layer sbloccato,Trasforma 2D in mm; commit al rilascio,revisione,layer bloccato,NON COLLAUDATO
+layer.order,Crea,Layer esistente,Riordina zOrder e ricompone,revisione,conflitto ordine,NON COLLAUDATO
+layer.visibility,Crea,Layer esistente,Nascondi/escludi da composizione esplicitamente,revisione,ID mancante,NON COLLAUDATO
+layer.lock,Crea,Layer esistente,"Blocca editing, non esclude export",revisione,ID mancante,NON COLLAUDATO
+batch.generate,Crea,Asset e preset validi,Job separati con esiti individuali,job e output,errore isolato,NON COLLAUDATO
+palette.quantize,Crea,Maschera valida,Label map deterministica e palette,palette,slot insufficiente,NON COLLAUDATO
+palette.replace,Crea,Materiale esistente,Cambia tinta visuale o mapping scelto,materiale,colore invalido,NON COLLAUDATO
+palette.merge,Crea,2+ materiali,Unisci regioni e rigenera confini,revisione,colore protetto,NON COLLAUDATO
+palette.pick,Crea,Immagine disponibile,Campiona colore e seleziona regione,solo vista,pixel trasparente,NON COLLAUDATO
+vector.trace,Crea,Palette/mask valide,Traccia e misura topologia V01,geometria 2D,precisione insufficiente,NON COLLAUDATO
+vector.repair,Precisione,Profilo con difetti,"Mostra delta, conferma correzione su copia",geometria 2D,topologia ambigua,NON COLLAUDATO
+base.create,Crea,Profilo o forma scelta,Genera solido con quote,geometria,offset annulla profilo,NON COLLAUDATO
+solid.extrude,Crea/Precisione,Profilo chiuso,Estrusione con z0/z1 e materiale,geometria,altezza non positiva,NON COLLAUDATO
+solid.engrave,Precisione,Base e regione,Sottrae cavità entro profondità,geometria,parete perforata,NON COLLAUDATO
+solid.inlay,Crea/Precisione,Base e regione,Genera cavità e inserto,geometria,collisione o gioco non valido,NON COLLAUDATO
+entity.select,Tutte,Mesh presente,Raycast ID entità; selezione multipla,solo vista,nessun hit,NON COLLAUDATO
+entity.move,Precisione,Parte sbloccata,Traslazione mm e commit,revisione,valore non finito,NON COLLAUDATO
+entity.rotate,Precisione,Parte sbloccata,Rotazione su asse/pivot,revisione,asse invalido,NON COLLAUDATO
+entity.scale,Precisione,Parte sbloccata,Scala positiva; rivalida quote e giunti,geometria,scala zero o giunto incompatibile,NON COLLAUDATO
+entity.mirror,Precisione,Parte selezionata,Riflessione con winding coerente,geometria,piano invalido,NON COLLAUDATO
+entity.duplicate,Tutte,Parte selezionata,Nuovo ID e istanza con riferimenti,revisione,ID collisione,NON COLLAUDATO
+entity.delete,Tutte,Parte selezionata,Rimuove entità e verifica dipendenze,revisione,giunto referenziato,NON COLLAUDATO
+entity.group,Precisione,2+ parti,Raggruppa senza CSG,revisione,ciclo gerarchia,NON COLLAUDATO
+entity.ungroup,Precisione,Gruppo esistente,Separa conservando pose mondo,revisione,gruppo invalido,NON COLLAUDATO
+entity.align,Precisione,2+ parti,Allinea asse/bounds selezionati,revisione,selezione insufficiente,NON COLLAUDATO
+entity.array,Precisione,Parte selezionata,Ripetizione lineare/circolare con count e step,revisione,limite istanze,NON COLLAUDATO
+solid.boolean,Precisione,Solidi validi,Unione/differenza/intersezione con preflight,geometria,contatto degenere,NON COLLAUDATO
+solid.split,Precisione,Solido e piano,Separa in parti validate,geometria,taglio vuoto,NON COLLAUDATO
+solid.fillet,Precisione,Kernel supporta raccordo,"Raggio e spigoli reali, controlla pareti",geometria,raggio o kernel invalido,NON COLLAUDATO
+solid.repair,Precisione,Mesh importata,Ripara su copia e mostra report delta,geometria,riparazione distruttiva,NON COLLAUDATO
+text.add,Crea,Font disponibile,Shaping e outline; parametri testo,revisione,glifo/font mancante,NON COLLAUDATO
+shape.add,Crea,Preset scelto,Genera profilo o solido reale,geometria,quote invalide,NON COLLAUDATO
+library.add,Crea,Asset compatibile,Istanza versione immutabile e connettori,revisione,profilo incompatibile,NON COLLAUDATO
+material.assign,Crea/Precisione,Parte e materiale,Assegna materialId e controlla slot,revisione,slot eccessivi,NON COLLAUDATO
+camera.orbit,Tutte,Viewport pronto,Rotazione camera non oggetto,solo vista,contesto perso,NON COLLAUDATO
+camera.pan,Tutte,Viewport pronto,Trasla target camera,solo vista,contesto perso,NON COLLAUDATO
+camera.zoom,Tutte,Viewport pronto,Distanza/zoom con limiti,solo vista,contesto perso,NON COLLAUDATO
+camera.fit,Tutte,Bounds finite,Inquadra bounds e margine,solo vista,scena vuota,NON COLLAUDATO
+camera.view,Tutte,Viewport pronto,"Cubo, front/top/side e proiezione",solo vista,vista invalida,NON COLLAUDATO
+view.explode,Tutte,Assemblaggio,"Offset visuali animati, non pose export",solo vista,nessun assemblaggio,NON COLLAUDATO
+view.clip,Precisione,Piano valido,Sezione visuale non taglio reale,solo vista,piano invalido,NON COLLAUDATO
+view.wireframe,Precisione,Mesh presente,Mostra triangoli senza modifiche,solo vista,mesh mancante,NON COLLAUDATO
+view.isolate,Tutte,Selezione,Isola render senza cambiare parti export,solo vista,selezione vuota,NON COLLAUDATO
+measure.distance,Precisione,2 punti mondo,Distanza euclidea mm e tipo misura,solo vista,hit invalido,NON COLLAUDATO
+measure.bounds,Precisione,Parte selezionata,Bounds trasformati e quote,solo vista,mesh mancante,NON COLLAUDATO
+joint.simulate,Precisione,Giunto validato,Simula entro limiti e verifica collisioni,solo vista,profilo non validato,NON COLLAUDATO
+switch.press,Crea,Clicker e profilo,"Simula corsa, ritorno e collisioni",solo vista,profilo non validato,NON COLLAUDATO
+print.profile,Stampa,Profilo disponibile,Imposta piatto/ugello/slot/materiale,revisione,profilo incompleto,NON COLLAUDATO
+print.preflight,Stampa,Revisione pronta,"Valida bounds, materiali e avvisi",report,controlli incompleti,NON COLLAUDATO
+export.stl,Tutte,Revisione valida,"Snapshot, serializza, rileggi, commit",file,mesh invalida o stale,NON COLLAUDATO
+export.3mf,Tutte,Revisione valida,"OPC e materiali, rilettura indipendente",file,riferimenti/slot invalidi,NON COLLAUDATO
+export.project,Tutte,Progetto aperto,"Archivio con originali, manifest e parametri",file,spazio insufficiente,NON COLLAUDATO
+render.image,Crea,Revisione valida,"Render stessa scena e camera, PNG/JPG",file,GPU o risorse insufficienti,NON COLLAUDATO
+workspace.mode,Tutte,Workspace pronto,Cambia Crea/Precisione/Stampa preservando stato,solo vista,nessuno,NON COLLAUDATO
+extension.p01,Precisione,Prerequisiti G7-02/G7-08; revisione corrente e input validi,Sketch Studio: apri flusso contestuale e usa contratto P01,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p02,Precisione,Prerequisiti G7-01/G7-06; revisione corrente e input validi,Sculpt Studio: apri flusso contestuale e usa contratto P02,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p03,Precisione,Prerequisiti G0-05/G7-08/G7-12; revisione corrente e input validi,Surface Studio: apri flusso contestuale e usa contratto P03,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p04,Precisione,Prerequisiti G7-02/G7-08; revisione corrente e input validi,Model Modifier: apri flusso contestuale e usa contratto P04,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p05,Precisione,Prerequisiti G0-03/G7-06; revisione corrente e input validi,Smart Hollow: apri flusso contestuale e usa contratto P05,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p06,Precisione,Prerequisiti G7-02/G7-08; revisione corrente e input validi,Pattern Studio: apri flusso contestuale e usa contratto P06,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p07,Precisione,Prerequisiti G5-03/G7-06; revisione corrente e input validi,Texture Studio: apri flusso contestuale e usa contratto P07,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p08,Precisione,Prerequisiti G7-02/G10-08/G10-20/G10-22; revisione corrente e input validi,Reverse Engineering: apri flusso contestuale e usa contratto P08,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p09,Precisione,Prerequisiti G1-03/G7-08; revisione corrente e input validi,Parametric Templates: apri flusso contestuale e usa contratto P09,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p10,Precisione,Prerequisiti G10-04/G10-10/G10-20; revisione corrente e input validi,Photo to Figure: apri flusso contestuale e usa contratto P10,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p11,Precisione,Prerequisiti G10-10/G7-06; revisione corrente e input validi,Scan Studio: apri flusso contestuale e usa contratto P11,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p12,Precisione,Prerequisiti G7-02/G10-08/G7-12; revisione corrente e input validi,Blueprint to 3D: apri flusso contestuale e usa contratto P12,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p13,Precisione,Prerequisiti G7-06/G10-08; revisione corrente e input validi,STL to Editable Model: apri flusso contestuale e usa contratto P13,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p14,Precisione,Prerequisiti G10-06/G10-08; revisione corrente e input validi,Egg Maker: apri flusso contestuale e usa contratto P14,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p15,Precisione,Prerequisiti G10-01/G10-03; revisione corrente e input validi,Stamp Maker: apri flusso contestuale e usa contratto P15,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p16,Precisione,Prerequisiti G10-03/G10-06/G10-08; revisione corrente e input validi,Lamp Maker: apri flusso contestuale e usa contratto P16,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p17,Precisione,Prerequisiti G10-05/G9-06; revisione corrente e input validi,Puzzle Maker: apri flusso contestuale e usa contratto P17,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p18,Precisione,Prerequisiti G10-07/G10-08; revisione corrente e input validi,Dock Maker: apri flusso contestuale e usa contratto P18,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p19,Precisione,Prerequisiti G10-07/G10-08/G7-16; revisione corrente e input validi,Box Maker: apri flusso contestuale e usa contratto P19,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p20,Stampa,Prerequisiti G6-04; revisione corrente e input validi,Virtual Print Bed: apri flusso contestuale e usa contratto P20,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p21,Stampa,Prerequisiti G6-04/G6-09; revisione corrente e input validi,Auto Arrange: apri flusso contestuale e usa contratto P21,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p22,Stampa,Prerequisiti G6-04/G6-09; revisione corrente e input validi,Smart Orientation: apri flusso contestuale e usa contratto P22,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p23,Stampa,Prerequisiti G6-04/G6-11; revisione corrente e input validi,Support Analyzer: apri flusso contestuale e usa contratto P23,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p24,Precisione,Prerequisiti G10-13; revisione corrente e input validi,Filament Manager: apri flusso contestuale e usa contratto P24,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p25,Precisione,Prerequisiti G3-04/G6-02/G10-13/G10-29; revisione corrente e input validi,AMS Color Mapping: apri flusso contestuale e usa contratto P25,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p26,Precisione,Prerequisiti G10-09; revisione corrente e input validi,Print History: apri flusso contestuale e usa contratto P26,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p27,Stampa,Prerequisiti G6-08; revisione corrente e input validi,Print Calibration: apri flusso contestuale e usa contratto P27,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p28,Precisione,Prerequisiti G10-09/G10-31; revisione corrente e input validi,Failure Lab: apri flusso contestuale e usa contratto P28,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p29,Precisione,Prerequisiti G9-06/G10-09; revisione corrente e input validi,Assembly Guide: apri flusso contestuale e usa contratto P29,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+extension.p30,Precisione,Prerequisiti G10-17/G6-13; revisione corrente e input validi,MORPHIX Intelligence: apri flusso contestuale e usa contratto P30,Anteprima/report o commit confermato secondo scheda,"Dipendenza assente, input incompatibile o validazione fallita",NON COLLAUDATO
+procedural.generate,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Procedural Engine condiviso,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+pattern.lattice,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Pattern & Lattice — estensione Pattern Studio,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+library.generateComponent,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Libreria procedurale originale e moduli anatomici,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+generator.popping,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Popping Maker,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+generator.mold,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Mold Maker,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+fidget.kinetic,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Kinetic Maker — estensione Fidget,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+generator.terrain,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Terrain Maker,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+fidget.automata,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Automata Maker — modalità di Kinetic Maker,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+mesh.modify,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Modifica universale mesh — estensione editor,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+mesh.paint,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Color Painting e separazione geometrica,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+engineering.analyze,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Engineering Lab — estensione meccanica,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+file.convert,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Conversione e riparazione universale file,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+print.batch,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,Produzione batch e ottimizzazione — estensione Print,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO
+builder.create,Workspace contestuale,Prerequisiti ticket e input validati; nessun commit concorrente,MORPHIX Builder — generatore di generatori,Nuova revisione o report; originale preservato,"Input, budget o verifica obbligatoria non valida",NON COLLAUDATO

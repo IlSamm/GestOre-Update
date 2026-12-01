@@ -1,0 +1,16 @@
+{
+  "kind": "observed_only_not_lock",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "node": "v22.16.0",
+  "packages": {
+    "Pillow": "12.3.0",
+    "Shapely": "2.1.2",
+    "numpy": "2.3.5",
+    "trimesh": "4.11.1",
+    "jsonschema": "4.26.0",
+    "manifold3d": null
+  },
+  "verified_targets": [],
+  "note": "Linux environment only; no clean install or cross-platform lock verified."
+}

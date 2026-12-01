@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "activeTicket": "G0-01",
+  "status": "IN_PROGRESS",
+  "lastResult": "V15: routing specialistico locale e skill aggiunti; nessun gate approvato, codice applicativo invariato.",
+  "nextAction": "Verificare runtime ECC e specialisti; eseguire morphix-audit, agent_route e G0-01: riprodurre ambiente Mac/Windows, congelare dipendenze compatibili e preparare spike kernel.",
+  "blocker": "Runtime Claude Code/ECC, test Mac/Windows, Bambu Studio e stampa fisica non disponibili nell'ambiente di consegna; kernel definitivo non selezionato.",
+  "evidence": "docs/development/VERIFICA_V15.txt; docs/development/VERIFICA_V14.txt",
+  "approvedGates": []
+}

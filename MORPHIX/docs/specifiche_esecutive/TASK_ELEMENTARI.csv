@@ -1,0 +1,501 @@
+﻿id,specifica,gate,passaggio,dipendenza_locale,stato
+K01.01,K01,G0,Eseguire verifica.py in ambiente pulito e registrare versioni e tempi.,Gate e prerequisiti nel piano,APERTO
+K01.02,K01,G0,"Implementare adapter headless createPrimitive, extrude, boolean, transform, tessellate, validate senza dipendere dal renderer.",K01.01,APERTO
+K01.03,K01,G0,"Confrontare risultati sui 12 profili e tre solidi analitici, ripetere a scale 0,1× e 10×.",K01.02,APERTO
+K01.04,K01,G0,"Misurare 20 job per fixture e RAM di picco; scegliere kernel con ADR, non in base alla sola velocità.",K01.03,APERTO
+K01.05,K01,G0,Integrare adapter mantenendo i 26 test attuali; fallimento conserva il backend di riferimento e blocca G0.,K01.04,APERTO
+K02.01,K02,G0,"Verificare array, coordinate finite, indici e area triangoli > epsilon documentato.",Gate e prerequisiti nel piano,APERTO
+K02.02,K02,G0,"Contare ogni spigolo orientato; verificare fan per vertice, componenti connesse e winding.",K02.01,APERTO
+K02.03,K02,G0,"Costruire BVH; controllare coppie non adiacenti, inclusioni tra gusci e orientamento cavità; distinguere intersezione da contatto.",K02.02,APERTO
+K02.04,K02,G0,"Controllare bounds, volume firmato, spessori critici e interpenetrazioni non ammesse; ripetere sui byte finali STL.",K02.03,APERTO
+K02.05,K02,G0,Emettere issue localizzate con misura e severità; bloccare approvazione se un controllo obbligatorio non è disponibile.,K02.04,APERTO
+K03.01,K03,G0,Selezionare qualità standard/fine e stimare segmenti per deviazione cordale e volume; nessuna semplificazione preview nell’export.,Gate e prerequisiti nel piano,APERTO
+K03.02,K03,G0,Eseguire CSG dopo validazione operandi; classificare contatti degeneri prima di unire.,K03.01,APERTO
+K03.03,K03,G0,"Per riparare, duplicare sorgente, saldare solo entro epsilon concordato, rimuovere duplicati e degeneri; proporre chiusura dei buchi con confronto esplicito.",K03.02,APERTO
+K03.04,K03,G0,"Rivalidare; mostrare delta volume, bounds e topologia prima di confermare.",K03.03,APERTO
+K03.05,K03,G0,"Se fillet, shell o CAD non supportati dal kernel, rifiutare con diagnostica e aprire spike dedicato.",K03.04,APERTO
+W01.01,W01,G1,"Creare manifest e cartella/cache per hash; separare originale immutabile, parametri e dati rigenerabili.",Gate e prerequisiti nel piano,APERTO
+W01.02,W01,G1,Applicare comandi con revisione attesa; incrementare revisione solo a commit riuscito.,W01.01,APERTO
+W01.03,W01,G1,"Autosave dopo 2 s di inattività come valore iniziale; scrivere temporaneo, rileggere hash, sostituire atomicamente dove supportato.",W01.02,APERTO
+W01.04,W01,G1,"Mantenere ultimo commit valido; migrare su copia; validare percorsi, dimensione ZIP decompressa, riferimenti e hash.",W01.03,APERTO
+W01.05,W01,G1,"Ripristinare dopo crash; distinguere salvataggio riuscito, pendente, errore e sola lettura.",W01.04,APERTO
+W02.01,W02,G1,"Top bar con progetto, Crea/Precisione, salvataggio e export; viewport dominante; dock contestuale; inspector e asset tray richiudibili.",Gate e prerequisiti nel piano,APERTO
+W02.02,W02,G1,"Separare stato visuale da dominio; camera, griglia e vista esplosa non alterano il modello.",W02.01,APERTO
+W02.03,W02,G1,"Stati progetto: vuoto, pronto, modificato, salva, salvato, errore, recupero; job: queued, running, cancelling, cancelled, succeeded, failed, stale.",W02.02,APERTO
+W02.04,W02,G1,Ogni feedback di job è misurato per fase; revision mismatch scarta risultato; mantenere ultima mesh valida con indicazione obsoleta.,W02.03,APERTO
+W02.05,W02,G1,"Comandi reali o non disponibili esplicitamente; Esc annulla interazione, Ctrl/Cmd+Z undo, focus da tastiera.",W02.04,APERTO
+I01.01,I01,G2,"Picker/drop multiplo; controllare firma, MIME e limiti iniziali 25 MB/file, 150 MB/batch, 24 MP/file prima di allocare.",Gate e prerequisiti nel piano,APERTO
+I01.02,I01,G2,Hash bytes; deduplicare storage ma non istanze; originali immutabili.,I01.01,APERTO
+I01.03,I01,G2,"Decode worker singolo; EXIF 1–8 una sola volta, profilo ICC verso sRGB, preservare alpha; SVG mantenuto vettoriale con parser senza script, entità o rete.",I01.02,APERTO
+I01.04,I01,G2,"Generare thumbnail e proxy; non imporre proxy 256 px all’export; mostrare stato per asset, annulla/riprova.",I01.03,APERTO
+I01.05,I01,G2,Persistenza e riapertura; codec aggiuntivi solo con fixture e prova piattaforma.,I01.04,APERTO
+I02.01,I02,G3,"Crop in coordinate sorgente, rotazione 90° o libera, flip, omografia da 4 punti non degeneri; mantenere trasformazione 3×3.",Gate e prerequisiti nel piano,APERTO
+I02.02,I02,G3,"Regolazioni in spazio definito: esposizione moltiplica canali lineari per 2^EV, contrasto rispetto al pivot esplicito, saturazione rispetto luminanza; clip solo nel formato di uscita.",I02.01,APERTO
+I02.03,I02,G3,Denoise/nitidezza configurabili e ordine registrato; rendering proxy durante drag e full-quality al commit.,I02.02,APERTO
+I02.04,I02,G3,"Undo/redo per comando, confronto originale/elaborato, reset selettivo; batch per parametri compatibili e preview individuale.",I02.03,APERTO
+I02.05,I02,G3,Rigenerare a risoluzione dichiarata per scala in mm; cancellare cache dipendenti non originali.,I02.04,APERTO
+I03.01,I03,G3,Mantieni alpha originale e maschera utente separati; soglia alpha per geometria dichiarata.,Gate e prerequisiti nel piano,APERTO
+I03.02,I03,G3,Per sfondo uniforme usa flood-fill 4-connesso dai bordi su distanza colore esplicita (es. ΔE76 in Lab); modalità globale solo su conferma.,I03.01,APERTO
+I03.03,I03,G3,"Pennello add/subtract con raggio e durezza; salva stroke in coordinate sorgente, zoom non influenza risultato.",I03.02,APERTO
+I03.04,I03,G3,"Morfologia con raggio in mm quando scala nota, preview differenza, conteggio fori e isole; non cancellare zone simili interne automaticamente.",I03.03,APERTO
+I03.05,I03,G3,"Maschera vuota blocca vettorializzazione; IA locale opzionale in G10, fallback manuale sempre.",I03.04,APERTO
+I04.01,I04,G3,"Posizionare in canvas mm, allineare, duplicare, bloccare, nascondere; mantenere foto originali.",Gate e prerequisiti nel piano,APERTO
+I04.02,I04,G3,"Per quota/faccia, risolvere regioni visibili in ordine: Ri=Si meno unione delle silhouette sovrastanti; in 3D eliminare interpenetrazioni tra materiali.",I04.01,APERTO
+I04.03,I04,G3,Distinguere opacità visiva da materiale stampabile; fronte/retro usa piano locale orientato sulla normale uscente.,I04.02,APERTO
+I04.04,I04,G3,"Batch: applicare preset a ogni asset, generare risultati indipendenti; nomi univoci, retry per singolo elemento, manifest degli errori.",I04.03,APERTO
+I04.05,I04,G3,"Foto dello stesso oggetto possono essere reference o ingresso fotogrammetria, mai fuse arbitrariamente in una geometria.",I04.04,APERTO
+I05.01,I05,G3,"Escludere sfondo; trasformare RGB in Lab; clustering deterministico, dithering off di default.",Gate e prerequisiti nel piano,APERTO
+I05.02,I05,G3,"Associare regionId e materialId stabili; modificare colore, unire, remap, contagocce, HEX/RGB.",I05.01,APERTO
+I05.03,I05,G3,"Conteggiare slot totali inclusa base; se 5 materiali e 4 slot, bloccare o proporre merge esplicito.",I05.02,APERTO
+I05.04,I05,G3,"Eliminare micro-isole in base area mm² e larghezza mm, evidenziare quelle scartate, conservare trasparenza.",I05.03,APERTO
+I05.05,I05,G3,Riassegnare materiale senza rigenerare topologia se regioni non cambiano; invalidare geometria se cambiano confini.,I05.04,APERTO
+V01.01,V01,G4,"Scala s=L/max(W,H), Y invertito una volta; conservare curve SVG originali, viewBox, transform e fill rule; stroke convertito in outline.",Gate e prerequisiti nel piano,APERTO
+V01.02,V01,G4,"Per raster estrarre confini con regola esplicita per diagonali/celle ambigue, creare grafo di archi comuni.",V01.01,APERTO
+V01.03,V01,G4,Approssimare Bézier o polilinee con corner preservati; semplificare ogni confine comune una volta.,V01.02,APERTO
+V01.04,V01,G4,"Classificare anelli per contenimento, winding e fori; rilevare tangenti, self-intersection, punti ripetuti; mostrare riparazioni prima di applicarle.",V01.03,APERTO
+V01.05,V01,G4,"Misurare Hausdorff campionato bidirezionale, area, numero fori e componenti; segnalare limite della risoluzione.",V01.04,APERTO
+G01.01,G01,G5,"Costruire cerchio, rettangolo, ovale, esagono, poligono o sagoma; offset con join/raggio scelto.",Gate e prerequisiti nel piano,APERTO
+G01.02,G01,G5,"Applicare scala una volta, mantenere proporzioni se lock attivo; invertire l’offset negativo che annulla forma in errore.",G01.01,APERTO
+G01.03,G01,G5,"Estrudere profilo chiuso tra z0 e z1; creare pareti dai contorni interni/esterni, triangolare senza attraversare fori.",G01.02,APERTO
+G01.04,G01,G5,"Controllare t>0, spessori, isole, volume teorico A×h e bounds; verificare raccordi reali, non shading.",G01.03,APERTO
+G01.05,G01,G5,"Rigenerare solo nodi dipendenti, conservare vecchia revisione se invalidità.",G01.04,APERTO
+G02.01,G02,G5,"Rilievo: E(Ri,t,t+hi); base e materiali disgiunti in volume, unione esplicita per export monocolore.",Gate e prerequisiti nel piano,APERTO
+G02.02,G02,G5,"Incisione: B meno E(Ri,t−di,t), 0<di<t salvo foro passante; intarsio: stessa sottrazione e inserto di altro materiale.",G02.01,APERTO
+G02.03,G02,G5,"Inserto assemblabile separato: offset/gioco documentato e prova fisica, distinto dall’intarsio stampato insieme.",G02.02,APERTO
+G02.04,G02,G5,"Senza base: estrudi regioni, conserva isole separate e segnala disconnessioni.",G02.03,APERTO
+G02.05,G02,G5,"Fronte/retro: profondità combinate non devono perforare parete salvo comando; confermare quote, intersezioni e modello finale.",G02.04,APERTO
+E01.01,E01,G6,"Applica trasformazione una sola volta; specchio inverte winding; esporta solo parti stampabili, non switch o riferimenti.",Gate e prerequisiti nel piano,APERTO
+E01.02,E01,G6,"Serializza STL binario little-endian 80 byte header, uint32 N, N×50 byte; verifica finite float32 e lunghezza 84+50N.",E01.01,APERTO
+E01.03,E01,G6,"Rileggi con parser distinto; confronta quote, volume, componenti, topologia e geometria campionata.",E01.02,APERTO
+E01.04,E01,G6,Scrivi temporaneo e promuovi solo dopo verifica; salvataggio vecchio file non sovrascritto da failure.,E01.03,APERTO
+E01.05,E01,G6,"Per parti separate aggiungi manifest unità mm, pose e hash; STL non conserva materiale standard.",E01.04,APERTO
+E02.01,E02,G6,"Genera pacchetto OPC con content types, relazioni e model XML; unit millimeter; risorse, ID unici, mesh, components, build e proprietà.",Gate e prerequisiti nel piano,APERTO
+E02.02,E02,G6,"Verifica riferimenti, cicli, indici, matrici, materiali e zip entry; rileggi con implementazione distinta e test schema per estensioni usate.",E02.01,APERTO
+E02.03,E02,G6,"Distingui assembly pose da disposizione piatto; controlla bounds, slot, spessori e componenti sospesi; warning non certificano stampa.",E02.02,APERTO
+E02.04,E02,G6,"SVG vettoriale, OBJ/GLB visuali e STEP solo con adapter provato; nessuna conversione mesh→CAD dichiarata esatta.",E02.03,APERTO
+E02.05,E02,G6,"Apri Bambu Studio, mappa filamenti se necessario, verifica slicing; OrcaSlicer secondo test, dopo P0.",E02.04,APERTO
+U01.01,U01,G7,"Renderer WebGL/Three.js candidato; separa scene render da kernel, mapping ID entità→mesh.",Gate e prerequisiti nel piano,APERTO
+U01.02,U01,G7,"Orbit/pan/zoom, fit, cubo vista, proiezione ortografica/prospettica, illuminazione studio, griglia, assi, isolamento e wireframe.",U01.01,APERTO
+U01.03,U01,G7,Raycast seleziona ID stabile; highlight e misura in coordinate mondo; clipping solo vista salvo comando taglio esplicito.,U01.02,APERTO
+U01.04,U01,G7,Vista esplosa interpola pose visuali; simulazione visuale non esporta pose non approvate.,U01.03,APERTO
+U01.05,U01,G7,Dispose texture e buffer; context loss ricrea scena dall’ultima revisione; LOD mai esportato.,U01.04,APERTO
+U02.01,U02,G7,"Preview drag visuale e conferma singolo comando; validate parametri, matrice non singolare, bound e dipendenze.",Gate e prerequisiti nel piano,APERTO
+U02.02,U02,G7,"Move/rotate/scale, duplicate, delete, group, align, mirror, array, booleane; scale modifica quote funzionali e richiede revalidazione.",U02.01,APERTO
+U02.03,U02,G7,"Misura punto-punto in coordinate mondo, bounds e sezione; distanza minima non confusa con misura superficiale.",U02.02,APERTO
+U02.04,U02,G7,Undo/redo su stack deterministico; nuovo comando dopo undo elimina ramo redo salvo snapshot versionato.,U02.03,APERTO
+U02.05,U02,G7,"Aggiorna inspector contestuale; libreria visuale con miniature della mesh reale, ricerca, filtro compatibilità.",U02.04,APERTO
+M01.01,M01,G8,Registrare misure nominali e almeno 3 letture delle quote critiche; orientare frame sullo stelo.,Gate e prerequisiti nel piano,APERTO
+M01.02,M01,G8,"Definire cavità per dimensione misurata +2c per lato; ritenzione e aperture da geometria reale, non dimensione MX presunta.",M01.01,APERTO
+M01.03,M01,G8,"Generare provini con giochi 0,15/0,20/0,25/0,30/0,35 mm per lato da adattare.",M01.02,APERTO
+M01.04,M01,G8,"Stampare, misurare, inserire/estrarre switch, annotare forza qualitativa o misurata, danni e gioco.",M01.03,APERTO
+M01.05,M01,G8,Approvare profilo soltanto dopo ritorno libero e assemblaggio; registrare versione e materiale.,M01.04,APERTO
+M02.01,M02,G8,"Costruire cavità con pareti minime, base e ritenzione; collegamento stelo e pulsante come parte separata.",Gate e prerequisiti nel piano,APERTO
+M02.02,M02,G8,"Verificare posizione riposo/fondo, percorso della corsa con swept volume conservativo o campioni adattivi; distinguere contatto previsto da collisione.",M02.01,APERTO
+M02.03,M02,G8,"Per STL importato: orienta, taglia con piano, verifica sezioni e pareti residue; se manca volume utile, blocca e suggerisci ingrandimento.",M02.02,APERTO
+M02.04,M02,G8,"Per multi-switch ripeti per istanza, controlla intersezioni tra sedi e pulsanti; pulsanti indipendenti di default.",M02.03,APERTO
+M02.05,M02,G8,"Esporta base/pulsanti separati, escludi switch acquistati; slicing e 1000 pressioni su configurazione campione.",M02.04,APERTO
+M03.01,M03,G9,Scegli un giunto prigioniero print-in-place; genera due coupon con vincoli di appoggio e giochi per lato espliciti.,Gate e prerequisiti nel piano,APERTO
+M03.02,M03,G9,"Allinea frame A e B con T_B=T_A×M×inv(F_B), dove M è accoppiamento registrato; verifica orientamento e limiti.",M03.01,APERTO
+M03.03,M03,G9,Calcola distanza tra superfici mobili e collisioni lungo moto; controlla cattura meccanica e zone di fusione.,M03.02,APERTO
+M03.04,M03,G9,"Stampa serie giochi; stacca senza utensili pericolosi, verifica libertà e resistenza con protocollo concordato.",M03.03,APERTO
+M03.05,M03,G9,"Dopo un giunto valido, passa a 3 segmenti; scala anatomia senza scalare automaticamente il clearance.",M03.04,APERTO
+M04.01,M04,G9,"Seleziona testa/corpo/coda e segmenti; componi per connessioni compatibili, valuta ingombri e simmetrie.",Gate e prerequisiti nel piano,APERTO
+M04.02,M04,G9,"Aggiungi occhi, orecchie, ali, zampe, corna, cappelli, colori, testo e accessori solo se posizione e vincolo validi.",M04.01,APERTO
+M04.03,M04,G9,Regola numero segmenti e dimensione; ricostruisci catena senza cambiare giochi validati; impedisci collisioni.,M04.02,APERTO
+M04.04,M04,G9,"Conversione statica assistita: segmenta, posiziona piani e giunti, taglia e aggiungi connettori; mostra regioni non convertibili.",M04.03,APERTO
+M04.05,M04,G9,"Simula, esplodi, export posa stampa e stampa creature campione prima di approvazione.",M04.04,APERTO
+X01.01,X01,G10,"Genera base e decoro fronte/retro; determina foro con centro a distanza ≥ D/2+w da contorno, oppure asola esterna unita con area reale.",Gate e prerequisiti nel piano,APERTO
+X01.02,X01,G10,"Controlla spessore residuo e raccordi, rinforza zona se necessario con conferma.",X01.01,APERTO
+X01.03,X01,G10,"QR: codifica contenuto, mantieni quiet zone, dimensione modulo coerente col profilo ugello; prova scansione dopo slicing e stampa.",X01.02,APERTO
+X01.04,X01,G10,"NFC: cavità da dimensioni reali, gioco e coperchio, segnala necessità inserimento; prova lettura dopo assemblaggio.",X01.03,APERTO
+X01.05,X01,G10,Batch da CSV con nomi univoci e output separati; clicker/giunto solo da profili G8/G9.,X01.04,APERTO
+X02.01,X02,G10,"Genera cavità cilindrica o rettangolare con gioco esplicito; profondità misurata, parete residua, accesso inserimento.",Gate e prerequisiti nel piano,APERTO
+X02.02,X02,G10,Definisci orientamento/polarità e posizione se più magneti; segnala interferenze con parti e viti.,X02.01,APERTO
+X02.03,X02,G10,"Per inserimento durante stampa indica altezza di pausa da verificare nello slicer, non generare G-code automatico.",X02.02,APERTO
+X02.04,X02,G10,Per coperchio meccanico verifica cattura e montaggio; per colla lascia sede e istruzioni senza supporre tenuta.,X02.03,APERTO
+X02.05,X02,G10,"Stampa coupon, misura, prova ritenzione e assemblaggio.",X02.04,APERTO
+X03.01,X03,G10,"Shaping testo e outline dei glifi; gestisci fori, kerning, testo curvo e fallback font esplicito.",Gate e prerequisiti nel piano,APERTO
+X03.02,X03,G10,"Genera rilievo/incisione/intarsio o lettere singole; base, distanziali e fori di fissaggio parametrizzati.",X03.01,APERTO
+X03.03,X03,G10,"Se supera piatto, proponi tagli lontano da dettagli e connettori con quote; mantieni allineamento.",X03.02,APERTO
+X03.04,X03,G10,"Per insegna luminosa: volume LED/cavo, diffusore, aperture e coperchio; controlla accesso e distanza dagli elementi.",X03.03,APERTO
+X03.05,X03,G10,"Esporta sezioni e parti con ordine di montaggio, verifica leggibilità e incastri.",X03.04,APERTO
+X04.01,X04,G10,"Componi testa, corpo, arti, capelli, accessori e pose compatibili; conserva origine e proporzioni.",Gate e prerequisiti nel piano,APERTO
+X04.02,X04,G10,Per parte intera verifica unione vera; per assemblaggio usa piani taglio e connettori con chiave antitorsione e gioco testato.,X04.01,APERTO
+X04.03,X04,G10,"Valuta spessori, elementi sospesi e base di appoggio; orientamento di stampa distinto da posa esposta.",X04.02,APERTO
+X04.04,X04,G10,Per svuotamento solo kernel verificato e pareti minime; per generazione da foto mostra approssimazione e zone non osservate.,X04.03,APERTO
+X04.05,X04,G10,"Export parte unica o assemblaggio, preview fedele e prove fisiche.",X04.04,APERTO
+X05.01,X05,G10,"Iniziare con un solo meccanismo. Per ingranaggi evolventi: modulo m>0, z intero, d=mz, distanza assi m(z1+z2)/2; verificare sottotaglio e gioco, non usare solo cerchi dentati.",Gate e prerequisiti nel piano,APERTO
+X05.02,X05,G10,"Spinner: sede cuscinetto da misure, simmetria e massa; slider: guide, corsa e arresti, magneti opzionali.",X05.01,APERTO
+X05.03,X05,G10,"Infinity cube: catena di cerniere, orientamenti e sweep; verificare movimento senza interferenze e prigionia.",X05.02,APERTO
+X05.04,X05,G10,"Simula intervallo con limiti dichiarati, controlla pareti; genera pezzi e provini tolleranze.",X05.03,APERTO
+X05.05,X05,G10,Stampa e collauda ogni meccanismo indipendentemente; combina solo profili approvati.,X05.04,APERTO
+X06.01,X06,G10,"Elabora foto con stack Image; genera h=hmin+(hmax−hmin)f, inverti per litofania se richiesto.",Gate e prerequisiti nel piano,APERTO
+X06.02,X06,G10,"Calibra relazione luce/spessore con coupon del filamento; per litofania curva trasforma coordinate con raggio e angolo, verifica spessore normale.",X06.01,APERTO
+X06.03,X06,G10,"Triangola adattivamente superficie, chiudi lati e fondo, segnala zone mancanti; non inventare retro fotografico.",X06.02,APERTO
+X06.04,X06,G10,"Per quadri multilayer, quantizza per altezze e profilo materiale, indica cambi da configurare nello slicer.",X06.03,APERTO
+X06.05,X06,G10,"Aggiungi cornice/supporti, suddividi pannelli e connettori; confronta immagine e stampa.",X06.04,APERTO
+X07.01,X07,G10,"Costruisci contenitore esterno meno cavità interna; pareti/fondo t espliciti, raccordi compatibili.",Gate e prerequisiti nel piano,APERTO
+X07.02,X07,G10,"Dividi volume con setti parametrici, fori/passacavi e supporti, verifica che le cavità non invadano pareti.",X07.01,APERTO
+X07.03,X07,G10,"Per Gridfinity o altro sistema usa profilo dimensionale verificato e versionato, non compatibilità nominale.",X07.02,APERTO
+X07.04,X07,G10,"Coperchio e incastri su coupon, fori di fissaggio e supporti secondo misure; generazione multipla per misure diverse.",X07.03,APERTO
+X07.05,X07,G10,"Verifica ingombri, orientamento e assemblaggio; prova carico definito dall’utilizzatore se necessario.",X07.04,APERTO
+X08.01,X08,G10,"Definisci coordinate PCB e keep-out, scocca, cavità e colonnine; viti/inserti da scheda o misura, coupon prima.",Gate e prerequisiti nel piano,APERTO
+X08.02,X08,G10,"Genera aperture per porte, bottoni, display e cavi usando quote del componente; controlla accessibilità in assemblaggio.",X08.01,APERTO
+X08.03,X08,G10,"Coperchio a vite/clip, cerniere, griglie, ventole e passacavi; controlla collisioni e pareti residue.",X08.02,APERTO
+X08.04,X08,G10,"Seziona per ispezione, esplodi in ordine montaggio, conserva componenti elettronici come reference non stampabili.",X08.03,APERTO
+X08.05,X08,G10,"STEP solo con kernel BRep idoneo e prova round-trip; altrimenti STL/3MF, documenta limiti.",X08.04,APERTO
+X09.01,X09,G10,"Catalogare asset con UUID, versioni, autore/provenienza, quote, connettori, compatibilità e validazione; miniature dal modello effettivo.",Gate e prerequisiti nel piano,APERTO
+X09.02,X09,G10,"Search/filter per famiglia e profilo; importare su copia, conservare la versione usata dal progetto.",X09.01,APERTO
+X09.03,X09,G10,"Print: piatto, orientamento, bounds, slot, parti; suggerimenti supporti e orientamento come euristiche; non sostituire slicer.",X09.02,APERTO
+X09.04,X09,G10,"Render: camera, luci, sfondo, materiale visuale, ombre, PNG trasparente, JPG, turntable e vista esplosa; snapshot stessa revisione.",X09.03,APERTO
+X09.05,X09,G10,Verificare coerenza modello/render/export; distinguere accessori di scena da parti fisiche.,X09.04,APERTO
+X10.01,X10,G10,"Controlla nitidezza, copertura, sovrapposizione e duplicati; guida acquisizione con luce diffusa e viste multiple.",Gate e prerequisiti nel piano,APERTO
+X10.02,X10,G10,"Spike locale COLMAP o equivalente: feature/matching, pose SfM, MVS, fusione, meshing; checkpoint e cancel, no upload automatico.",X10.01,APERTO
+X10.03,X10,G10,"Scala s=Lreale/Lmesh; allinea assi, confronta quote indipendenti, riporta zone senza osservazione e accuratezza misurata.",X10.02,APERTO
+X10.04,X10,G10,"Riparazione su copia: decimazione controllata, fori chiusi solo con consenso, texture/regioni materiali separate.",X10.03,APERTO
+X10.05,X10,G10,Produci reference OBJ/GLB e STL/3MF solo se mesh valida e modello adatto; fallimento esplicito su foto insufficienti.,X10.04,APERTO
+X11.01,X11,G10,"Interpretare testo in proposta di comandi tipizzati, mai scrittura diretta di geometria o file.",Gate e prerequisiti nel piano,APERTO
+X11.02,X11,G10,"Mostrare anteprima, parametri e conferma; eseguire gli stessi validator e controlli di compatibilità dei comandi manuali.",X11.01,APERTO
+X11.03,X11,G10,"Segmentazione e generazione immagini opzionali, distinguere asset sintetico da foto; locale per default e consenso per invio esterno.",X11.02,APERTO
+X11.04,X11,G10,"Bloccare comandi non supportati, parametri fuori range e riferimenti inesistenti; annulla senza mutare originale.",X11.03,APERTO
+X11.05,X11,G10,"Fallback manuale sempre disponibile, log delle scelte e del modello usato.",X11.04,APERTO
+Q01.01,Q01,G6/G7/G10,"Benchmark: scena 100k triangoli, orbita 30 s dopo warm-up, 20 job standard per generazione/export; misurare frame time e p95 input.",Gate e prerequisiti nel piano,APERTO
+Q01.02,Q01,G6/G7/G10,"Stress: 20 foto, 50 aperture, modifiche rapide, cancel/stale, perdita contesto, quota piena; registrare RAM di picco e trend.",Q01.01,APERTO
+Q01.03,Q01,G6/G7/G10,"Target 60 FPS desktop, feedback p95 ≤100 ms, generazione 4 colori dopo vettori ≤3 s p95, export standard ≤5 s p95; investigare long task >50 ms e regressioni >20%.",Q01.02,APERTO
+Q01.04,Q01,G6/G7/G10,"Slicer: controlla quote/parti/materiali e layer, salva screenshot; stampa almeno forma semplice, foro, curva, multicolore e campioni meccanici pertinenti.",Q01.03,APERTO
+Q01.05,Q01,G6/G7/G10,"Verifica installazione pulita, backup/restore, migrazione; gate passa soltanto con evidenze e approvazione utente; distribuzione locale unica.",Q01.04,APERTO
+N01.01,N01,G7,"Classificare bordi aperti, facce duplicate, triangoli degeneri, orientamento, intersezioni e contatti; restituire ID facce e coordinate.",Gate e prerequisiti nel piano,APERTO
+N01.02,N01,G7,"Disegnare overlay selezionabile e zoom sulla regione; distinguere errore, avviso e controllo non disponibile.",N01.01,APERTO
+N01.03,N01,G7,"Proporre riparazioni individuali su copia: deduplica, orientamento o chiusura solo di bordi confermati; preservare fori progettati.",N01.02,APERTO
+N01.04,N01,G7,"Calcolare delta di volume, bounds, componenti e superficie; richiedere conferma per ogni modifica irreversibile.",N01.03,APERTO
+N01.05,N01,G7,Rivalidare il risultato e salvare una nuova revisione annullabile; bloccare export approvato se permane un errore.,N01.04,APERTO
+N02.01,N02,G6,"Generare coupon numerati di fori, perni, slot, snap e giochi a intervalli configurabili in mm; evitare sovrapposizioni e pareti insufficienti.",Gate e prerequisiti nel piano,APERTO
+N02.02,N02,G6,"Esportare STL/3MF per ogni serie, riportare quote nominali e revisione; allineare i provini sul piatto.",N02.01,APERTO
+N02.03,N02,G6,"Registrare stampante, ugello, layer, materiale, orientamento, slicer, temperatura e numero di campioni.",N02.02,APERTO
+N02.04,N02,G6,Inserire misure con calibro e prove di inserimento; calcolare scostamento nominale/reale e dispersione su almeno 3 campioni per variante selezionata.,N02.03,APERTO
+N02.05,N02,G6,Salvare profili per tipo di accoppiamento con provenienza e incertezza; applicare solo dietro scelta esplicita; rendere disponibili a Clicker e Flexi.,N02.04,APERTO
+N03.01,N03,G7,"Selezionare metodo geometrico per stima spessore; registrare risoluzione, errore stimato e regioni non valutabili.",Gate e prerequisiti nel piano,APERTO
+N03.02,N03,G7,Stimare spessore e inclinazione rispetto al piano; separare pareti sottili da sbalzi e possibili isole sospese.,N03.01,APERTO
+N03.03,N03,G7,"Visualizzare overlay con scala in mm/gradi, legenda, tooltip e possibilità di isolare regioni.",N03.02,APERTO
+N03.04,N03,G7,"Confrontare soglie del profilo e permettere suggerimenti di modifica, mai correzione automatica silenziosa.",N03.03,APERTO
+N03.05,N03,G7,Aggiornare il report per revisione e orientamento; non riusare risultati obsoleti.,N03.04,APERTO
+N04.01,N04,G9,"Definire schema connettore: ID, tipo, posa locale, asse, ingombro, compatibilità e gradi di libertà.",Gate e prerequisiti nel piano,APERTO
+N04.02,N04,G9,Mostrare punti agganciabili e candidati compatibili; calcolare posa target da frame locale e frame destinazione.,N04.01,APERTO
+N04.03,N04,G9,"Applicare snap in anteprima; controllare limiti, interferenze e collegamenti ciclici non supportati.",N04.02,APERTO
+N04.04,N04,G9,Confermare come comando atomico annullabile; aggiornare dipendenze e preservare i solidi sorgente.,N04.03,APERTO
+N04.05,N04,G9,"Verificare pose esportate e, per giunti funzionali, stampare e assemblare campioni calibrati.",N04.04,APERTO
+N05.01,N05,G7,"Definire nodi con input/output, parametri, versione algoritmo, hash e dipendenze esplicite.",Gate e prerequisiti nel piano,APERTO
+N05.02,N05,G7,Validare aciclicità e unità; ordinare topologicamente il grafo e costruire chiavi cache deterministiche.,N05.01,APERTO
+N05.03,N05,G7,Esporre timeline modificabile; aggiornare solo nodi dipendenti e annullare job obsoleti.,N05.02,APERTO
+N05.04,N05,G7,Gestire errore a metà rigenerazione con rollback all’ultima revisione valida e diagnostica sul nodo.,N05.03,APERTO
+N05.05,N05,G7,"Persistenza e migrazioni: riaprire il grafo, confrontare rigenerazione incrementale e completa.",N05.04,APERTO
+N06.01,N06,G7,"Leggere due snapshot immutabili, elencare parti aggiunte/rimosse e materiali cambiati.",Gate e prerequisiti nel piano,APERTO
+N06.02,N06,G7,"Confrontare bounding box, volume e trasformazioni in coordinate comuni; allineamento manuale o dichiarato.",N06.01,APERTO
+N06.03,N06,G7,Campionare distanza bidirezionale tra superfici con metodo e densità registrati; non alterare geometrie.,N06.02,APERTO
+N06.04,N06,G7,"Mostrare overlay, delta numerici e regioni interessate; consentire confronto visivo affiancato.",N06.03,APERTO
+N06.05,N06,G7,"Salvare report con revisioni, unità, soglie e metodo; invalidare se cambia uno snapshot.",N06.04,APERTO
+N07.01,N07,G10,"Creare schema bobina, materiale, diametro, colore nominale o misurato, lotto opzionale e profili associati.",Gate e prerequisiti nel piano,APERTO
+N07.02,N07,G10,Gestire aggiunta/modifica/archiviazione e storico calibrazioni; permettere colori manuali senza inventare misure.,N07.01,APERTO
+N07.03,N07,G10,"Associare materiali a parti e regioni, mostrare palette compatibile con configurazione filamenti.",N07.02,APERTO
+N07.04,N07,G10,Mappare materiale/colore nel profilo 3MF supportato e produrre report di associazione per lo slicer.,N07.03,APERTO
+N07.05,N07,G10,"Verificare salvataggio, riapertura e aggiornamenti senza alterare progetti storici.",N07.04,APERTO
+N08.01,N08,G10,Analizzare ingombro del modello e proporre piani candidati orientati evitando zone funzionali marcate.,Gate e prerequisiti nel piano,APERTO
+N08.02,N08,G10,Consentire spostamento/rotazione del piano e mostrare sezioni; dividere con booleane robuste.,N08.01,APERTO
+N08.03,N08,G10,"Generare connettori maschio/femmina calibrabili, giochi, riferimenti di orientamento e numerazione.",N08.02,APERTO
+N08.04,N08,G10,"Verificare solidi, pareti, collisioni e ingombri di ciascuna parte con orientamento dichiarato.",N08.03,APERTO
+N08.05,N08,G10,Esportare parti separate e guida assemblaggio; confrontare volumi prima/dopo al netto di materiale aggiunto/rimosso; stampa e assemblaggio.,N08.04,APERTO
+N09.01,N09,G7,Importare e conservare gli originali tramite asset ID/hash; creare proxy solo per rendering.,Gate e prerequisiti nel piano,APERTO
+N09.02,N09,G7,Disporre immagini affiancate o su piani frontale/laterale/superiore orientabili.,N09.01,APERTO
+N09.03,N09,G7,Calibrare con due punti e distanza in mm; rifiutare distanza nulla e indicare prospettiva non calibrata.,N09.02,APERTO
+N09.04,N09,G7,"Gestire visibilità, opacità, blocco e snapping esplicito; mantenere i riferimenti separati da solidi.",N09.03,APERTO
+N09.05,N09,G7,Persistenza e ripristino delle pose; escludere tutti i piani reference dall’export geometrico.,N09.04,APERTO
+N10.01,N10,G10,"Validare colonne/parametri, unità, range e combinazioni prima di creare la coda; mostrare numero varianti.",Gate e prerequisiti nel piano,APERTO
+N10.02,N10,G10,Creare snapshot indipendenti con ID univoci e nomi sicuri; prevedere duplicati e limiti.,N10.01,APERTO
+N10.03,N10,G10,"Eseguire generazione in coda annullabile con risultati per variante, senza mutare il master.",N10.02,APERTO
+N10.04,N10,G10,Validare ogni geometria; isolare fallimenti e consentire retry; export solo revisioni valide.,N10.03,APERTO
+N10.05,N10,G10,"Salvare ricetta, parametri, hash, versione kernel e report di completamento.",N10.04,APERTO
+N11.01,N11,G10,Selezionare componenti stampabili e definire origine/assi locali; validare mesh e proprietà.,Gate e prerequisiti nel piano,APERTO
+N11.02,N11,G10,"Definire connettori, range parametri e regole compatibilità; verificare ID univoci.",N11.01,APERTO
+N11.03,N11,G10,"Generare miniatura dal modello reale e scheda misure, materiali e stato collaudo.",N11.02,APERTO
+N11.04,N11,G10,Salvare versione immutabile nella libreria locale; nuova modifica crea revisione distinta.,N11.03,APERTO
+N11.05,N11,G10,Inserire il componente in due progetti e testare aggiornamento esplicito o mantenimento versione precedente.,N11.04,APERTO
+N12.01,N12,G1,"Leggere archivio in sola lettura con limiti ZIP; validare schema, hash, versioni e riferimenti.",Gate e prerequisiti nel piano,APERTO
+N12.02,N12,G1,"Individuare asset mancanti/corrotti, path traversal, riferimenti ciclici e manifest incompatibili.",N12.01,APERTO
+N12.03,N12,G1,Mostrare diagnosi con gravità e opzioni di recupero; non riscrivere il file originale.,N12.02,APERTO
+N12.04,N12,G1,Ripristinare su copia da backup verificato o risorsa selezionata; invalidare cache derivata non affidabile.,N12.03,APERTO
+N12.05,N12,G1,"Riaprire copia, verificare hash e journal, esportare report e consentire confronto prima di sostituire.",N12.04,APERTO
+N13.01,N13,G6,"Rileggere STL binario/ASCII e 3MF con reader separato compatibile, limiti di decompressione e validazione riferimenti.",Gate e prerequisiti nel piano,APERTO
+N13.02,N13,G6,"Normalizzare unità e trasformazioni, confrontare parti, bounds, volume, orientamento e difetti topologici.",N13.01,APERTO
+N13.03,N13,G6,Per 3MF confrontare materiali/colore e trasformazioni; per STL segnalare assenza standard dei materiali.,N13.02,APERTO
+N13.04,N13,G6,"Visualizzare il modello riletto, report e confronto con snapshot; bloccare export approvato con errori critici.",N13.03,APERTO
+N13.05,N13,G6,Aprire campioni in Bambu Studio/OrcaSlicer quando disponibili; registrare risultati separati e conservare hash export.,N13.04,APERTO
+N14.01,N14,G7,"Generare indice dai comandi implementati, con nome, alias, categoria, prerequisiti e scorciatoie.",Gate e prerequisiti nel piano,APERTO
+N14.02,N14,G7,"Mostrare palette Ctrl/Cmd+K con ricerca, selezione tastiera, focus e chiusura Escape.",N14.01,APERTO
+N14.03,N14,G7,"Filtrare per modalità, oggetto selezionato e disponibilità; spiegare disabilitazione.",N14.02,APERTO
+N14.04,N14,G7,Eseguire lo stesso comando tipizzato della UI senza duplicare logica; conferma per operazioni distruttive.,N14.03,APERTO
+N14.05,N14,G7,"Misurare latenza e testare tastiera, focus, undo/redo e conflitti di shortcut.",N14.04,APERTO
+N15.01,N15,G10,"Definire provider locale/opzionale, budget risorse e consenso esplicito per qualsiasi trasferimento esterno.",Gate e prerequisiti nel piano,APERTO
+N15.02,N15,G10,Interpretare richiesta in proposta strutturata di parametri e comandi ammessi; nessuna esecuzione di codice arbitrario.,N15.01,APERTO
+N15.03,N15,G10,"Validare schema, compatibilità, revisioni, unità e dipendenze; mostrare alternative e limiti.",N15.02,APERTO
+N15.04,N15,G10,Generare anteprima su copia con il motore deterministico; far confermare le modifiche e permettere undo.,N15.03,APERTO
+N15.05,N15,G10,"Validare e registrare proposta, comandi, modello finale e report; gestire timeout, rifiuti e provider assente.",N15.04,APERTO
+P01.01,P01,G7,Creare entità linea/arco/Bezier con ID e piano di lavoro.,Gate e prerequisiti nel piano,APERTO
+P01.02,P01,G7,"Risolvere vincoli coincidenza, parallelismo, perpendicolarità, tangenza e quote con residui espliciti.",P01.01,APERTO
+P01.03,P01,G7,Evidenziare gradi di libertà e vincoli incompatibili senza spostamenti silenziosi.,P01.02,APERTO
+P01.04,P01,G7,Convertire solo profili chiusi non autointersecanti in facce ed estrusioni.,P01.03,APERTO
+P01.05,P01,G7,"Salvare vincoli, undo e rigenerare tutte le dipendenze..",P01.04,APERTO
+P02.01,P02,G7,"Definire picking, topologia locale, spazio mondo e maschera.",Gate e prerequisiti nel piano,APERTO
+P02.02,P02,G7,"Implementare pennelli inflate, smooth e grab con limite di spostamento.",P02.01,APERTO
+P02.03,P02,G7,Applicare remesh locale opzionale su copia preservando bordo e colori.,P02.02,APERTO
+P02.04,P02,G7,"Controllare volume, normali e autointersezioni dopo stroke, con undo.",P02.03,APERTO
+P02.05,P02,G7,Separare anteprima GPU dal commit geometrico e misurare p95..,P02.04,APERTO
+P03.01,P03,G7,Selezionare backend B-rep o mesh e documentare capacità.,Gate e prerequisiti nel piano,APERTO
+P03.02,P03,G7,"Implementare sweep, loft e rivoluzione con corrispondenza delle sezioni.",P03.01,APERTO
+P03.03,P03,G7,"Controllare orientamento delle curve, cuspidi, twist e giunzioni.",P03.02,APERTO
+P03.04,P03,G7,Chiudere o ispessire superficie prima di esportare come solido.,P03.03,APERTO
+P03.05,P03,G7,Misurare deviazione tra superficie e mesh esportata..,P03.04,APERTO
+P04.01,P04,G7,"Definire bend, twist e taper in coordinate locali con unità esplicite.",Gate e prerequisiti nel piano,APERTO
+P04.02,P04,G7,Applicare trasformazioni ai vertici o superfici sulla revisione di anteprima.,P04.01,APERTO
+P04.03,P04,G7,Proteggere punti di collegamento oppure rigenerarli con conferma.,P04.02,APERTO
+P04.04,P04,G7,"Validare orientamento, volume e collisioni, controllare Jacobiano/deformazioni degeneri.",P04.03,APERTO
+P04.05,P04,G7,"Commit non distruttivo, undo, ripetibilità e confronto versione..",P04.04,APERTO
+P05.01,P05,G7,Determinare metodo offset interno supportato dal kernel.,Gate e prerequisiti nel piano,APERTO
+P05.02,P05,G7,Sottrarre il volume interno preservando zone protette e pareti.,P05.01,APERTO
+P05.03,P05,G7,Aggiungere aperture di drenaggio/accesso solo se richieste.,P05.02,APERTO
+P05.04,P05,G7,Misurare spessore e cavità e segnalare zone irrisolvibili.,P05.03,APERTO
+P05.05,P05,G7,Rileggere export e verificare orientamento dei gusci interni..,P05.04,APERTO
+P06.01,P06,G7,"Definire pattern lineare, circolare, lungo percorso e orientamento tangente.",Gate e prerequisiti nel piano,APERTO
+P06.02,P06,G7,Generare trasformazioni deterministiche con ID persistenti.,P06.01,APERTO
+P06.03,P06,G7,Supportare istanze collegate e copie indipendenti.,P06.02,APERTO
+P06.04,P06,G7,"Controllare sovrapposizioni, limiti di memoria e invalidità del percorso.",P06.03,APERTO
+P06.05,P06,G7,Commit parametrico e generazione delle geometrie reali per l'export..,P06.04,APERTO
+P07.01,P07,G7,Separare texture visiva da rilievo geometrico.,Gate e prerequisiti nel piano,APERTO
+P07.02,P07,G7,Mappare coordinate UV o proiezione locale e controllare distorsioni.,P07.01,APERTO
+P07.03,P07,G7,Generare dettagli reali con budget di triangoli e spessore minimo.,P07.02,APERTO
+P07.04,P07,G7,Rifinire transizioni ai bordi e proteggere sedi funzionali.,P07.03,APERTO
+P07.05,P07,G7,Validare solidi e misurare altezza/periodo sulla mesh riletta..,P07.04,APERTO
+P08.01,P08,G10,"Definire riferimenti, unità, scale e incertezza delle misure.",Gate e prerequisiti nel piano,APERTO
+P08.02,P08,G10,Allineare asset e identificare primitive e sezioni.,P08.01,APERTO
+P08.03,P08,G10,Ricostruire feature quotate e collegarle alle misure confermate.,P08.02,APERTO
+P08.04,P08,G10,"Mostrare residuo e zone mancanti, chiedere misure non osservabili.",P08.03,APERTO
+P08.05,P08,G10,"Confrontare modello, originale e provino fisico..",P08.04,APERTO
+P09.01,P09,G7,"Selezionare parametri esposti, valori default, unità e intervalli.",Gate e prerequisiti nel piano,APERTO
+P09.02,P09,G7,Serializzare grafo dipendenze e hash asset in template versionato.,P09.01,APERTO
+P09.03,P09,G7,Creare istanza indipendente con ID nuovi e migrazione schema.,P09.02,APERTO
+P09.04,P09,G7,Rigenerare in modo deterministico e bloccare cicli/valori non validi.,P09.03,APERTO
+P09.05,P09,G7,"Testare esportazione, condivisione locale e ripristino..",P09.04,APERTO
+P10.01,P10,G10,Separare silhouette/relief 2.5D da ricostruzione volumetrica.,Gate e prerequisiti nel piano,APERTO
+P10.02,P10,G10,Allineare riferimenti multi-vista o scegliere generazione assistita marcata approssimata.,P10.01,APERTO
+P10.03,P10,G10,"Ricostruire mesh e rifinire tratti, pose e parti non osservate manualmente.",P10.02,APERTO
+P10.04,P10,G10,"Aggiungere base, spessori, separazioni e riparazioni non distruttive.",P10.03,APERTO
+P10.05,P10,G10,"Verificare corrispondenza osservabile, quote, mesh e stampa campione..",P10.04,APERTO
+P11.01,P11,G10,Importare con limiti punti e unità esplicite.,Gate e prerequisiti nel piano,APERTO
+P11.02,P11,G10,Filtrare outlier e registrare scansioni tramite riferimenti e ICP con residui.,P11.01,APERTO
+P11.03,P11,G10,Stimare normali e generare mesh secondo metodo scelto.,P11.02,APERTO
+P11.04,P11,G10,Riempire lacune soltanto su copia evidenziando aree inferite.,P11.03,APERTO
+P11.05,P11,G10,Confrontare distanza campione-superficie e validare geometria esportata..,P11.04,APERTO
+P12.01,P12,G10,Importare viste con rotazione e calibrazione.,Gate e prerequisiti nel piano,APERTO
+P12.02,P12,G10,"Estrarre linee, quote e simboli assistiti senza eseguire contenuto attivo.",P12.01,APERTO
+P12.03,P12,G10,Far confermare associazioni tra viste e feature mancanti.,P12.02,APERTO
+P12.04,P12,G10,Costruire sketch e operazioni parametriche dalla topologia confermata.,P12.03,APERTO
+P12.05,P12,G10,"Confrontare proiezioni e quote con tavola, esportare modello e rapporto..",P12.04,APERTO
+P13.01,P13,G10,"Importare mesh e controllare struttura, unità e integrità.",Gate e prerequisiti nel piano,APERTO
+P13.02,P13,G10,"Segmentare piani, cilindri e primitive con stima residui.",P13.01,APERTO
+P13.03,P13,G10,Ricostruire feature parametriche con punti di riferimento e quote confermate.,P13.02,APERTO
+P13.04,P13,G10,Preservare zone non riconosciute come mesh e distinguere ricostruzione da conversione esatta.,P13.03,APERTO
+P13.05,P13,G10,"Confrontare bounds, volume e distanza superficie, salvare modello e originale..",P13.04,APERTO
+P14.01,P14,G10,Generare superficie assialsimmetrica o profilo parametrico.,Gate e prerequisiti nel piano,APERTO
+P14.02,P14,G10,Creare guscio superiore/inferiore e bordo con spessore controllato.,P14.01,APERTO
+P14.03,P14,G10,Aggiungere chiusura scelta e tolleranze da Tolerance Lab.,P14.02,APERTO
+P14.04,P14,G10,Applicare decorazioni geometriche senza invadere incastri.,P14.03,APERTO
+P14.05,P14,G10,Esportare parti separate e verificare assemblaggio fisico..,P14.04,APERTO
+P15.01,P15,G10,Pulire profili e distinguere timbro da tagliapasta.,Gate e prerequisiti nel piano,APERTO
+P15.02,P15,G10,"Specchiare il testo per impronta su richiesta, mantenendo anteprima del risultato.",P15.01,APERTO
+P15.03,P15,G10,Estrudere linee con spessore e bordo parametrico.,P15.02,APERTO
+P15.04,P15,G10,Generare impugnatura o piastra rinforzata e unire volumi compatibili.,P15.03,APERTO
+P15.05,P15,G10,"Testare impronta/taglio reale e leggibilità, export valido..",P15.04,APERTO
+P16.01,P16,G10,Generare corpo cavo con profili e pattern.,Gate e prerequisiti nel piano,APERTO
+P16.02,P16,G10,Integrare sede per componente misurato e passaggio cavo.,P16.01,APERTO
+P16.03,P16,G10,"Controllare spessore, fori, accesso e separazione delle parti.",P16.02,APERTO
+P16.04,P16,G10,Simulare solo illuminazione indicativa con geometria reale.,P16.03,APERTO
+P16.05,P16,G10,Verificare assemblaggio e richiedere misurazioni termiche/elettriche appropriate..,P16.04,APERTO
+P17.01,P17,G10,Definire vincoli e sequenza di movimento di ogni parte.,Gate e prerequisiti nel piano,APERTO
+P17.02,P17,G10,Generare parti con connettori validati e giochi calibrati.,P17.01,APERTO
+P17.03,P17,G10,Verificare interferenze lungo percorsi e posizioni finali.,P17.02,APERTO
+P17.04,P17,G10,"Esportare pezzi identificati e istruzioni, mantenere stato risolto.",P17.03,APERTO
+P17.05,P17,G10,Eseguire montaggio e risoluzione fisica ripetuta..,P17.04,APERTO
+P18.01,P18,G10,Definire inviluppo del dispositivo e zone di accesso.,Gate e prerequisiti nel piano,APERTO
+P18.02,P18,G10,Generare supporto parametrico con margini e passaggi cavi.,P18.01,APERTO
+P18.03,P18,G10,"Controllare ingombri, stabilità geometrica e accessibilità.",P18.02,APERTO
+P18.04,P18,G10,Separare parti per stampa e aggiungere fissaggi validati.,P18.03,APERTO
+P18.05,P18,G10,Testare inserimento/rimozione e appoggio con dispositivo reale..,P18.04,APERTO
+P19.01,P19,G10,Generare guscio e scegliere riferimento interno o esterno.,Gate e prerequisiti nel piano,APERTO
+P19.02,P19,G10,Creare coperchio e giunto selezionato con gioco misurato.,P19.01,APERTO
+P19.03,P19,G10,"Aggiungere divisori, aperture e sedi senza ridurre spessore minimo.",P19.02,APERTO
+P19.04,P19,G10,Simulare apertura e controllare collisioni.,P19.03,APERTO
+P19.05,P19,G10,Esportare parti e verificare apertura/chiusura fisica..,P19.04,APERTO
+P20.01,P20,G6,Definire origine piatto e trasformazione da coordinate progetto.,Gate e prerequisiti nel piano,APERTO
+P20.02,P20,G6,Mostrare volume utile con quote e zone vietate.,P20.01,APERTO
+P20.03,P20,G6,Misurare bounds trasformati e segnare eccedenze XY/Z.,P20.02,APERTO
+P20.04,P20,G6,Appoggiare parti a Z=0 con trasformazione reale e undo.,P20.03,APERTO
+P20.05,P20,G6,Salvare profilo versionato e verificare export in coordinate concordate..,P20.04,APERTO
+P21.01,P21,G6,Calcolare footprint o bounding box conservativa in mm.,Gate e prerequisiti nel piano,APERTO
+P21.02,P21,G6,Ordinare elementi con algoritmo deterministico e rotazioni consentite.,P21.01,APERTO
+P21.03,P21,G6,Posizionare senza sovrapposizioni e fuori zone escluse.,P21.02,APERTO
+P21.04,P21,G6,Restituire piatti aggiuntivi o elementi non collocabili senza cambiare scala.,P21.03,APERTO
+P21.05,P21,G6,Validare le trasformazioni e confrontare export/slicer..,P21.04,APERTO
+P22.01,P22,G6,Enumerare orientamenti candidati e normalizzare appoggio a Z0.,Gate e prerequisiti nel piano,APERTO
+P22.02,P22,G6,"Calcolare area di contatto, quota massima e proxy overhang.",P22.01,APERTO
+P22.03,P22,G6,Valutare ingombro e punteggio con pesi dichiarati.,P22.02,APERTO
+P22.04,P22,G6,"Mostrare alternative e vincoli, applicare trasformazione solo su conferma.",P22.03,APERTO
+P22.05,P22,G6,Verificare nello slicer e confrontare stime con risultato reale..,P22.04,APERTO
+P23.01,P23,G6,Calcolare normali facce e angolo rispetto al piano.,Gate e prerequisiti nel piano,APERTO
+P23.02,P23,G6,Identificare regioni rivolte verso basso e superfici sospese.,P23.01,APERTO
+P23.03,P23,G6,"Separare ponti, contatti e zone potenzialmente supportate mediante euristiche dichiarate.",P23.02,APERTO
+P23.04,P23,G6,Visualizzare overlay e lista aree senza cambiare mesh.,P23.03,APERTO
+P23.05,P23,G6,Confrontare con slicing su fixture e annotare falsi positivi/negativi..,P23.04,APERTO
+P24.01,P24,G10,"Registrare ID bobina, peso lordo/tara e stato.",Gate e prerequisiti nel piano,APERTO
+P24.02,P24,G10,Aggiornare consumi manualmente o da file slicer confermato.,P24.01,APERTO
+P24.03,P24,G10,Gestire colore effettivo e profili compatibili con Material Studio.,P24.02,APERTO
+P24.04,P24,G10,Mostrare scorte e discrepanze senza valori negativi.,P24.03,APERTO
+P24.05,P24,G10,Salvare storico e import/export locale con validazione..,P24.04,APERTO
+P25.01,P25,G10,Associare colori a materiali e slot mediante distanza cromatica e vincoli.,Gate e prerequisiti nel piano,APERTO
+P25.02,P25,G10,Consentire override manuale e riduzione palette con anteprima.,P25.01,APERTO
+P25.03,P25,G10,Segnalare slot mancanti o materiali incompatibili.,P25.02,APERTO
+P25.04,P25,G10,Conservare mappatura e distinguere dati core 3MF da profilo slicer.,P25.03,APERTO
+P25.05,P25,G10,Importare in Bambu Studio e verificare assegnazioni effettive..,P25.04,APERTO
+P26.01,P26,G10,Creare record immutabile di job con ID e revisione.,Gate e prerequisiti nel piano,APERTO
+P26.02,P26,G10,Importare durata e consumo da risultati slicer o input manuale marcato.,P26.01,APERTO
+P26.03,P26,G10,"Registrare foto, misure e esito fisico associati al campione.",P26.02,APERTO
+P26.04,P26,G10,"Consentire filtri, confronto e nuova stampa da revisione conservata.",P26.03,APERTO
+P26.05,P26,G10,Backup locale e verifica hash del file di riferimento..,P26.04,APERTO
+P27.01,P27,G6,Generare provini misurabili o usare Tolerance Lab.,Gate e prerequisiti nel piano,APERTO
+P27.02,P27,G6,Acquisire misure ripetute e calcolare errore per asse con dispersione.,P27.01,APERTO
+P27.03,P27,G6,Proporre compensazione scalare o offset separato con ambito esplicito.,P27.02,APERTO
+P27.04,P27,G6,Applicare a copia e mostrare quote modificate senza cambiare originale.,P27.03,APERTO
+P27.05,P27,G6,Stampare provino di verifica e invalidare profilo a cambio materiale/configurazione..,P27.04,APERTO
+P28.01,P28,G10,Classificare difetto e conservare contesto della stampa.,Gate e prerequisiti nel piano,APERTO
+P28.02,P28,G10,Separare cause osservate da ipotesi.,P28.01,APERTO
+P28.03,P28,G10,Proporre una variazione alla volta e provino di controllo.,P28.02,APERTO
+P28.04,P28,G10,"Collegare tentativi, risultati e condizioni operative.",P28.03,APERTO
+P28.05,P28,G10,Archiviare lezioni con evidenza e confronto prima/dopo..,P28.04,APERTO
+P29.01,P29,G10,"Estrarre BOM con ID, quantità e misure confermate.",Gate e prerequisiti nel piano,APERTO
+P29.02,P29,G10,Costruire sequenza di montaggio da vincoli o conferma utente.,P29.01,APERTO
+P29.03,P29,G10,Generare viste esplose dal modello reale con orientamento e ID.,P29.02,APERTO
+P29.04,P29,G10,"Indicare inserimenti, controlli, attrezzi e avvertenze pertinenti.",P29.03,APERTO
+P29.05,P29,G10,Esportare guida e verificarla tramite assemblaggio fisico..,P29.04,APERTO
+P30.01,P30,G10,Analizzare metadati e report geometrici del progetto senza invio automatico.,Gate e prerequisiti nel piano,APERTO
+P30.02,P30,G10,"Proporre correzioni, dimensioni, meccanismi compatibili e varianti tramite comandi tipizzati.",P30.01,APERTO
+P30.03,P30,G10,Interpretare riferimenti tecnici e distinguere quote confermate da ipotesi.,P30.02,APERTO
+P30.04,P30,G10,"Confrontare alternative con simulazioni e calibrazioni registrate, proporre senza eseguire azioni arbitrarie.",P30.03,APERTO
+P30.05,P30,G10,"Mostrare diff e anteprima, consenso, undo e log della verifica deterministica..",P30.04,APERTO
+P31.01,P31,G0,Inventariare dipendenze dirette/transitive e licenze.,Gate e prerequisiti nel piano,APERTO
+P31.02,P31,G0,Fissare versioni e hash per piattaforma dopo installazione pulita.,P31.01,APERTO
+P31.03,P31,G0,"Eseguire suite su macOS arm64, Windows e Linux target.",P31.02,APERTO
+P31.04,P31,G0,"Registrare lock, incompatibilità e istruzioni rollback.",P31.03,APERTO
+P31.05,P31,G0,Attivare CI senza credenziali o permessi aggiuntivi..,P31.04,APERTO
+P32.01,P32,G0,"Creare solidi analitici, fori, concavità, tangenti e casi degeneri.",Gate e prerequisiti nel piano,APERTO
+P32.02,P32,G0,"Definire oracolo indipendente per quote, volume e topologia.",P32.01,APERTO
+P32.03,P32,G0,Conservare file e metadata immutabili con revisione.,P32.02,APERTO
+P32.04,P32,G0,Confrontare export e versione precedente con soglie esplicite.,P32.03,APERTO
+P32.05,P32,G0,Ampliare corpus per ogni regressione reale..,P32.04,APERTO
+P33.01,P33,G0,Generare profili validi e degeneri con seed registrato.,Gate e prerequisiti nel piano,APERTO
+P33.02,P33,G0,"Verificare proprietà volume, bounds, trasformazioni e round-trip.",P33.01,APERTO
+P33.03,P33,G0,Limitare tempo/memoria e riprodurre failure con fixture minimizzata.,P33.02,APERTO
+P33.04,P33,G0,Registrare differenze di kernel e classificare errori reali.,P33.03,APERTO
+P33.05,P33,G0,Integrare regressioni senza indebolire soglie..,P33.04,APERTO
+P34.01,P34,G1,Inventariare funzioni base e dipendenze di rete.,Gate e prerequisiti nel piano,APERTO
+P34.02,P34,G1,"Testare import, modifica, salvataggio, export in rete disabilitata dopo installazione.",P34.01,APERTO
+P34.03,P34,G1,"Registrare errori strutturati, tempi e versioni senza foto/segreti.",P34.02,APERTO
+P34.04,P34,G1,Creare report diagnostico esportabile con anteprima e redazione.,P34.03,APERTO
+P34.05,P34,G1,"Verificare recupero, timeout e fallimento dipendenza opzionale..",P34.04,APERTO
+P35.01,P35,G1,Scrivere salvataggio atomico con file temporaneo e fsync dove supportato.,Gate e prerequisiti nel piano,APERTO
+P35.02,P35,G1,Simulare interruzione durante scrittura e recuperare ultima revisione valida.,P35.01,APERTO
+P35.03,P35,G1,Progettare migrazioni versionate con backup e rollback.,P35.02,APERTO
+P35.04,P35,G1,"Verificare spazio, compatibilità schema e hash prima di aggiornare.",P35.03,APERTO
+P35.05,P35,G1,Documentare installazione disinstallazione e ripristino senza perdere progetti..,P35.04,APERTO
+P36.01,P36,G6,Automatizzare pipeline import fino a file riletto e confrontare snapshot.,Gate e prerequisiti nel piano,APERTO
+P36.02,P36,G6,"Verificare misure, colori e organizzazione parti.",P36.01,APERTO
+P36.03,P36,G6,Aprire in slicer supportato e conservare versione/progetto slicing.,P36.02,APERTO
+P36.04,P36,G6,Stampare provini e misurare con configurazione annotata.,P36.03,APERTO
+P36.05,P36,G6,Ripetere dopo cambi kernel o exporter e registrare differenze..,P36.04,APERTO
+P37.01,P37,G7,Definire scene e dimensioni viewport riproducibili.,Gate e prerequisiti nel piano,APERTO
+P37.02,P37,G7,Automatizzare screenshot con camera fissa e tolleranza antialias.,P37.01,APERTO
+P37.03,P37,G7,"Misurare p50/p95 frame, latenza, CPU/GPU/RAM e durata generazione.",P37.02,APERTO
+P37.04,P37,G7,"Testare cambio contesto, crash GPU, annullamento e memory leak.",P37.03,APERTO
+P37.05,P37,G7,Confrontare prima/dopo e bloccare regressioni oltre soglia approvata..,P37.04,APERTO
+P38.01,P38,G10,"Documentare endpoint reali, richieste/risposte/errori e revisioni.",Gate e prerequisiti nel piano,APERTO
+P38.02,P38,G10,Generare schema e verificare compatibilità con client attivo.,P38.01,APERTO
+P38.03,P38,G10,Definire manifest generatori locali con API versionata e permessi minimi.,P38.02,APERTO
+P38.04,P38,G10,"Validare plugin, isolare fallimenti e rifiutare incompatibilità.",P38.03,APERTO
+P38.05,P38,G10,"Testare disattivazione, migrazione, regressione e documentazione automatica..",P38.04,APERTO
+R01.01,R01,G5,"Definire contratto di generatore con ID stabile, versione, schema, limiti, seed e validazione prima di ogni job.",Gate e prerequisiti nel piano,APERTO
+R01.02,R01,G5,"Adattare primitive, estrusioni, sweep e loft, raccordi, CSG e tessellazione al kernel scelto, riusando l’adapter G0.",R01.01,APERTO
+R01.03,R01,G5,"Definire DAG con parametri dipendenti, socket locali e materiali; rilevare cicli e input non validi prima del calcolo.",R01.02,APERTO
+R01.04,R01,G5,"Implementare rigenerazione deterministica, caching per hash, cancellazione, budget e commit atomico su revisione corrente.",R01.03,APERTO
+R01.05,R01,G5,"Esporre parti con ID, trasformazioni, connettori, BOM, warnings e mesh validate; integrare registrazione generatori e test regressione.",R01.04,APERTO
+R02.01,R02,G7,"Riutilizzare Pattern Studio e definire celle reticolari, alveolari e Voronoi con parametri fisici.",Gate e prerequisiti nel piano,APERTO
+R02.02,R02,G7,Generare reti 2D/3D e limitare il numero di celle prima di allocare memoria.,R02.01,APERTO
+R02.03,R02,G7,"Intersecare con dominio, unire nodi e mantenere spessori/giunti; distinguere reticolo interno, superficie e traforo.",R02.02,APERTO
+R02.04,R02,G7,Mostrare preview LOD e mappe spessori; supportare undo e ripristino senza alterare originale.,R02.03,APERTO
+R02.05,R02,G7,"Verificare mesh chiuse, nodi, volume, pareti e export; stampare coupon di almeno tre tipi.",R02.04,APERTO
+R03.01,R03,G9,"Catalogare archetipi originali di teste, occhi, corpi, arti, ali, code, corna e accessori; usare primitive/sweep o asset con licenza verificata.",Gate e prerequisiti nel piano,APERTO
+R03.02,R03,G9,"Definire coordinate locali, proporzioni, punti di attacco, classi compatibilità, simmetria e regole di scala.",R03.01,APERTO
+R03.03,R03,G9,"Generare varianti riproducibili e registrare hash, origine, licenza, autore e versione per ogni ricetta o mesh.",R03.02,APERTO
+R03.04,R03,G9,"Riutilizzare connettori G9 e Component Builder; preview generata dalla geometria effettiva, non foto decorativa.",R03.03,APERTO
+R03.05,R03,G9,"Verificare combinazioni nominali/incompatibili, forme chiuse e incastri con provini; conservare esempi originali.",R03.04,APERTO
+R04.01,R04,G10,Creare famiglie originali di contenitori e personaggi con socket; scegliere un meccanismo per MVP.,Gate e prerequisiti nel piano,APERTO
+R04.02,R04,G10,"Generare cavità, guida antirotazione, finecorsa, ritenzione e accesso per assemblaggio/riparazione.",R04.01,APERTO
+R04.03,R04,G10,"Configurare corsa e giochi con profili misurati, collisioni lungo il percorso e stabilità.",R04.02,APERTO
+R04.04,R04,G10,"Integrare varianti estetiche, materiali separati, vista esplosa, lista componenti e istruzioni.",R04.03,APERTO
+R04.05,R04,G10,Esportare parti reali; slicing e collaudo del ciclo di apertura/chiusura su campioni fisici.,R04.04,APERTO
+R05.01,R05,G10,Validare originale e scegliere piani di separazione; individuare sottosquadri e zone non estraibili.,Gate e prerequisiti nel piano,APERTO
+R05.02,R05,G10,"Generare blocchi e cavità mediante CSG, compensazione e spessore esterno.",R05.01,APERTO
+R05.03,R05,G10,"Creare perni anti-inversione, canali di colata/sfiato, flange e chiusure parametriche.",R05.02,APERTO
+R05.04,R05,G10,"Mostrare sezione, estrazione assistita e collisioni; supportare più parti con ID stabili.",R05.03,APERTO
+R05.05,R05,G10,"Verificare volumi, allineamento, rilettura export e prova di colata con materiale dichiarato.",R05.04,APERTO
+R06.01,R06,G10,"Definire libreria di giunti, ingranaggi a evolvente e camme con parametri e limiti validi.",Gate e prerequisiti nel piano,APERTO
+R06.02,R06,G10,"Generare supporti, trasmissioni, albero e arresti, riusando Engineering e Smart Assembly.",R06.01,APERTO
+R06.03,R06,G10,"Implementare cinematica con vincoli, rapporti, fase e collisioni lungo il ciclo, indicando risoluzione e limiti.",R06.02,APERTO
+R06.04,R06,G10,"Integrare geometrie originali decorative, accessori, regolazioni, BOM e vista esplosa.",R06.03,APERTO
+R06.05,R06,G10,"Collaudare rapporti, ingombri, export e moto manuale dei prototipi fisici.",R06.04,APERTO
+R07.01,R07,G10,"Importare griglia locale e poi DEM documentati; gestire NoData, proiezione, datum, ritaglio e licenze.",Gate e prerequisiti nel piano,APERTO
+R07.02,R07,G10,Generare solido a griglia triangolata con base chiusa e scala in mm; riusare primitive terrain_solid dopo audit.,R07.01,APERTO
+R07.03,R07,G10,"Aggiungere cornici, etichette, rilievi, livelli, divisione piatto e varianti; edifici solo con dati dedicati.",R07.02,APERTO
+R07.04,R07,G10,"Controllare bounds, volume, pareti e risoluzione; distinguere altezza reale, esagerazione e dati mancanti.",R07.03,APERTO
+R07.05,R07,G10,Integrare UI e export STL/3MF; fixture analitiche e campione geografico con misure e slicer.,R07.04,APERTO
+R08.01,R08,G10,"Definire movimenti originali semplici (oscillazione, salita, rotazione) e punti di attacco dei personaggi.",Gate e prerequisiti nel piano,APERTO
+R08.02,R08,G10,Riutilizzare trasmissioni Kinetic e convertire profilo movimento in camme/leveraggi parametrizzati.,R08.01,APERTO
+R08.03,R08,G10,"Sincronizzare più elementi, controllare fasi, arresti, collisioni e interferenze sul ciclo.",R08.02,APERTO
+R08.04,R08,G10,"Generare struttura, carter accessibile, manovella, parti decorative e istruzioni di assemblaggio.",R08.03,APERTO
+R08.05,R08,G10,"Validare traiettorie digitali e 100 cicli manuali target con misure, foto e difetti.",R08.04,APERTO
+R09.01,R09,G7,Mappare selezione regioni/superfici e rilevare feature riconoscibili con confidence.,Gate e prerequisiti nel piano,APERTO
+R09.02,R09,G7,"Integrare cancellazione, foro, chiusura, taglio, fusione e levigatura con validazione.",R09.01,APERTO
+R09.03,R09,G7,"Aggiungere modifica facce riconoscibili, morphing, proiezione, incisione su curve e inserimento connettori.",R09.02,APERTO
+R09.04,R09,G7,Mostrare delta e preservare dettagli; undo/redo e annullamento su copia.,R09.03,APERTO
+R09.05,R09,G7,"Collaudare mesh nominali, aperte, degenerate e non riconoscibili; rilettura export.",R09.04,APERTO
+R10.01,R10,G7,"Implementare pennello, riempimento regioni, selezione, maschere e texture importate.",Gate e prerequisiti nel piano,APERTO
+R10.02,R10,G7,Persistenza del colore per faccia o regione su revisione; conservare colore originale.,R10.01,APERTO
+R10.03,R10,G7,Separare materiali in volumi stampabili dove geometricamente fattibile; controllare contatti e spessori.,R10.02,APERTO
+R10.04,R10,G7,"Collegare Material Studio e mapping AMS esistente, distinguendo colore visivo da filamento.",R10.03,APERTO
+R10.05,R10,G7,"Validare 3MF, parti, colori e undo; verificare slicer con profilo reale.",R10.04,APERTO
+R11.01,R11,G10,"Riutilizzare fit checker, clearance, motion e thickness; definire profili hardware misurati con versioni.",Gate e prerequisiti nel piano,APERTO
+R11.02,R11,G10,"Calcolare volume, massa e baricentro per densità dichiarata; verificare proiezione su base di appoggio.",R11.01,APERTO
+R11.03,R11,G10,"Integrare verifiche d’ingombro, traiettorie, interferenze e mappe gioco/spessore.",R11.02,APERTO
+R11.04,R11,G10,"Definire eventuale analisi strutturale preliminare con ipotesi, discretizzazione, condizioni al contorno e confronto analitico.",R11.03,APERTO
+R11.05,R11,G10,"Validare fixture e provini reali; separare stima, simulazione e certificazione.",R11.04,APERTO
+R12.01,R12,G10,Inventariare codec/kernel e licenze; dichiarare capacità reali per import/export e formato.,Gate e prerequisiti nel piano,APERTO
+R12.02,R12,G10,"Rilevare firma, limiti, unità, materiali, scene, risorse esterne e contenuti non fidati.",R12.01,APERTO
+R12.03,R12,G10,Integrare conversione mesh/CAD/2D con report perdita di feature e risoluzione; PDF solo estrazione assistita.,R12.02,APERTO
+R12.04,R12,G10,"Riutilizzare Mesh Doctor ed Export Inspector, preservare originale/hash e revisione.",R12.03,APERTO
+R12.05,R12,G10,Fixture nominali e negative per ciascun formato supportato; round-trip e parser indipendente.,R12.04,APERTO
+R13.01,R13,G10,Riutilizzare Variant Generator e Auto Arrange per batch con manifest e ID per revisione.,Gate e prerequisiti nel piano,APERTO
+R13.02,R13,G10,"Implementare export atomico multiplo, annullamento, retry e risultati separati per variante.",R13.01,APERTO
+R13.03,R13,G10,"Usare dati slicing effettivi per layer, materiale, tempi e scarti; non inventare stime come risultati.",R13.02,APERTO
+R13.04,R13,G10,"Integrare coda locale, checklist parti, manuale illustrato, qualità e prototipi fisici con versioni.",R13.03,APERTO
+R13.05,R13,G10,"Testare batch di almeno 20 varianti, fallimento parziale, annullamento e ripristino; confronto slicer.",R13.04,APERTO
+R14.01,R14,G10,"Definire schema dichiarativo con ID, input tipizzati, min/max, default, dipendenze e output; niente eval o codice arbitrario.",Gate e prerequisiti nel piano,APERTO
+R14.02,R14,G10,"Collegare nodi procedurali esistenti e componenti importati; validare DAG, socket, unità e budget.",R14.01,APERTO
+R14.03,R14,G10,"Generare automaticamente pannello contestuale con soli controlli pertinenti, anteprima e rollback.",R14.02,APERTO
+R14.04,R14,G10,"Salvare/versionare ricette locali, migrazioni, miniature dalla mesh e libreria; importare solo manifest convalidati.",R14.03,APERTO
+R14.05,R14,G10,"Creare due generatori fixture (supporto parametrico e personaggio modulare), rigenerare varianti e collaudare export, reload e incompatibilità.",R14.04,APERTO
