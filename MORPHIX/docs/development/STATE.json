@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "activeTicket": "G0-01",
   "status": "IN_PROGRESS",
-  "lastResult": "V15: routing specialistico locale e skill aggiunti; nessun gate approvato, codice applicativo invariato.",
-  "nextAction": "Verificare runtime ECC e specialisti; eseguire morphix-audit, agent_route e G0-01: riprodurre ambiente Mac/Windows, congelare dipendenze compatibili e preparare spike kernel.",
-  "blocker": "Runtime Claude Code/ECC, test Mac/Windows, Bambu Studio e stampa fisica non disponibili nell'ambiente di consegna; kernel definitivo non selezionato.",
-  "evidence": "docs/development/VERIFICA_V15.txt; docs/development/VERIFICA_V14.txt",
+  "lastResult": "V17 (2026-12-01): kernel manifold3d 3.5.5 + validatore esatto (G0-02..09 IN REVISIONE), store progetti G1-02/03/05, job annullabili, Procedural Engine con 6 ricette e UI; 135 test + E2E browser PASS su Linux. Nessun gate approvato.",
+  "nextAction": "Utente: approvare ADR-003 e criteri G0. Agente: leggere esito CI macOS/Windows (G0-01/07), poi G1-01 design system, G1-04 job per Studio V8, G1-06/07, quindi G2.",
+  "blocker": "Approvazione gate G0 da parte dell'utente; esecuzione CI macOS/Windows da verificare; Bambu Studio, stampante e prove fisiche non disponibili nel container.",
+  "evidence": "docs/development/VERIFICA_V17.txt; docs/development/ADR-003-kernel.md; docs/development/benchmarks/KERNEL_BENCHMARK.json",
   "approvedGates": []
 }

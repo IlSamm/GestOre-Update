@@ -173,11 +173,12 @@ def _candidate_pairs(W, F):
     # Large triangles (e.g. flat faces next to fine curves) would be replicated in
     # thousands of cells: test them directly against all AABBs instead.
     large = _np.nonzero(count > 27)[0]; small = _np.nonzero(count <= 27)[0]
-    LI, LJ = [], []
-    for t in large:
-        j = _np.nonzero(_np.all(lo <= hi[t], 1) & _np.all(hi >= lo[t], 1))[0]
-        LI.append(_np.full(len(j), t)); LJ.append(j)
-        if sum(map(len, LI)) > MAX_PAIRS:
+    LI, LJ = [], []; total = 0
+    for s0 in range(0, len(large), 64):  # blocks of large triangles vs all AABBs
+        blk = large[s0:s0 + 64]
+        hit = _np.all(lo[None, :, :] <= hi[blk, None, :], 2) & _np.all(hi[None, :, :] >= lo[blk, None, :], 2)
+        r, j = _np.nonzero(hit); LI.append(blk[r]); LJ.append(j); total += len(j)
+        if total > MAX_PAIRS:
             raise GeometryQAError('Budget coppie di intersezione superato')
     count = count[small]; c0 = c0[small]; span = span[small]
     tri = _np.repeat(small, count)
@@ -185,13 +186,16 @@ def _candidate_pairs(W, F):
     sp = _np.repeat(span, count, axis=0); base = _np.repeat(c0, count, axis=0)
     ix = local % sp[:, 0]; iy = (local // sp[:, 0]) % sp[:, 1]; iz = local // (sp[:, 0] * sp[:, 1])
     cells = base + _np.stack([ix, iy, iz], 1)
-    order = _np.lexsort((tri, cells[:, 2], cells[:, 1], cells[:, 0])); cells = cells[order]; tri = tri[order]
-    I, J = [], []; d = 1; total = 0
+    if len(cells):
+        cells -= cells.min(0); dims = cells.max(0) + 1
+        key = (cells[:, 0] * dims[1] + cells[:, 1]) * dims[2] + cells[:, 2]  # exact mixed radix
+        order = _np.lexsort((tri, key)); key = key[order]; tri = tri[order]
+    I, J = [], []; d = 1
     while d < len(tri):
-        same = _np.all(cells[d:] == cells[:-d], 1)
+        same = key[d:] == key[:-d]
         if not same.any():
             break
-        a = tri[:-d][same]; b = tri[d:][same]; I.append(a); J.append(b); total += len(a); d += 1
+        I.append(tri[:-d][same]); J.append(tri[d:][same]); total += int(same.sum()); d += 1
         if total > 4 * MAX_PAIRS:
             raise GeometryQAError('Budget coppie di intersezione superato')
     I += LI; J += LJ
@@ -199,7 +203,10 @@ def _candidate_pairs(W, F):
         return _np.zeros(0, _np.int64), _np.zeros(0, _np.int64)
     I = _np.concatenate(I).astype(_np.int64); J = _np.concatenate(J).astype(_np.int64)
     a = _np.minimum(I, J); b = _np.maximum(I, J); m = a != b
-    pair = _np.unique(a[m] * len(F) + b[m]); I = pair // len(F); J = pair % len(F)
+    pair = _np.sort(a[m] * len(F) + b[m])
+    if len(pair):
+        pair = pair[_np.concatenate(([True], pair[1:] != pair[:-1]))]
+    I = pair // len(F); J = pair % len(F)
     ov = _np.all(lo[I] <= hi[J], 1) & _np.all(hi[I] >= lo[J], 1)
     I, J = I[ov], J[ov]
     if len(I) > MAX_PAIRS:

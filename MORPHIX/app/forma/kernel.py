@@ -242,6 +242,14 @@ class Solid:
         (x0, y0, z0), (x1, y1, _) = self.bounds
         return self.translate(-(x0 + x1) / 2, -(y0 + y1) / 2, -z0)
 
+    def cleanup(self, tolerance=1e-6):
+        """Remove slivers/degenerate triangles left by CSG on sampled fields.
+        Moves no vertex by more than `tolerance` mm (Manifold simplify)."""
+        _positive(tolerance)
+        if tolerance > 0.01:
+            raise KernelError('Tolleranza di pulizia oltre 0,01 mm.')
+        return Solid(self._manifold.simplify(tolerance))
+
     def split_by_plane(self, normal, offset):
         _finite(*normal, offset)
         a, b = self._manifold.split_by_plane(tuple(normal), offset)

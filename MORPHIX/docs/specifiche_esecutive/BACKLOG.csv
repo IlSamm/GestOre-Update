@@ -1,18 +1,18 @@
 ﻿ticket,gate,spec,test,descrizione,stato,evidenza
-G0-01,G0,K01,T-K01,Riprodurre suite G0.2 su Mac e PC con versioni annotate; congelare dipendenze compatibili.,IN CORSO,Suite locale V9 rieseguita; Mac/Windows e lock multipiattaforma ancora da collaudare. docs/development/VERIFICA_V9.txt
-G0-02,G0,K01,T-K01,"Spike Manifold: installare versione fissata, adattatore con interfaccia input/output in mm, provare cubi/sfere/estrusioni.",APERTO,Non collaudato per intero
-G0-03,G0,K01,T-K01,"CSG 3D: unione, sottrazione, intersezione, cavità, gusci multipli, trasformazioni e specchiatura; confronto volumi analitici.",APERTO,Non collaudato per intero
-G0-04,G0,K02,T-K02,"Validator: auto-intersezioni non adiacenti, gusci/cavità, contatti puntuali e per spigolo, triangoli degeneri, float32, coordinate estreme, orientamento, volume.",APERTO,Non collaudato per intero
-G0-05,G0,K01,T-K01,Benchmark comparativo con fixture e limiti di tempo/memoria; scegliere kernel con decisione documentata; preservare test G0.2.,APERTO,Non collaudato per intero
-G0-06,G0,K03,T-K03,"Repository e CI, log, test automatici per ogni modifica; integrare adattatore e validatore.",APERTO,Non collaudato per intero
-G0-07,G0,P31,T-P31,Riproducibilità e lock multipiattaforma: IDEA-046; prerequisiti G0-01/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
-G0-08,G0,P32,T-P32,Golden Geometry Corpus: IDEA-047; prerequisiti G0-04/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
-G0-09,G0,P33,T-P33,Property Testing geometrico: IDEA-048; prerequisiti G0-04/G0-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
+G0-01,G0,K01,T-K01,Riprodurre suite G0.2 su Mac e PC con versioni annotate; congelare dipendenze compatibili.,IN CORSO,"2026-12-01 Linux x86_64 Py3.13; suite Linux PASS (113 test) con lock requirements-lock.txt; matrice CI macOS/Windows configurata (.github/workflows/morphix.yml), esito remoto da registrare. Mac/Win locali NOT_RUN."
+G0-02,G0,K01,T-K01,"Spike Manifold: installare versione fissata, adattatore con interfaccia input/output in mm, provare cubi/sfere/estrusioni.",IN REVISIONE,2026-12-01 Linux x86_64 Py3.13; adapter app/forma/kernel.py su manifold3d 3.5.5; test_kernel.py PASS; ADR-003 proposta. Approvazione utente richiesta.
+G0-03,G0,K01,T-K01,"CSG 3D: unione, sottrazione, intersezione, cavità, gusci multipli, trasformazioni e specchiatura; confronto volumi analitici.",IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; CSG/trasformazioni/specchiatura/cavità T-K01 PASS a 0,1×/1×/10×; contatti degeneri rifiutati."
+G0-04,G0,K02,T-K02,"Validator: auto-intersezioni non adiacenti, gusci/cavità, contatti puntuali e per spigolo, triangoli degeneri, float32, coordinate estreme, orientamento, volume.",IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; geometry_qa.inspect: gusci, cavità, intersezioni/contatti con predicati esatti; T-K02 PASS; review ECC+geometry-auditor corrette."
+G0-05,G0,K01,T-K01,Benchmark comparativo con fixture e limiti di tempo/memoria; scegliere kernel con decisione documentata; preservare test G0.2.,IN REVISIONE,2026-12-01 Linux x86_64 Py3.13; benchmark 81 casi × 20 job PASS (docs/development/benchmarks/KERNEL_BENCHMARK.json); ADR-003.
+G0-06,G0,K03,T-K03,"Repository e CI, log, test automatici per ogni modifica; integrare adattatore e validatore.",IN REVISIONE,CI matrice 3 OS × Py 3.11/3.13 con artifact di evidenza; esito remoto da verificare.
+G0-07,G0,P31,T-P31,Riproducibilità e lock multipiattaforma: IDEA-046; prerequisiti G0-01/G0-06.,PARZIALE,requirements-lock.txt Linux; hash golden per piattaforma in CI; confronto Mac/Win da registrare.
+G0-08,G0,P32,T-P32,Golden Geometry Corpus: IDEA-047; prerequisiti G0-04/G0-06.,IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; corpus 23 fixture app/tests/golden/GOLDEN.json, corrotti rifiutati, hash identici in processo; T-P32 PASS."
+G0-09,G0,P33,T-P33,Property Testing geometrico: IDEA-048; prerequisiti G0-04/G0-06.,IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; Hypothesis ≥120 esempi derandomizzati, replay identico, inspect sui risultati, dump su fallimento; T-P33 PASS."
 G1-01,G1,W02,T-W02,"Design system originale: viewport predominante, pannello contestuale, libreria visiva, modalità Crea/Precisione, contrasti, focus, scorciatoie, pannelli richiudibili.",APERTO,Non collaudato per intero
-G1-02,G1,W01,T-W01,"Schema versionato del progetto, UUID, asset immutabili/hash, revisioni e unità mm.",APERTO,Non collaudato per intero
-G1-03,G1,W01,T-W01,"Creazione, rinomina, salvataggio atomico, duplicazione, riapertura, autosave, recupero dopo crash, migrazioni.",APERTO,Non collaudato per intero
-G1-04,G1,W02,T-W02,"Shell interattiva reale e comunicazione con il kernel; log e gestione errori, worker/coda annullabile.",APERTO,Non collaudato per intero
-G1-05,G1,N12,T-N12,Project Doctor: IDEA-012; prerequisiti G1-02/G1-03.,APERTO,"NOT_RUN — specifica V11, nessuna implementazione."
+G1-02,G1,W01,T-W01,"Schema versionato del progetto, UUID, asset immutabili/hash, revisioni e unità mm.",IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; app/forma/project.py schema v1 validato, UUID, asset content-addressed immutabili, revisioni; test_project.py PASS."
+G1-03,G1,W01,T-W01,"Creazione, rinomina, salvataggio atomico, duplicazione, riapertura, autosave, recupero dopo crash, migrazioni.",IN REVISIONE,"2026-12-01 Linux x86_64 Py3.13; commit atomico con revisione attesa, autosave 2 s, recupero da journal, rinomina/duplica/ripristina, migrazione V8; T-W01 PASS."
+G1-04,G1,W02,T-W02,"Shell interattiva reale e comunicazione con il kernel; log e gestione errori, worker/coda annullabile.",PARZIALE,"2026-12-01 Linux x86_64 Py3.13; job annullabili con fasi misurate (/api/jobs), stale scartati in UI; test_server.py + E2E browser PASS. Generatori Studio V8 ancora sincroni."
+G1-05,G1,N12,T-N12,Project Doctor: IDEA-012; prerequisiti G1-02/G1-03.,IN REVISIONE,2026-12-01 Linux x86_64 Py3.13; Project Doctor (/api/projects/<id>/doctor) rileva mancante/alterato/traversal/versione; T-N12 PASS.
 G1-06,G1,P34,T-P34,Offline e diagnostica: IDEA-049; prerequisiti G1-04/G1-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
 G1-07,G1,P35,T-P35,Crash Recovery e aggiornamenti: IDEA-050; prerequisiti G1-03/G1-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
 G2-01,G2,I01,T-I01,"Caricamento simultaneo di 1, 5, 20 file, drag/drop e picker, errori individuali.",APERTO,Non collaudato per intero
@@ -32,7 +32,7 @@ G5-01,G5,G01,T-G01,"Basi predefinite e sagome, offset, fori, dimensioni, margini
 G5-02,G5,G02,T-G02,"Estrusione uniforme/per colore, rilievi, incisione, intarsio, bassorilievo, senza base; gestire volumi di materiale disgiunti e separazione delle parti.",APERTO,Non collaudato per intero
 G5-03,G5,G01,T-G01,"Parametri e dipendenze; rigenerazione deterministica, unità mm, controlli precisione, triangolazione adattiva.",APERTO,Non collaudato per intero
 G5-04,G5,G02,T-G02,"Test forme analitiche, curve, solidi, spessori, collisioni, cavità e casi limite; preview coerente con revisione del modello.",APERTO,Non collaudato per intero
-G5-05,G5,R01,T-R01,Procedural Engine condiviso: IDEA-054; prerequisiti G0-03/G0-04/G1-02/G5-03/G5-04.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G5-05,G5,R01,T-R01,Procedural Engine condiviso: IDEA-054; prerequisiti G0-03/G0-04/G1-02/G5-03/G5-04.,PARZIALE,"2026-12-01 Linux x86_64 Py3.13; app/forma/recipes.py registro ricette tipizzate, seed, hash canonico, QA obbligatoria, export bloccato; 6 ricette; test_recipes.py PASS. Grafo DAG di nodi e socket non ancora."
 G6-01,G6,E01,T-E01,"STL binario, trasformazioni, mm convenzionali, triangoli e coordinate finite; parser indipendente sui byte finali, blocco difetti.",APERTO,Non collaudato per intero
 G6-02,G6,E02,T-E02,"3MF OPC/XML, relazioni, oggetti e componenti, unità, trasformazioni e materiali; validazione strutturale e rilettura indipendente.",APERTO,Non collaudato per intero
 G6-03,G6,E02,T-E02,"Esportazioni atomiche e revisioni, ZIP parti separate, SVG/OBJ/GLB dove pertinenti; formati non disponibili dichiarati.",APERTO,Non collaudato per intero
@@ -67,7 +67,7 @@ G7-17,G7,P06,T-P06,Pattern Studio: IDEA-021; prerequisiti G7-02/G7-08.,APERTO,NO
 G7-18,G7,P07,T-P07,Texture Studio: IDEA-022; prerequisiti G5-03/G7-06.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
 G7-19,G7,P09,T-P09,Parametric Templates: IDEA-024; prerequisiti G1-03/G7-08.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
 G7-20,G7,P37,T-P37,Regressione grafica e performance: IDEA-052; prerequisiti G7-01/G7-05.,APERTO,NOT_RUN — specifica V12; nessun collaudo completo.
-G7-21,G7,R02,T-R02,Pattern & Lattice — estensione Pattern Studio: IDEA-055; prerequisiti G5-05/G7-17/G7-06.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
+G7-21,G7,R02,T-R02,Pattern & Lattice — estensione Pattern Studio: IDEA-055; prerequisiti G5-05/G7-17/G7-06.,PARZIALE,"Ricetta lattice.gyroid (level_set + telaio, isole rimosse e dichiarate); Pattern Studio G7-17 assente."
 G7-22,G7,R09,T-R09,Modifica universale mesh — estensione editor: IDEA-062; prerequisiti G0-03/G7-06/G7-13/G7-15/G7-18.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G7-23,G7,R10,T-R10,Color Painting e separazione geometrica: IDEA-063; prerequisiti G3-04/G5-02/G7-01/G7-18/G6-02.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G8-01,G8,M01,T-M01,"Misurare uno switch reale, datasheet, stelo, clip, corsa, ingombro; profilo parametrico e provini tolleranza.",APERTO,Non collaudato per intero
@@ -75,7 +75,7 @@ G8-02,G8,M02,T-M02,"Base, alloggiamento, stelo/pulsante, pareti, ritenzione, ins
 G8-03,G8,M02,T-M02,"Immagine/logo/testo o modello importato; rilievi colorati, asole e magneti; divisione del modello e separazione parti.",APERTO,Non collaudato per intero
 G8-04,G8,M02,T-M02,"Switch multipli, posizionamento, orientamento, pulsanti indipendenti, layout e interferenze.",APERTO,Non collaudato per intero
 G8-05,G8,M02,T-M02,"Vista esplosa, simulazione cinematica e stampa/assemblaggio; prove 1.000 pressioni senza blocchi o rotture (obiettivo interno), risultati per profilo reale.",APERTO,Non collaudato per intero
-G9-01,G9,M03,T-M03,"Standard connettori, pose, limiti, quote e tolleranze; prototipi di un tipo di articolazione con più giochi.",APERTO,Non collaudato per intero
+G9-01,G9,M03,T-M03,"Standard connettori, pose, limiti, quote e tolleranze; prototipi di un tipo di articolazione con più giochi.",PARZIALE,Ricetta hinge.pip: gioco radiale/assiale misurato con min_gap; prova fisica NOT_RUN.
 G9-02,G9,M03,T-M03,"Tre segmenti print-in-place, slicing, prova separazione e movimento, collisioni lungo l'intervallo di rotazione.",APERTO,Non collaudato per intero
 G9-03,G9,M04,T-M04,"Libreria originale di teste/corpi/code/zampe/occhi/ali/accessori con punti di collegamento, versioni e miniature.",APERTO,Non collaudato per intero
 G9-04,G9,M04,T-M04,"Composizione modulare, segmenti, proporzioni, colori, accessori, asola/magnete e simulazione; impedire combinazioni incompatibili.",APERTO,Non collaudato per intero
@@ -86,9 +86,9 @@ G10-01,G10,X01,T-X01,"Keychain: fori/asole rinforzate, fronte/retro, nomi batch,
 G10-02,G10,X02,T-X02,"Magnet: cavità circolari/rettangolari, ritenzione e inserimento, prove dimensionali e sicurezza piccoli magneti.",APERTO,Non collaudato per intero
 G10-03,G10,X03,T-X03,"Logo: font, rilievi/intarsi, scritte e insegne, supporti, LED e cavi; verifica termica/elettrica separata se applicabile.",APERTO,Non collaudato per intero
 G10-04,G10,X04,T-X04,"Figure: componenti modulari, pose, accessori, basi, separazione e incastri, verifica di stampa.",APERTO,Non collaudato per intero
-G10-05,G10,X05,T-X05,"Fidget: ingranaggi, slider, spinner, infinity cube, magneti/cuscinetti; ogni meccanismo provato singolarmente.",APERTO,Non collaudato per intero
+G10-05,G10,X05,T-X05,"Fidget: ingranaggi, slider, spinner, infinity cube, magneti/cuscinetti; ogni meccanismo provato singolarmente.",PARZIALE,"Ricetta gear.spur a evolvente: diametro di testa ±0,05 mm e conteggio denti verificati; ingranamento fisico NOT_RUN."
 G10-06,G10,X06,T-X06,"Art: litofanie, rilievi e mappe di profondità, curve, cornici e cambi filamento; calibrare spessori e verificare luce.",APERTO,Non collaudato per intero
-G10-07,G10,X07,T-X07,"Utility: organizer, divisori, supporti, Gridfinity, passacavi, fissaggi; dimensioni e prove di assemblaggio.",APERTO,Non collaudato per intero
+G10-07,G10,X07,T-X07,"Utility: organizer, divisori, supporti, Gridfinity, passacavi, fissaggi; dimensioni e prove di assemblaggio.",PARZIALE,Ricetta box.lid: interferenza 0 e gioco assemblato = nominale; assemblaggio fisico NOT_RUN.
 G10-08,G10,X08,T-X08,"Engineering: scocche PCB, aperture, inserti, coperchi, filettature, ventilazione e sezioni; esportazione STEP solo con kernel CAD idoneo; nessuna certificazione strutturale/termica automatica.",APERTO,Non collaudato per intero
 G10-09,G10,X09,T-X09,"Library/Print/Render: asset originali, punti di connessione, versioni, profili stampante, piatti, anteprime e render del modello effettivo; mantenere provenienza delle dipendenze e asset.",APERTO,Non collaudato per intero
 G10-10,G10,X10,T-X10,"IMG-005: ricostruzione 3D da più foto con sovrapposizione e calibrazione/scala, pose camera, nuvola/mesh, riparazione, test metrici; gestire riflessi, occlusioni e foto insufficienti. Separata dalla conversione 2.5D.",APERTO,Non collaudato per intero
@@ -119,7 +119,7 @@ G10-35,G10,P38,T-P38,API contracts e plugin locali: IDEA-053; prerequisiti G10-1
 G10-36,G10,R04,T-R04,Popping Maker: IDEA-057; prerequisiti G5-05/G8-05/G9-07/G10-04/G10-28.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G10-37,G10,R05,T-R05,Mold Maker: IDEA-058; prerequisiti G5-05/G7-06/G7-16/G10-22.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G10-38,G10,R06,T-R06,Kinetic Maker — estensione Fidget: IDEA-059; prerequisiti G5-05/G9-06/G10-05/G10-08.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
-G10-39,G10,R07,T-R07,Terrain Maker: IDEA-060; prerequisiti G5-05/G6-01/G6-02/G7-06/G10-06.,APERTO,PARZIALE — primitive heightfield e 6 test locali; protocollo completo NOT_RUN.
+G10-39,G10,R07,T-R07,Terrain Maker: IDEA-060; prerequisiti G5-05/G6-01/G6-02/G7-06/G10-06.,PARZIALE,Ricetta terrain.noise riusa terrain_solid + kernel; seed deterministico; DEM e protocollo completo NOT_RUN.
 G10-40,G10,R08,T-R08,Automata Maker — modalità di Kinetic Maker: IDEA-061; prerequisiti G9-07/G10-38/G10-04.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G10-41,G10,R11,T-R11,Engineering Lab — estensione meccanica: IDEA-064; prerequisiti G6-08/G6-13/G7-07/G9-06/G10-08/G10-38.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.
 G10-42,G10,R12,T-R12,Conversione e riparazione universale file: IDEA-065; prerequisiti G2-02/G2-05/G6-03/G7-06/G10-22.,APERTO,NOT_RUN — specifica V13; nessun collaudo completo.

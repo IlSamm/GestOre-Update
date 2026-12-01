@@ -32,3 +32,7 @@ Aggiunti 15 ruoli read-only, routing 127 ticket, skill e CLI. Integrate istruzio
 
 ## V16 — Preparazione documentale
 Richiesta utente: scrivere dettagliatamente tutto ciò che il ricevente deve fare, senza eseguire i test o gli agenti durante la preparazione. Aggiunti mandato, guida di consegna derivata, modello di rapporto e messaggio iniziale; aggiornati i punti di ingresso e le istruzioni. Nessun ticket, stato o risultato modificato; G0-01 invariato. Vedere VERIFICA_V16.txt.
+
+## V17 — Sviluppo effettivo (2026-12-01, Claude Code cloud, Linux x86_64, Python 3.13.18)
+ECC 2.2.3 verificato attivo come plugin di organizzazione (72 agenti, 328 skill, hook GateGuard/StrategicCompact operativi); `ecc@ecc` a scope progetto non duplicato perché la radice della sessione è il repository GestOre-Update. Specialisti locali invocati tramite subagent con la loro definizione (PLAN computational-geometry-engineer, REVIEW geometry-auditor) ed ECC `python-reviewer`: tutti i finding (F1–F7, prestazioni, falsi negativi) corretti con test di regressione.
+Implementato: `forma/kernel.py`, estensione K02 di `geometry_qa.py`, `forma/golden.py`, `forma/project.py`, `forma/recipes.py`, server con job/progetti, `web/workspace.js`; benchmark, corpus, CI multi-OS. Difetti reali trovati e corretti: perdita di volume della sfera (0,33%), tangenze tra vertici accettate, soglia di sovrapposizione assoluta, pinzature del giroide su piani di simmetria, isole flottanti, gioco del coperchio misurato sul piano sbagliato. Esiti dettagliati in VERIFICA_V17.txt. Nessun gate chiuso.

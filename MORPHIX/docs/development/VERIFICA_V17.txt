@@ -1,0 +1,58 @@
+MORPHIX V17 — verifica eseguita 2026-12-01T23:29:25Z
+Ambiente: Linux x86_64, Python 3.13.18, Node v22.23.5; dipendenze: requirements-lock.txt
+Commit base: 0eb1200 + modifiche V17 non ancora committate al momento della prova
+
+$ python verifica.py
+Ran 129 tests in 75.409s
+OK
+Ran 6 tests in 0.363s
+OK
+STL PASS 01_quadrato.stl
+STL PASS 02_rettangolo.stl
+STL PASS 03_concavo.stl
+STL PASS 04_foro.stl
+STL PASS 05_due_fori.stl
+STL PASS 06_isole.stl
+STL PASS 07_isola_nel_foro.stl
+STL PASS 08_parete_0.2.stl
+STL PASS 09_cerchio_D5.0.stl
+STL PASS 10_cerchio_D30.stl
+STL PASS 11_cerchio_D100.stl
+STL PASS 12_anello.stl
+STL PASS tangente_separato_1.stl
+STL PASS tangente_separato_2.stl
+API PASS: build, STL, 3MF e input invalido
+API STUDIO PASS: generazione, snapshot STL/3MF/parti e revisione mancante
+VERIFICA COMPLETATA. Non equivale a collaudo browser, slicer o stampa.
+
+$ python scripts/verify_development.py
+VERIFICA CONFIGURAZIONE LOCALE COMPLETATA; non è un test del plugin installato.
+
+$ python scripts/golden_corpus.py
+23/23 hash identici al riferimento (Linux x86_64)
+
+$ python scripts/benchmark_kernel.py --jobs 20 (sintesi)
+{"reference_2.5d": {"cases": 36, "approved": 36, "volume_ok": 36, "deterministic": 36, "watertight": 36, "errors": 0, "p95_ms_max": 20.071, "p50_ms_median": 0.864}, "manifold3d": {"cases": 45, "approved": 45, "volume_ok": 45, "deterministic": 45, "watertight": 45, "errors": 0, "p95_ms_max": 180.617, "p50_ms_median": 0.451}} peak_rss_mb 138.9
+
+$ python scripts/run_e2e.py (Chromium headless)
+generators in rail           6
+panel title                  Ingranaggio cilindrico
+param fields                 9
+status                       Controlli superati · 436.4 ms · export disponibile
+checks                       ✓ Ingranaggio — 5994.1 mm³ · 3456 tri | ✓ Diametro di testa (mm) — 38.9881 (atteso 39.000 ± 0.05) | ✓ Denti contati — 24 (atteso 24) | ✓ Diametro primitivo (mm) — 36 (atteso m·z) | ⚠ Profilo teorico senza correzione di spostamento: verificare l’ingranamento reale con una coppia stampata. | Tempi: ge
+metrics                      38.988 × 38.988 × 8.99 mm · 3456 triangoli
+stl enabled                  true
+download                     Progetto senza titolo.3mf
+after save                   Salvato · rev 1 · Modifiche da generare
+hinge status                 Controlli superati · 306.8 ms · export disponibile
+hinge checks                 ✓ Anta A + perno — 3274.6 mm³ · 2100 tri | ✓ Anta B — 2606.4 mm³ · 1400 tri | ✓ Interferenza tra le ante (mm³) — 0 (atteso 0) | ✓ Gioco minimo stampato (mm) — 0.3498 (atteso ≥ 0.332)
+autosave state               Bozza salvata · Revisione esportabile
+projects listed              1
+reopened title               Ingranaggio cilindrico
+reopened teeth               24
+cancel status                Generazione annullata. Ultimo modello valido conservato.
+horizontal overflow 1024     false
+errors                       none
+
+NOT_RUN: macOS/Windows locali (CI configurata), GPU reale, Bambu Studio/AMS, slicing, stampa e prove fisiche, test con utente.
+Nessun gate approvato da questa verifica.

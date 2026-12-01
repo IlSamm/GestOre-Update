@@ -2,10 +2,10 @@
 
 | ID | Problema / evidenza | Risoluzione prevista |
 |---|---|---|
-| KI-01 | Kernel definitivo e CSG generale non selezionati | G0-02–05 |
+| KI-01 | ~~Kernel non selezionato~~ → manifold3d proposto (ADR-003), in attesa di approvazione | G0-02–05 |
 | KI-02 | Lock e riproduzione Mac/Windows non verificati | G0-01, G0-07 |
 | KI-03 | ECC dichiarato, runtime non verificato | prima sessione Claude |
-| KI-04 | Persistenza prototipale; schema, migrazione, recovery da completare | G1-02/03/05/07 |
+| KI-04 | Store schema v1 con recovery implementato (V17); G1-07 aggiornamenti e migrazioni oltre V8 da completare | G1-07 |
 | KI-05 | Preview 128–1024 px, HEIC/SVG e pipeline full-resolution non collaudati | G2–G4 |
 | KI-06 | 5 modi sperimentali, vettori e CAD avanzato mancanti | G4–G7 |
 | KI-07 | 3MF profilo limitato; Bambu Studio/AMS e stampa non provati | G6-02/05, P36 |
@@ -16,3 +16,13 @@
 | KI-12 | CI configurata Linux, esecuzione remota e piattaforme non certificate | G0-06/P31 |
 
 Ogni nuova voce: ID, gravità, riproduzione, ambiente, ticket, evidenza, workaround se valido, stato. Non cancellare una voce senza risoluzione documentata. Nessuna di queste voci autorizza saltare il gate.
+
+## V17
+| ID | Problema / evidenza | Risoluzione prevista |
+|---|---|---|
+| KI-13 | QA indipendente lenta su mesh grandi: giroide “fine” 490k tri ≈ 65 s, standard ≈ 2–6 s; validate() ancora in Python puro | Vettorializzare validate(); worker con progresso (G1-04, G7-05) |
+| KI-14 | Pieghe non complanari tra triangoli adiacenti e spessori minimi (K02.4) non controllati | G7-06 Mesh Doctor, G7-07 heatmap |
+| KI-15 | Generatori Studio V8 (Image/Keychain/Magnet/Tray/Plate) restano sincroni e non usano ancora il kernel 3D | G1-04, G5 |
+| KI-16 | Ricette: escursione cinematica della cerniera e ingranamento della coppia di ingranaggi non simulati; nessuna prova fisica | G9, G10-05 |
+| KI-17 | Hash STL identici tra piattaforme non garantiti (FP/TBB); accettazione su volumi e misure | G0-07 |
+| KI-18 | Le immagini caricate nello store salvano larghezza/altezza fittizie (1×1) dal browser | G2-03 |

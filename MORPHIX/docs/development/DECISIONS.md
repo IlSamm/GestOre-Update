@@ -16,3 +16,11 @@ Nuovo ADR: ID, data, ticket, problema, alternative e trade-off, evidenze, scelta
 
 ## V15 — Routing specialistico
 Decisione: agenti locali read-only complementari a ECC, un integratore responsabile; routing esplicito per ticket e fallback documentato. Motivazione: precisione di dominio e revisione senza conflitti di scrittura. Nessun nuovo plugin, permesso o dipendenza. Verifica runtime aperta.
+
+## V17 — Decisioni (2026-12-01)
+| ID | Stato | Decisione e motivo | Fonte |
+|---|---|---|---|
+| ADR-010 | Accettata per mandato utente | Il mandato del 2026-12-01 chiede di sviluppare tutte le funzionalità senza fermarsi alla pianificazione: si lavora in parallelo su G1 e sul Procedural Engine (G5-05) mentre G0 attende l’approvazione. Nessun gate è dichiarato chiuso; i ticket avanzati sono IN REVISIONE o PARZIALE con evidenza | Mandato utente, AGENTS |
+| ADR-011 | Proposta | Store progetti su file system locale ($MORPHIX_HOME/projects): un manifest schema v1, asset content-addressed immutabili, journal di revisioni, autosave separato, archivio .morphix. Lo stato UI V8 è un’operazione `ui-state` versionata, fino a G1-02 completo | W01, project.schema.json |
+| ADR-012 | Proposta | Ricette procedurali come funzioni Python registrate con parametri tipizzati (nessun codice da dati utente); la QA indipendente è obbligatoria e l’export è bloccato se fallisce | R01, PROCEDURAL_ENGINE |
+| ADR-013 | Accettata | Frontend esteso con `workspace.js` sulle funzioni globali di app.js invece di riscriverlo; grafica V8 preservata e non approvata come definitiva | editor.md, ADR-007 |

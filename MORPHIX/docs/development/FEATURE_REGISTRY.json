@@ -5,10 +5,10 @@
     "schemaVersion": 1,
     "activeTicket": "G0-01",
     "status": "IN_PROGRESS",
-    "lastResult": "V15: routing specialistico locale e skill aggiunti; nessun gate approvato, codice applicativo invariato.",
-    "nextAction": "Verificare runtime ECC e specialisti; eseguire morphix-audit, agent_route e G0-01: riprodurre ambiente Mac/Windows, congelare dipendenze compatibili e preparare spike kernel.",
-    "blocker": "Runtime Claude Code/ECC, test Mac/Windows, Bambu Studio e stampa fisica non disponibili nell'ambiente di consegna; kernel definitivo non selezionato.",
-    "evidence": "docs/development/VERIFICA_V15.txt; docs/development/VERIFICA_V14.txt",
+    "lastResult": "V17 (2026-12-01): kernel manifold3d 3.5.5 + validatore esatto (G0-02..09 IN REVISIONE), store progetti G1-02/03/05, job annullabili, Procedural Engine con 6 ricette e UI; 135 test + E2E browser PASS su Linux. Nessun gate approvato.",
+    "nextAction": "Utente: approvare ADR-003 e criteri G0. Agente: leggere esito CI macOS/Windows (G0-01/07), poi G1-01 design system, G1-04 job per Studio V8, G1-06/07, quindi G2.",
+    "blocker": "Approvazione gate G0 da parte dell'utente; esecuzione CI macOS/Windows da verificare; Bambu Studio, stampante e prove fisiche non disponibili nel container.",
+    "evidence": "docs/development/VERIFICA_V17.txt; docs/development/ADR-003-kernel.md; docs/development/benchmarks/KERNEL_BENCHMARK.json",
     "approvedGates": []
   },
   "features": [
@@ -3047,10 +3047,10 @@
       "test": "T-K01",
       "descrizione": "Riprodurre suite G0.2 su Mac e PC con versioni annotate; congelare dipendenze compatibili.",
       "stato": "IN CORSO",
-      "evidenza": "Suite locale V9 rieseguita; Mac/Windows e lock multipiattaforma ancora da collaudare. docs/development/VERIFICA_V9.txt",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; suite Linux PASS (113 test) con lock requirements-lock.txt; matrice CI macOS/Windows configurata (.github/workflows/morphix.yml), esito remoto da registrare. Mac/Win locali NOT_RUN.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-02",
@@ -3058,11 +3058,11 @@
       "spec": "K01",
       "test": "T-K01",
       "descrizione": "Spike Manifold: installare versione fissata, adattatore con interfaccia input/output in mm, provare cubi/sfere/estrusioni.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; adapter app/forma/kernel.py su manifold3d 3.5.5; test_kernel.py PASS; ADR-003 proposta. Approvazione utente richiesta.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-03",
@@ -3070,11 +3070,11 @@
       "spec": "K01",
       "test": "T-K01",
       "descrizione": "CSG 3D: unione, sottrazione, intersezione, cavità, gusci multipli, trasformazioni e specchiatura; confronto volumi analitici.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; CSG/trasformazioni/specchiatura/cavità T-K01 PASS a 0,1×/1×/10×; contatti degeneri rifiutati.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-04",
@@ -3082,11 +3082,11 @@
       "spec": "K02",
       "test": "T-K02",
       "descrizione": "Validator: auto-intersezioni non adiacenti, gusci/cavità, contatti puntuali e per spigolo, triangoli degeneri, float32, coordinate estreme, orientamento, volume.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; geometry_qa.inspect: gusci, cavità, intersezioni/contatti con predicati esatti; T-K02 PASS; review ECC+geometry-auditor corrette.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-05",
@@ -3094,11 +3094,11 @@
       "spec": "K01",
       "test": "T-K01",
       "descrizione": "Benchmark comparativo con fixture e limiti di tempo/memoria; scegliere kernel con decisione documentata; preservare test G0.2.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; benchmark 81 casi × 20 job PASS (docs/development/benchmarks/KERNEL_BENCHMARK.json); ADR-003.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-06",
@@ -3106,11 +3106,11 @@
       "spec": "K03",
       "test": "T-K03",
       "descrizione": "Repository e CI, log, test automatici per ogni modifica; integrare adattatore e validatore.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "CI matrice 3 OS × Py 3.11/3.13 con artifact di evidenza; esito remoto da verificare.",
       "explicit_prerequisites": [],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-07",
@@ -3118,14 +3118,14 @@
       "spec": "P31",
       "test": "T-P31",
       "descrizione": "Riproducibilità e lock multipiattaforma: IDEA-046; prerequisiti G0-01/G0-06.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "stato": "PARZIALE",
+      "evidenza": "requirements-lock.txt Linux; hash golden per piattaforma in CI; confronto Mac/Win da registrare.",
       "explicit_prerequisites": [
         "G0-01",
         "G0-06"
       ],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PARZIALE"
     },
     {
       "ticket": "G0-08",
@@ -3133,14 +3133,14 @@
       "spec": "P32",
       "test": "T-P32",
       "descrizione": "Golden Geometry Corpus: IDEA-047; prerequisiti G0-04/G0-06.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; corpus 23 fixture app/tests/golden/GOLDEN.json, corrotti rifiutati, hash identici in processo; T-P32 PASS.",
       "explicit_prerequisites": [
         "G0-04",
         "G0-06"
       ],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G0-09",
@@ -3148,14 +3148,14 @@
       "spec": "P33",
       "test": "T-P33",
       "descrizione": "Property Testing geometrico: IDEA-048; prerequisiti G0-04/G0-06.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V12; nessun collaudo completo.",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; Hypothesis ≥120 esempi derandomizzati, replay identico, inspect sui risultati, dump su fallimento; T-P33 PASS.",
       "explicit_prerequisites": [
         "G0-04",
         "G0-06"
       ],
       "previous_gates": [],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G1-01",
@@ -3177,13 +3177,13 @@
       "spec": "W01",
       "test": "T-W01",
       "descrizione": "Schema versionato del progetto, UUID, asset immutabili/hash, revisioni e unità mm.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; app/forma/project.py schema v1 validato, UUID, asset content-addressed immutabili, revisioni; test_project.py PASS.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0"
       ],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G1-03",
@@ -3191,13 +3191,13 @@
       "spec": "W01",
       "test": "T-W01",
       "descrizione": "Creazione, rinomina, salvataggio atomico, duplicazione, riapertura, autosave, recupero dopo crash, migrazioni.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; commit atomico con revisione attesa, autosave 2 s, recupero da journal, rinomina/duplica/ripristina, migrazione V8; T-W01 PASS.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0"
       ],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G1-04",
@@ -3205,8 +3205,8 @@
       "spec": "W02",
       "test": "T-W02",
       "descrizione": "Shell interattiva reale e comunicazione con il kernel; log e gestione errori, worker/coda annullabile.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "PARZIALE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; job annullabili con fasi misurate (/api/jobs), stale scartati in UI; test_server.py + E2E browser PASS. Generatori Studio V8 ancora sincroni.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0"
@@ -3219,8 +3219,8 @@
       "spec": "N12",
       "test": "T-N12",
       "descrizione": "Project Doctor: IDEA-012; prerequisiti G1-02/G1-03.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V11, nessuna implementazione.",
+      "stato": "IN REVISIONE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; Project Doctor (/api/projects/<id>/doctor) rileva mancante/alterato/traversal/versione; T-N12 PASS.",
       "explicit_prerequisites": [
         "G1-02",
         "G1-03"
@@ -3228,7 +3228,7 @@
       "previous_gates": [
         "G0"
       ],
-      "protocol_status": "NON ESEGUITO (nuovo protocollo)"
+      "protocol_status": "PASS software Linux 2026-12-01"
     },
     {
       "ticket": "G1-06",
@@ -3549,8 +3549,8 @@
       "spec": "R01",
       "test": "T-R01",
       "descrizione": "Procedural Engine condiviso: IDEA-054; prerequisiti G0-03/G0-04/G1-02/G5-03/G5-04.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "stato": "PARZIALE",
+      "evidenza": "2026-12-01 Linux x86_64 Py3.13; app/forma/recipes.py registro ricette tipizzate, seed, hash canonico, QA obbligatoria, export bloccato; 6 ricette; test_recipes.py PASS. Grafo DAG di nodi e socket non ancora.",
       "explicit_prerequisites": [
         "G0-03",
         "G0-04",
@@ -3565,7 +3565,7 @@
         "G3",
         "G4"
       ],
-      "protocol_status": "NON ESEGUITO (protocollo completo V13)"
+      "protocol_status": "PARZIALE"
     },
     {
       "ticket": "G6-01",
@@ -4310,8 +4310,8 @@
       "spec": "R02",
       "test": "T-R02",
       "descrizione": "Pattern & Lattice — estensione Pattern Studio: IDEA-055; prerequisiti G5-05/G7-17/G7-06.",
-      "stato": "APERTO",
-      "evidenza": "NOT_RUN — specifica V13; nessun collaudo completo.",
+      "stato": "PARZIALE",
+      "evidenza": "Ricetta lattice.gyroid (level_set + telaio, isole rimosse e dichiarate); Pattern Studio G7-17 assente.",
       "explicit_prerequisites": [
         "G5-05",
         "G7-17",
@@ -4491,8 +4491,8 @@
       "spec": "M03",
       "test": "T-M03",
       "descrizione": "Standard connettori, pose, limiti, quote e tolleranze; prototipi di un tipo di articolazione con più giochi.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "PARZIALE",
+      "evidenza": "Ricetta hinge.pip: gioco radiale/assiale misurato con min_gap; prova fisica NOT_RUN.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0",
@@ -4745,8 +4745,8 @@
       "spec": "X05",
       "test": "T-X05",
       "descrizione": "Fidget: ingranaggi, slider, spinner, infinity cube, magneti/cuscinetti; ogni meccanismo provato singolarmente.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "PARZIALE",
+      "evidenza": "Ricetta gear.spur a evolvente: diametro di testa ±0,05 mm e conteggio denti verificati; ingranamento fisico NOT_RUN.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0",
@@ -4791,8 +4791,8 @@
       "spec": "X07",
       "test": "T-X07",
       "descrizione": "Utility: organizer, divisori, supporti, Gridfinity, passacavi, fissaggi; dimensioni e prove di assemblaggio.",
-      "stato": "APERTO",
-      "evidenza": "Non collaudato per intero",
+      "stato": "PARZIALE",
+      "evidenza": "Ricetta box.lid: interferenza 0 e gioco assemblato = nominale; assemblaggio fisico NOT_RUN.",
       "explicit_prerequisites": [],
       "previous_gates": [
         "G0",
@@ -5596,8 +5596,8 @@
       "spec": "R07",
       "test": "T-R07",
       "descrizione": "Terrain Maker: IDEA-060; prerequisiti G5-05/G6-01/G6-02/G7-06/G10-06.",
-      "stato": "APERTO",
-      "evidenza": "PARZIALE — primitive heightfield e 6 test locali; protocollo completo NOT_RUN.",
+      "stato": "PARZIALE",
+      "evidenza": "Ricetta terrain.noise riusa terrain_solid + kernel; seed deterministico; DEM e protocollo completo NOT_RUN.",
       "explicit_prerequisites": [
         "G5-05",
         "G6-01",
